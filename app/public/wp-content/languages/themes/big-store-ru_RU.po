@@ -1,0 +1,2164 @@
+# Translation of Themes - Big Store in Russian
+# This file is distributed under the same license as the Themes - Big Store package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2023-07-02 19:28:22+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.0.0-alpha.4\n"
+"Language: ru\n"
+"Project-Id-Version: Themes - Big Store\n"
+
+#. Theme Name of the theme
+#: block-pattern.php:22 lib/th-option/free-pro.php:7
+#: lib/th-option/th-option.php:14
+#, gp-priority: high
+msgid "Big Store"
+msgstr "Big Store"
+
+#. Description of the theme
+#, gp-priority: high
+msgid "Big Store is an eCommerce WordPress theme specially made for shopping websites. You can create any type of online store website using it. Theme is best suited for Fashion & Clothing store, furniture, grocery, clothing, electronic, gadget store and decorative gifts stores. Theme option panel is so easy to use and theme is also fully responsive to each & every device like Mobile, ipads etc. Some theme features are Tabbed product carousel, Woo Category layouts, Header & Footer combinations, quick view, translation ready, Ajax search, shop with category, Top slider layouts, Product Filter, Product styles, Color & Background options etc. Theme is deeply integrated with WooCommerce plugin to sell your products online.  See demo here: https://themehunk.com/big-store-ecommerce-wordpress-theme/"
+msgstr "Big Store - это тема электронной коммерции WordPress, специально созданная созданная для торговых сайтов. Вы можете создать любой тип веб-сайта интернет-магазина, используя его. Тема лучше всего подходит для магазина моды и одежды, мебели, продуктов, одежды, электронных магазинов гаджетов и декоративных подарков. Панель параметров темы так проста в использовании, а тема также полностью адаптирована на каждое устройство, такое как мобильные, iPads и т. д. Некоторые функции темы - карусель продукта, комбинации категорий WOO, коллекции заголовков и подвала, быстрый просмотр, готовый перевод, поиск Ajax , Магазин с категорией, макетами с лучшими слайдерами, фильтром продукта, стилями продукта, вариантами цвета и фоновой и т. д. См. Демо здесь: https://themehunk.com/big-store-ecommerce-wordpress-theme/"
+
+#: lib/th-option/th-option.php:60
+msgid "You do not have sufficient permissions to access this page."
+msgstr "У вас недостаточно прав для доступа к этой странице."
+
+#: customizer/section/layout/header/above-header.php:15
+msgid "Disable in mobile (Pro)"
+msgstr "Отключить на мобильных (Pro)"
+
+#: customizer/section/layout/header/above-header.php:66
+#: customizer/section/layout/header/above-header.php:151
+msgid "Menu (Pro)"
+msgstr "Меню (Pro)"
+
+#: customizer/section/layout/header/above-header.php:64
+#: customizer/section/layout/header/above-header.php:149
+msgid "None (Pro)"
+msgstr "Отсутствует (Pro)"
+
+#: customizer/section/layout/header/above-header.php:68
+msgid "Social Media (Pro)"
+msgstr "Соцсети (Pro)"
+
+#: customizer/section/layout/header/above-header.php:150
+msgid "Text (Pro)"
+msgstr "Текст (Pro)"
+
+#: customizer/register-panels-and-sections.php:117
+msgid "Move To Top (Pro)"
+msgstr "Кнопка Наверх (Pro)"
+
+#: customizer/section/layout/header/main-header.php:89
+msgid "Call-To (Pro)"
+msgstr "Позвонить (Pro)"
+
+#. translators: Copyright date format, see https://www.php.net/date
+#: inc/footer.php:159
+msgctxt "copyright date format"
+msgid "Y"
+msgstr "Y"
+
+#: inc/header-function.php:920
+msgid "Add Cart"
+msgstr "Добавить в корзину"
+
+#: inc/footer.php:165
+msgid "https://themehunk.com/"
+msgstr "https://themehunk.com/"
+
+#: inc/footer.php:166
+msgid "Themehunk"
+msgstr "ThemeHunk"
+
+#: customizer/section/woo/tooltip.php:83
+msgid "Account Tooltip Text"
+msgstr "Текст подсказки учётной записи"
+
+#: inc/footer.php:164
+msgid "Designed by"
+msgstr "Спроектировано"
+
+#: lib/th-option/notify.php:82
+msgid "Get Started with %1$s"
+msgstr "Начните с %1$s"
+
+#: lib/th-option/notify.php:75
+msgid "Get Started with %1$s and Start customizing your website, also Install the Child theme if you want to edit the core code of the theme."
+msgstr "Начните работу с %1$s и начните настраивать свой сайт, также установите дочернюю тему, если вы хотите редактировать основной код темы."
+
+#: customizer/pro-button/class-customize.php:75
+msgid "Go Pro"
+msgstr "Перейти на Pro"
+
+#: customizer/pro-button/class-customize.php:74
+msgid "Unlock Pro Features"
+msgstr "Разблокируйте функции PRO"
+
+#. translators: %1$s: theme name, %2$s theme version
+#: lib/th-option/notify.php:70
+msgid "Welcome to %1$s - Version %2$s"
+msgstr "Добро пожаловать в %1$s - Версия %2$s"
+
+#: lib/th-option/sidebar.php:12
+msgid "Why Upgrade?"
+msgstr "Зачем обновлять?"
+
+#: lib/th-option/sidebar.php:4
+msgid "Big Store Premium Theme"
+msgstr "Премиум-тема Big Store"
+
+#: customizer/pro-button/class-customize.php:87
+msgid "View Docs"
+msgstr "Смотреть документацию"
+
+#: lib/th-option/sidebar.php:14
+msgid "View Big Store Premium Demo"
+msgstr "Посмотреть премиум-демонстрацию Big Store"
+
+#: lib/th-option/sidebar.php:8
+msgid "Upgrade To Big Store Premium"
+msgstr "Обновить до Big Store Premium"
+
+#: lib/th-option/sidebar.php:13
+msgid "Upgrading to Big Store Premium you will unlock dozen of unique features that will take your website to the next level. See the Comparison table for more details."
+msgstr "Обновление до Big Store Premium Вы разблокируете дюжину уникальных функций, которые выведут ваш сайт на новый уровень. Смотрите таблицу сравнения для более подробной информации."
+
+#: lib/th-option/sidebar.php:7
+msgid "If you like the free version of this theme, you will LOVE the full version of Big Store which includes numerous  Advanced features, Custom Sections, Section Ordering and more useful options to customize your website."
+msgstr "Если вам нравится бесплатная версия этой темы, вам понравится полная версия Big Store, которая включает в себя множество дополнительных функций, пользовательские разделы, заказ разделов и еще больше полезных опций для настройки вашего сайта."
+
+#: customizer/pro-button/class-customize.php:86
+msgid "View Documentation"
+msgstr "Посмотреть док."
+
+#: functions.php:119 functions.php:190
+msgid "TH All In One Woo Cart"
+msgstr "TH All In One Woo Cart"
+
+#: functions.php:124
+msgid "TH Product Compare"
+msgstr "TH Product Compare"
+
+#: lib/th-option/free-pro.php:66 lib/th-option/free-pro.php:138
+msgid "(Four Layouts)"
+msgstr "(Четыре макета)"
+
+#: lib/th-option/free-pro.php:65 lib/th-option/free-pro.php:135
+msgid "(Two Layouts)"
+msgstr "(Два макета)"
+
+#: lib/th-option/get-child-theme.php:5
+msgid "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization."
+msgstr "Дочерняя тема наследует стиль и функциональность родительской темы, вы можете легко обновлять родительскую тему, не теряя ее настройки."
+
+#: lib/th-option/child-notify.php:62
+msgid "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization. That's why we highly recommend you to use Child theme to make your site update proof."
+msgstr "Дочерняя тема наследует стиль и функциональность родительской темы, вы можете легко обновлять родительскую тему, не теряя ее настройки. Вот почему мы настоятельно рекомендуем вам использовать дочернюю тему, чтобы защитить ваши настройки сайта от обновлений."
+
+#: lib/th-option/free-pro.php:62
+msgid "Top Slider Section"
+msgstr "Раздел верхнего слайдера"
+
+#: lib/th-option/free-pro.php:147
+msgid "Ajax Search"
+msgstr "Ajax-поиск"
+
+#: lib/th-option/free-pro.php:295
+msgid "Pro Theme"
+msgstr "Платная тема"
+
+#: lib/th-option/free-pro.php:88
+msgid "Product Carousel Section"
+msgstr "Раздел Карусель товаров"
+
+#: lib/th-option/free-pro.php:132
+msgid "Banner Section"
+msgstr "Раздел баннера"
+
+#: lib/th-option/tab-html.php:37
+msgid "Demo Import"
+msgstr "Импорт демо"
+
+#: lib/th-option/welcome.php:4
+msgid "1. Install Recommended Plugins"
+msgstr "1. Установите рекомендуемые плагины"
+
+#: lib/th-option/tab-html.php:38
+msgid "Get Child Theme"
+msgstr "Получить дочернюю тему"
+
+#: lib/th-option/welcome.php:38
+msgid "Go to Doc"
+msgstr "Перейти к документации"
+
+#: lib/th-option/get-child-theme.php:6
+msgid "That's why we highly recommend you to use Child theme to make your site update proof."
+msgstr "Вот почему мы настоятельно рекомендуем вам использовать дочернюю тему, чтобы защитить ваши настройки сайта от обновлений."
+
+#: lib/th-option/child-notify.php:63 lib/th-option/get-child-theme.php:7
+#: lib/th-option/notify.php:87
+msgid "Get Child Theme Now"
+msgstr "Получить дочернюю тему сейчас"
+
+#: lib/th-option/welcome.php:9
+msgid "To set up the HomePage in Big Store theme, Just follow the below given Instructions."
+msgstr "Чтобы настроить главную страницу в теме Big Store, просто следуйте приведенным ниже инструкциям."
+
+#: lib/th-option/welcome.php:5
+msgid "We highly Recommend to install ThemeHunk Customizer plugin to get all customization options in Big Store theme. Also install recommended plugins available in recommended tab."
+msgstr "Мы настоятельно рекомендуем установить плагин ThemeHunk Customizer, чтобы получить все параметры настройки в тему Big Store. Также установите рекомендуемые плагины."
+
+#: functions.php:109
+msgid "Themehunk Customizer (Highly Recommended)"
+msgstr "Themehunk Customizer (настоятельно рекомендуется)"
+
+#: lib/th-option/welcome.php:11
+msgid "Now go to Settings > Reading > Your homepage displays > A static page (select below) and set that page as your homepage."
+msgstr "Теперь перейдите в Настройки> Чтение> На главной странице отображать> Статическая страница (выберите ниже) и установите эту страницу в качестве главной."
+
+#: lib/th-option/welcome.php:10
+msgid "Go to Wp Dashboard > Pages > Add New > Create a Page using “Home Page Template” available in Page attribute."
+msgstr "Перейдите в Консоль WP > Страницы > Добавить новую > Создать страницу используя Шаблон главной страницы, доступный в атрибуте страницы."
+
+#: lib/th-option/th-option.php:49
+msgid "Welcome To %1s Theme"
+msgstr "Добро пожаловать в тему %1s"
+
+#: functions.php:374
+msgid "Close"
+msgstr "Закрыть"
+
+#: lib/th-option/need-help.php:23
+msgid "Our WordPress Theme is well documented, you can go with our documentation and learn to customize Big Store."
+msgstr "Наша тема WordPress хорошо документирована, вы можете воспользоваться нашей документацией и научиться настраивать Big Store."
+
+#: lib/th-option/need-help.php:22
+msgid "Documentation"
+msgstr "Документация"
+
+#: lib/th-option/free-pro.php:6
+msgid "Features"
+msgstr "Функции"
+
+#: lib/th-option/free-pro.php:163 lib/th-option/sidebar.php:34
+msgid "Support"
+msgstr "Поддержка"
+
+#: lib/th-option/sidebar.php:27
+msgid "Video Tutorials"
+msgstr "Видео уроки"
+
+#: lib/th-option/sidebar.php:29
+msgid "Watch Videos"
+msgstr "Смотреть видео"
+
+#: lib/th-option/sidebar.php:35
+msgid "Have a question, we are happy to help! Get in touch with our support team."
+msgstr "Есть вопросы? Мы рады помочь! Свяжитесь с нашей командой поддержки."
+
+#: lib/th-option/th-option.php:92
+msgid "Home Page"
+msgstr "Главная страница"
+
+#: lib/th-option/th-option.php:204
+msgid "Activated"
+msgstr "Активировано"
+
+#: lib/th-option/need-help.php:24
+msgid " Go to docs"
+msgstr " Перейти к документации"
+
+#: lib/th-option/need-help.php:2
+msgid "Contact Support"
+msgstr "Связаться с поддержкой"
+
+#: lib/th-option/need-help.php:11
+msgid "Create a child theme"
+msgstr "Создать дочернюю тему"
+
+#: lib/th-option/need-help.php:35
+msgid " Join our Facebook Group"
+msgstr " Присоединяйтесь к нашей группе в Facebook"
+
+#: lib/th-option/free-pro.php:55
+msgid "(Advanced)"
+msgstr "(Расширенные)"
+
+#: lib/th-option/free-pro.php:54 lib/th-option/free-pro.php:167
+msgid "(Basic)"
+msgstr "(Основные)"
+
+#: lib/th-option/free-pro.php:30
+msgid "(Four Layout)"
+msgstr "(Четыре макета)"
+
+#: lib/th-option/free-pro.php:29
+msgid "(One layout)"
+msgstr "(Один макет)"
+
+#: lib/th-option/free-pro.php:106
+msgid "(One Layouts)"
+msgstr "(Один макет)"
+
+#: lib/th-option/free-pro.php:170
+msgid "(Priority)"
+msgstr "(Приоритет)"
+
+#: lib/th-option/free-pro.php:109
+msgid "(Three Layouts)"
+msgstr "(Три макета)"
+
+#: lib/th-option/welcome.php:47
+msgid "3. Customize Your Website"
+msgstr "3. Настройте свой сайт"
+
+#: lib/th-option/welcome.php:57
+msgid "4. Customizer Links"
+msgstr "4. Настройте ссылки"
+
+#: lib/th-option/free-pro.php:298
+msgid "Access to all Pro features"
+msgstr "Доступ ко всем функциям Pro"
+
+#: lib/th-option/need-help.php:12
+msgid "Before modifying theme core files. You should create child theme to make those changes update proof. Please follow this link to create child theme."
+msgstr "Перед изменением основных файлов темы. Вы должны создать дочернюю тему, чтобы защитить изменения от обновления. Пожалуйста, перейдите по этой ссылке, чтобы создать дочернюю тему."
+
+#: lib/th-option/tab-html.php:78
+msgid "Click Here To Import Demo Content"
+msgstr "Нажмите тут чтоб импортировать Демо содержимое"
+
+#: lib/th-option/need-help.php:15
+msgid "Create Child Theme"
+msgstr "Создать дочернюю тему"
+
+#: lib/th-option/free-pro.php:38
+msgid "Footer Layout"
+msgstr "Макет подвала"
+
+#: lib/th-option/welcome.php:74
+msgid "Footer Section"
+msgstr "Раздел подвала"
+
+#: lib/th-option/free-pro.php:51
+msgid "Full Color & Background Control"
+msgstr "Полный контроль цветов и фона"
+
+#: lib/th-option/welcome.php:68
+msgid "Header Options"
+msgstr "Параметры заголовка"
+
+#: lib/th-option/tab-html.php:40
+msgid "Help"
+msgstr "Помощь"
+
+#: lib/th-option/need-help.php:3
+msgid "If you need any help you can contact to our support team"
+msgstr "Если вам нужна помощь, вы можете связаться с нашей службой поддержки"
+
+#: lib/th-option/tab-html.php:81
+msgid "Import Demo"
+msgstr "Импорт Демо"
+
+#: lib/th-option/need-help.php:31
+msgid "Join Group"
+msgstr "Присоединиться к группе"
+
+#: lib/th-option/sidebar.php:19
+msgid "Leave us a review"
+msgstr "Оставьте нам отзыв"
+
+#: lib/th-option/welcome.php:51
+msgid "Start Customize"
+msgstr "Приступить к настройке"
+
+#: lib/th-option/sidebar.php:21
+msgid "Submit review"
+msgstr "Отправить отзыв"
+
+#: lib/th-option/free-pro.php:75
+msgid "Tabbed Product Carousel Section"
+msgstr "Раздел товара с вкладками Карусель"
+
+#: lib/th-option/welcome.php:61
+msgid "Upload Logo"
+msgstr "Загрузить логотип"
+
+#: lib/th-option/sidebar.php:28
+msgid "Want a guide? We have video tutorials to walk you through getting started."
+msgstr "Хотите руководство? У нас есть видеоуроки, которые помогут вам начать работу."
+
+#: lib/th-option/welcome.php:8
+msgid "2. Setup Home Page"
+msgstr "2. Настройте главную страницу"
+
+#: lib/th-option/free-pro.php:273
+msgid "About Us Widget "
+msgstr "Виджет О нас "
+
+#: lib/th-option/free-pro.php:228
+msgid "Brand Section"
+msgstr "Раздел бренда"
+
+#: lib/th-option/welcome.php:16
+msgid "Home Page Activated"
+msgstr "Главная страница активирована"
+
+#: lib/th-option/free-pro.php:8
+msgid "Big Store Pro"
+msgstr "Big Store Pro"
+
+#: lib/th-option/th-option.php:176
+msgid "Details & Version"
+msgstr "Подробности и версии"
+
+#: lib/th-option/tab-html.php:31
+msgid "FREE THEME"
+msgstr "БЕСПЛАТНАЯ ТЕМА"
+
+#: lib/th-option/tab-html.php:39
+msgid "Free Vs Pro"
+msgstr "Бесплатная или платная"
+
+#: lib/th-option/need-help.php:5
+msgid "Need help ?"
+msgstr "Нужна помощь?"
+
+#: lib/th-option/tab-html.php:36
+msgid "Recommended Plugin"
+msgstr "Рекомендуемый плагин"
+
+#: lib/th-option/welcome.php:21
+msgid "Set Home Page"
+msgstr "Установить главную страницу"
+
+#: lib/th-option/sidebar.php:20
+msgid "We would love to hear your feedback."
+msgstr "Мы хотели бы услышать ваши отзывы."
+
+#: lib/th-option/free-pro.php:102
+msgid "Woo Category Section"
+msgstr "Раздел Категории WooCommerce"
+
+#: lib/th-option/tab-html.php:80
+msgid "You need to Install required plugins like- Themehunk Customizer, WooCommerce and One click demo import plugin. After installing required plugins import button will activate."
+msgstr "Вам необходимо установить необходимые плагины, такие как ThemeHunk Customizer, WooCommerce и One Click Demo Import. После установки необходимых плагинов активируется кнопка импорта."
+
+#: lib/th-option/free-pro.php:284
+msgid "Testimonial Widget "
+msgstr "Виджет Отзывы "
+
+#: lib/th-option/free-pro.php:299
+msgid "Get Big Store Pro Now"
+msgstr "Получите Big Store Pro сейчас"
+
+#: lib/th-option/welcome.php:71
+msgid "FrontPage Sections"
+msgstr "Разделы главной страницы"
+
+#: lib/th-option/welcome.php:49
+msgid "Big Store theme support live customizer for home page set up. Everything visible at home page can be changed through customize panel"
+msgstr "Тема Big Store поддерживает настройку главной страницы в режиме реального времени. Все, что отображается на главной странице, можно изменить с помощью панели настройки"
+
+#: lib/th-option/free-pro.php:217
+msgid "Big Featured Product Section"
+msgstr "Раздел Большой Рекомендуемый товар"
+
+#: lib/th-option/free-pro.php:14
+msgid "Section Hide Option"
+msgstr "Опция скрыть раздел"
+
+#: lib/th-option/free-pro.php:117
+msgid "Product List Carousel Section"
+msgstr "Раздел Карусель списка товара"
+
+#: lib/th-option/free-pro.php:195
+msgid "Four Custom Section"
+msgstr "4-й пользовательских раздела"
+
+#: lib/th-option/free-pro.php:250
+msgid "Product Multi Slide Widget"
+msgstr "Мультислайдный виджет товара"
+
+#: lib/th-option/free-pro.php:261
+msgid "Product Vertical tabbed Widget"
+msgstr "Виджет с вертикальной вкладкой товара"
+
+#: lib/th-option/free-pro.php:239
+msgid "Tabbed Product list Carousel Section"
+msgstr "Раздел Карусель списка товаров со вкладками"
+
+#: customizer/section/woo/tooltip.php:44
+msgid "Tooltip Background Color"
+msgstr "Цвет фона всплывающей подсказки"
+
+#: customizer/section/woo/tooltip.php:61
+msgid "Tooltip Text Color"
+msgstr "Цвет текста всплывающей подсказки"
+
+#: functions.php:365
+msgid "Add To Cart"
+msgstr "Добавить в корзину"
+
+#: functions.php:368
+msgid "Compare"
+msgstr "Сравнить"
+
+#: customizer/section/woo/tooltip.php:103
+msgid "Add To Cart Tooltip Text"
+msgstr "Текст подсказки Добавить в корзину"
+
+#: customizer/section/woo/tooltip.php:160
+msgid "Compare button Tooltip Text"
+msgstr "Текст подсказки кнопки сравнения"
+
+#: functions.php:367
+msgid "Quickview"
+msgstr "Быстрый просмотр"
+
+#: customizer/section/woo/tooltip.php:15
+msgid "Header Tooltip Enable."
+msgstr "Включить всплывающую подсказку заголовка."
+
+#: customizer/section/woo/tooltip.php:27
+msgid "Page Tooltip Enable."
+msgstr "Включить всплывающую подсказку страницы."
+
+#: customizer/register-panels-and-sections.php:694
+msgid "Tooltip Option"
+msgstr "Параметры всплывающей подсказки"
+
+#: customizer/section/woo/tooltip.php:122
+msgid "Wishlist Button Tooltip Text"
+msgstr "Текст всплывающей подсказки кнопки списка пожеланий"
+
+#: customizer/section/woo/tooltip.php:141
+msgid "Quick View button Tooltip Text"
+msgstr "Кнопка быстрого просмотра: текст всплывающей подсказки"
+
+#: functions.php:114 functions.php:184
+msgid "TH Advance Product Search"
+msgstr "TH Advance Product Search"
+
+#: inc/header-function.php:884
+msgid "Please Install \"th advance product search\" Plugin"
+msgstr "Пожалуйста установите плагин \"TH Advance Product Search\""
+
+#: functions.php:134
+msgid "TH Variation Swatches"
+msgstr "TH Variation Swatches"
+
+#: customizer/section/layout/footer/bottom-footer22.php:52
+msgid "Menu (pro)"
+msgstr "Меню (pro)"
+
+#: customizer/section/layout/footer/bottom-footer22.php:54
+msgid "Social Media (pro)"
+msgstr "Соцсети (pro)"
+
+#: customizer/section/layout/footer/bottom-footer22.php:53
+msgid "Widget (pro)"
+msgstr "Виджет (Pro)"
+
+#: customizer/section/color/below-header-color.php:29
+msgid "Category Text Color"
+msgstr "Цвет текста категории"
+
+#: customizer/section/color/below-header-color.php:44
+msgid "Category Icon Color"
+msgstr "Цвет значка категории"
+
+#: customizer/section/woo/shop.php:29
+msgid "Shop Page Pagination"
+msgstr "Пагинация страницы магазина"
+
+#: customizer/section/layout/header/main-header.php:113
+msgid "#"
+msgstr "#"
+
+#: customizer/section-ordering.php:25
+#: customizer/section/color/above-footer-color.php:25
+#: customizer/section/color/above-header-color.php:15
+#: customizer/section/color/below-header-color.php:14
+#: customizer/section/color/below-header-color.php:61
+#: customizer/section/color/main-header-color.php:25
+#: customizer/section/layout/header/loader.php:23
+msgid "Background Color"
+msgstr "Цвет фона"
+
+#: customizer/register-panels-and-sections.php:332
+msgid "Below Header"
+msgstr "Ниже заголовка"
+
+#: customizer/section/layout/footer/above-footer.php:354
+#: customizer/section/layout/header/above-header.php:364
+msgid "Border Color"
+msgstr "Цвет рамки"
+
+#: customizer/repeater/class-big-store-repeater.php:529
+#: customizer/repeater/class-big-store-repeater.php:680
+#: customizer/section/layout/header/main-header.php:100
+#: customizer/section/layout/header/main-header.php:106
+msgid "Button Text"
+msgstr "Текст кнопки"
+
+#: inc/header-function.php:803
+msgid "Categories"
+msgstr "Категории"
+
+#: customizer/register-panels-and-sections.php:398
+#: customizer/section/layout/header/main-header.php:297
+msgid "Category"
+msgstr "Категории"
+
+#: customizer/section/layout/header/main-header.php:71
+msgid "center"
+msgstr "по центру"
+
+#: customizer/background/class-big-store-background-image-control.php:295
+msgid "Center Center"
+msgstr "В самом центре"
+
+#: customizer/background/class-big-store-background-image-control.php:242
+msgid "Choose Image"
+msgstr "Выбрать изображение"
+
+#: customizer/repeater/class-big-store-repeater.php:448
+#: customizer/repeater/class-big-store-repeater.php:459
+#: customizer/repeater/class-big-store-repeater.php:600
+#: customizer/repeater/class-big-store-repeater.php:610
+#: customizer/section/color/below-header-color.php:77
+msgid "Color"
+msgstr "Цвет"
+
+#: customizer/background/class-big-store-background-image-control.php:285
+msgid "Contain"
+msgstr "Вместить"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/content-single.php:35
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr "Читать далее<span class=\"screen-reader-text\"> \"%s\"</span>"
+
+#: customizer/background/class-big-store-background-image-control.php:239
+#: customizer/background/class-big-store-background-image-control.php:283
+msgid "Default"
+msgstr "По умолчанию"
+
+#: customizer/section-ordering.php:10
+#: customizer/section/layout/header/loader.php:65
+msgid "Enable"
+msgstr "Включить"
+
+#: customizer/section/layout/blog/blog.php:34
+msgid "Excerpt Length"
+msgstr "Длина отрывка"
+
+#: customizer/background/class-big-store-background-image-control.php:299
+msgid "Fixed"
+msgstr "Фиксировано"
+
+#: customizer/register-panels-and-sections.php:103
+#: customizer/register-panels-and-sections.php:433
+msgid "Footer"
+msgstr "Подвал"
+
+#: inc/admin-function.php:41
+msgid "Footer Menu"
+msgstr "Меню подвала"
+
+#: inc/woocommerce/woo-core.php:513 inc/woocommerce/woo-core.php:517
+msgid "Grid View"
+msgstr "В виде сетки"
+
+#: customizer/register-panels-and-sections.php:62
+#: customizer/register-panels-and-sections.php:310
+#: customizer/register-panels-and-sections.php:380
+msgid "Header"
+msgstr "Заголовок"
+
+#: lib/breadcrumbs/breadcrumbs.php:250
+msgid "Home"
+msgstr "Главная"
+
+#: customizer/section-ordering.php:39
+msgid "Icon Color"
+msgstr "Цвет значка"
+
+#: customizer/register-panels-and-sections.php:57
+#: customizer/section/layout/footer/above-footer.php:17
+#: customizer/section/layout/footer/bottom-footer22.php:16
+#: customizer/section/layout/footer/widget-footer.php:16
+#: customizer/section/layout/header/above-header.php:32
+msgid "Layout"
+msgstr "Макет"
+
+#: customizer/section/layout/header/main-header.php:70
+#: customizer/section/layout/header/main-header.php:183
+msgid "Left"
+msgstr "Слева"
+
+#: customizer/background/class-big-store-background-image-control.php:290
+msgid "Left Bottom"
+msgstr "Слева внизу"
+
+#: customizer/background/class-big-store-background-image-control.php:289
+msgid "Left Center"
+msgstr "Слева по центру"
+
+#: lib/page-meta-box/bigstore-page-meta-box.php:38
+msgid "Left Sidebar"
+msgstr "Область виджетов слева"
+
+#: customizer/background/class-big-store-background-image-control.php:288
+msgid "Left Top"
+msgstr "Слева сверху"
+
+#: customizer/repeater/class-big-store-repeater.php:519
+#: customizer/repeater/class-big-store-repeater.php:538
+#: customizer/repeater/class-big-store-repeater.php:671
+#: customizer/repeater/class-big-store-repeater.php:689
+#: customizer/repeater/class-big-store-repeater.php:916
+#: customizer/repeater/class-big-store-repeater.php:942
+msgid "Link"
+msgstr "Ссылка"
+
+#: customizer/section/color/above-footer-color.php:119
+#: customizer/section/color/above-header-color.php:57
+#: customizer/section/color/below-header-color.php:103
+#: customizer/section/color/global-color.php:30
+msgid "Link Color"
+msgstr "Цвет ссылки"
+
+#: customizer/section/color/above-footer-color.php:133
+#: customizer/section/color/below-header-color.php:117
+#: customizer/section/color/global-color.php:45
+msgid "Link Hover Color"
+msgstr "Цвет ссылки при наведении"
+
+#: inc/woocommerce/woo-core.php:515 inc/woocommerce/woo-core.php:519
+msgid "List View"
+msgstr "В виде списка"
+
+#: customizer/register-panels-and-sections.php:347
+#: customizer/register-panels-and-sections.php:389
+msgid "Main Menu"
+msgstr "Главное меню"
+
+#: customizer/section/layout/footer/above-footer.php:53
+#: customizer/section/layout/footer/above-footer.php:139
+#: customizer/section/layout/footer/above-footer.php:222
+#: customizer/section/layout/header/above-header.php:236
+#: inc/header-function.php:799
+msgid "Menu"
+msgstr "Меню"
+
+#: customizer/register-panels-and-sections.php:364
+msgid "Mobile"
+msgstr "Мобильный"
+
+#: customizer/background/class-big-store-background-image-control.php:277
+msgid "No Repeat"
+msgstr "Без повторений"
+
+#: lib/page-meta-box/bigstore-page-meta-box.php:37
+msgid "No Sidebar"
+msgstr "Без области виджетов"
+
+#: customizer/repeater/class-big-store-repeater.php:875
+#: customizer/section/layout/footer/above-footer.php:51
+#: customizer/section/layout/footer/above-footer.php:137
+#: customizer/section/layout/footer/above-footer.php:220
+#: customizer/section/layout/footer/bottom-footer22.php:50
+#: customizer/section/layout/header/above-header.php:234
+#: customizer/section/layout/header/main-header.php:88
+#: customizer/section/woo/product.php:18
+msgid "None"
+msgstr "Отсутствует"
+
+#. Translators: %s is the page number.
+#: lib/breadcrumbs/breadcrumbs.php:256
+msgid "Page %s"
+msgstr "Страница %s"
+
+#: template-parts/content-page.php:17 template-parts/content-single.php:46
+msgid "Pages:"
+msgstr "Страницы:"
+
+#: customizer/repeater/class-big-store-repeater.php:480
+#: customizer/repeater/class-big-store-repeater.php:631
+msgid "Price"
+msgstr "Цена"
+
+#: customizer/section/layout/blog/blog.php:54
+msgid "Read More Text"
+msgstr "Текст Читать далее"
+
+#: customizer/section/layout/header/main-header.php:72
+#: customizer/section/layout/header/main-header.php:185
+msgid "Right"
+msgstr "Справа"
+
+#: customizer/background/class-big-store-background-image-control.php:293
+msgid "Right Bottom"
+msgstr "Справа внизу"
+
+#: customizer/background/class-big-store-background-image-control.php:292
+msgid "Right Center"
+msgstr "Справа по центру"
+
+#: lib/page-meta-box/bigstore-page-meta-box.php:36
+msgid "Right Sidebar"
+msgstr "Область виджетов справа"
+
+#: customizer/background/class-big-store-background-image-control.php:291
+msgid "Right Top"
+msgstr "Справа сверху"
+
+#: customizer/background/class-big-store-background-image-control.php:300
+msgid "Scroll"
+msgstr "Прокрутка"
+
+#: customizer/register-panels-and-sections.php:110
+#: customizer/register-panels-and-sections.php:424
+#: lib/page-meta-box/bigstore-page-meta-box.php:31
+msgid "Sidebar"
+msgstr "Область виджетов"
+
+#: customizer/section/color/above-footer-color.php:105
+#: customizer/section/color/above-header-color.php:42
+#: customizer/section/color/global-color.php:61
+#: customizer/section/color/main-header-color.php:52
+msgid "Text Color"
+msgstr "Цвет текста"
+
+#: customizer/repeater/class-big-store-repeater.php:469
+#: customizer/repeater/class-big-store-repeater.php:620
+msgid "Title"
+msgstr "Заголовок"
+
+#: customizer/section/color/global-color.php:76
+msgid "Title Color"
+msgstr "Цвет заголовка"
+
+#: inc/woocommerce/woo-core.php:92
+msgid "WooCommerce Sidebar"
+msgstr "Область виджетов WooCommerce"
+
+#: lib/breadcrumbs/breadcrumbs.php:249
+msgctxt "breadcrumbs aria label"
+msgid "Breadcrumbs"
+msgstr "Навигационные цепочки"
+
+#: 404.php:21
+msgid "404"
+msgstr "404"
+
+#: lib/breadcrumbs/breadcrumbs.php:251
+msgid "404 Not Found"
+msgstr "Не найдено 404"
+
+#: 404.php:22
+msgid "Oops! That page can&rsquo;t be found."
+msgstr "Упс! Страница не найдена."
+
+#: lib/breadcrumbs/breadcrumbs.php:252
+msgid "Archives"
+msgstr "Архивы"
+
+#: 404.php:26
+msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr "Похоже, что здесь ничего найдено. Может попробовать поискать?"
+
+#. Translators: %s is the search query. The HTML entities are opening and
+#. closing curly quotes.
+#: lib/breadcrumbs/breadcrumbs.php:254
+msgid "Search results for &#8220;%s&#8221;"
+msgstr "Результаты поиска для &#8220;%s&#8221;"
+
+#: header.php:74
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+#. Translators: Minute archive title. %s is the minute time format.
+#: lib/breadcrumbs/breadcrumbs.php:258
+msgid "Minute %s"
+msgstr "Минута %s"
+
+#. Translators: Weekly archive title. %s is the week date format.
+#: lib/breadcrumbs/breadcrumbs.php:260
+msgid "Week %s"
+msgstr "Неделя %s"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/content-page.php:29
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr "Изменить <span class=\"screen-reader-text\">%s</span>"
+
+#: template-parts/content-none.php:14
+msgid "Nothing Found"
+msgstr "Ничего не найдено"
+
+#: lib/breadcrumbs/breadcrumbs.php:729
+msgctxt "minute archives time format"
+msgid "i"
+msgstr "i"
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:25
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr "Готовы опубликовать первую запись? <a href=\"%1$s\">Начните здесь</a>."
+
+#: template-parts/content-none.php:38
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgstr "Нет соответствий для ваших условий поиска. Пожалуйста, попробуйте снова с другими ключевыми словами."
+
+#: lib/breadcrumbs/breadcrumbs.php:762 lib/breadcrumbs/breadcrumbs.php:791
+#: lib/breadcrumbs/breadcrumbs.php:818 lib/breadcrumbs/breadcrumbs.php:845
+#: lib/breadcrumbs/breadcrumbs.php:1186
+msgctxt "yearly archives date format"
+msgid "Y"
+msgstr "Y"
+
+#: lib/breadcrumbs/breadcrumbs.php:763 lib/breadcrumbs/breadcrumbs.php:819
+#: lib/breadcrumbs/breadcrumbs.php:1190
+msgctxt "monthly archives date format"
+msgid "F"
+msgstr "F"
+
+#: lib/breadcrumbs/breadcrumbs.php:764 lib/breadcrumbs/breadcrumbs.php:1194
+msgctxt "daily archives date format"
+msgid "j"
+msgstr "j"
+
+#: customizer/background/class-big-store-background-image-control.php:236
+#: customizer/background/class-big-store-background-image-control.php:241
+msgid "Select Image"
+msgstr "Выбрать изображение"
+
+#: lib/breadcrumbs/breadcrumbs.php:792
+msgctxt "weekly archives date format"
+msgid "W"
+msgstr "W"
+
+#: customizer/background/class-big-store-background-image-control.php:237
+msgid "Change Image"
+msgstr "Изменить изображение"
+
+#: customizer/background/class-big-store-background-image-control.php:240
+msgid "No image selected"
+msgstr "Изображения не выбрано"
+
+#: lib/th-option/tab-html.php:35
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: customizer/background/class-big-store-background-image-control.php:258
+msgid "Background Size"
+msgstr "Размер фона"
+
+#: customizer/background/class-big-store-background-image-control.php:259
+msgid "Background Position"
+msgstr "Позиция фона"
+
+#: customizer/background/class-big-store-background-image-control.php:260
+msgid "Background Attachment"
+msgstr "Привязка фона"
+
+#: lib/th-option/sidebar.php:36
+msgid "Submit a Ticket"
+msgstr "Создать тикет"
+
+#: lib/th-option/th-option.php:209
+msgid "Install Now"
+msgstr "Установить сейчас"
+
+#: lib/th-option/th-option.php:231
+msgid "Activate Now"
+msgstr "Активировать сейчас"
+
+#: customizer/repeater/class-big-store-repeater.php:164
+msgid "Add new field"
+msgstr "Добавить новое поле"
+
+#: customizer/repeater/class-big-store-repeater.php:491
+#: customizer/repeater/class-big-store-repeater.php:642
+msgid "Number"
+msgstr "Число"
+
+#: customizer/repeater/class-big-store-repeater.php:501
+#: customizer/repeater/class-big-store-repeater.php:653
+msgid "Subtitle"
+msgstr "Подзаголовок"
+
+#: inc/footer-function.php:68 inc/footer-function.php:78
+#: inc/footer-function.php:83 inc/footer-function.php:94
+#: inc/footer-function.php:99 inc/footer-function.php:104
+#: inc/footer-function.php:118 inc/footer-function.php:123
+#: inc/footer-function.php:128 inc/footer-function.php:137
+#: inc/footer-function.php:152 inc/footer-function.php:157
+#: inc/footer-function.php:162 inc/footer-function.php:176
+#: inc/footer-function.php:181 inc/footer-function.php:186
+#: inc/footer-function.php:198 inc/footer-function.php:203
+#: inc/footer-function.php:211 inc/footer-function.php:216
+#: inc/footer-function.php:250 inc/footer-function.php:283
+#: inc/footer-function.php:316 inc/footer.php:65 inc/footer.php:99
+#: inc/footer.php:133 inc/header-function.php:104 inc/header-function.php:154
+#: inc/header-function.php:204
+msgid "Add Widget"
+msgstr "Добавить виджет"
+
+#: customizer/repeater/class-big-store-repeater.php:548
+#: customizer/repeater/class-big-store-repeater.php:698
+msgid "Shortcode"
+msgstr "Шорткод"
+
+#: customizer/repeater/class-big-store-repeater.php:833
+#: customizer/repeater/class-big-store-repeater.php:856
+msgid "Upload Image"
+msgstr "Загрузить изображение"
+
+#: customizer/repeater/class-big-store-repeater.php:853
+#: customizer/repeater/class-big-store-repeater.php:874
+msgid "Logo Image"
+msgstr "Изображение логотипа"
+
+#: customizer/repeater/class-big-store-repeater.php:869
+msgid "Image type"
+msgstr "Тип изображения"
+
+#: inc/admin-function.php:39
+msgid "Main"
+msgstr "Основное"
+
+#: inc/admin-function.php:477
+msgid "Search Results for: %s"
+msgstr "Результаты поиска: %s"
+
+#: inc/blog-function.php:87
+msgid "Read More"
+msgstr "Читайте далее"
+
+#: customizer/repeater/class-big-store-repeater.php:924
+#: customizer/repeater/class-big-store-repeater.php:962
+msgid "Add Icon"
+msgstr "Добавить значок"
+
+#: inc/blog-function.php:107 inc/blog-function.php:108
+msgid "&nbsp;"
+msgstr "&nbsp;"
+
+#: customizer/register-panels-and-sections.php:24
+msgid "WordPress Default"
+msgstr "WordPress по умолчанию"
+
+#: inc/woocommerce/woo-core.php:359
+msgid "Quick View"
+msgstr "Быстрый просмотр"
+
+#: customizer/register-panels-and-sections.php:96 inc/admin-function.php:484
+msgid "Blog"
+msgstr "Блог"
+
+#: inc/woocommerce/woo-core.php:588 inc/woocommerce/woo-core.php:590
+msgid "Load More"
+msgstr "Загрузить еще"
+
+#: customizer/register-panels-and-sections.php:157
+msgid "Preloader"
+msgstr "Анимация загрузки"
+
+#: inc/woocommerce/woo-function.php:422 inc/woocommerce/woo-function.php:456
+msgid "No categories"
+msgstr "Нет категорий"
+
+#: inc/woocommerce/quick-view/quick-view-product-image.php:51
+msgid "Placeholder"
+msgstr "Заполнитель"
+
+#. translators: 1: title.
+#: comments.php:34
+msgid "One thought on &ldquo;%1$s&rdquo;"
+msgstr "Один комментарий к &ldquo;%1$s&rdquo;"
+
+#: customizer/register-panels-and-sections.php:220
+#: customizer/register-panels-and-sections.php:565
+msgid "Banner"
+msgstr "Баннер"
+
+#: customizer/register-panels-and-sections.php:243
+#: customizer/register-panels-and-sections.php:581
+msgid "Brand"
+msgstr "Бренд"
+
+#: customizer/register-panels-and-sections.php:372
+#: lib/th-option/free-pro.php:206
+msgid "Off Canvas Sidebar"
+msgstr "Боковая панель Off Canvas"
+
+#: customizer/register-panels-and-sections.php:474
+msgid "Product"
+msgstr "Товар"
+
+#: customizer/register-panels-and-sections.php:482
+msgid "Shopping Cart"
+msgstr "Корзина для покупок"
+
+#: customizer/register-panels-and-sections.php:491
+msgid "Sale Badge"
+msgstr "Бейдж распродажи"
+
+#: customizer/register-panels-and-sections.php:499
+#: customizer/register-panels-and-sections.php:672
+msgid "Single Product"
+msgstr "Отдельный товар"
+
+#: customizer/register-panels-and-sections.php:510
+msgid "Frontpage"
+msgstr "Главная страница"
+
+#: customizer/register-panels-and-sections.php:656
+msgid "Content Color"
+msgstr "Цвет содержимого"
+
+#: customizer/register-panels-and-sections.php:665
+msgid "Product Style"
+msgstr "Стиль товара"
+
+#: customizer/register-panels-and-sections.php:679
+msgid "Cart Page"
+msgstr "Страница корзины"
+
+#: customizer/register-panels-and-sections.php:686
+msgid "Shop Page"
+msgstr "Страница магазина"
+
+#: customizer/models/class-big-store-defaults-models.php:166
+msgid "Development"
+msgstr "Разработка"
+
+#: customizer/models/class-big-store-defaults-models.php:174
+msgid "Design"
+msgstr "Дизайн"
+
+#: customizer/models/class-big-store-defaults-models.php:239
+msgid "Developer"
+msgstr "Разработчик"
+
+#: customizer/models/class-big-store-defaults-models.php:293
+#: customizer/models/class-big-store-defaults-models.php:319
+msgid "Designer"
+msgstr "Дизайнер"
+
+#: customizer/section/color/above-footer-color.php:71
+msgid "Background Image"
+msgstr "Изображение фона"
+
+#: customizer/section/color/global-color.php:15
+msgid "Theme Color"
+msgstr "Цвет темы"
+
+#: customizer/section/layout/footer/above-footer.php:54
+#: customizer/section/layout/footer/above-footer.php:140
+#: customizer/section/layout/footer/above-footer.php:223
+#: customizer/section/layout/header/above-header.php:237
+msgid "Widget"
+msgstr "Виджет"
+
+#: customizer/section/layout/footer/above-footer.php:133
+#: customizer/section/layout/header/above-header.php:145
+msgid "Column 2"
+msgstr "Столбец 2"
+
+#: customizer/section/layout/footer/above-footer.php:216
+#: customizer/section/layout/header/above-header.php:230
+msgid "Column 3"
+msgstr "Столбец 3"
+
+#: customizer/section/layout/footer/above-footer.php:305
+#: customizer/section/layout/header/above-header.php:319
+msgid "Height"
+msgstr "Высота"
+
+#: customizer/section/layout/header/set-identity.php:27
+msgid "Retina Logo"
+msgstr "Логотип Retina"
+
+#: customizer/section/layout/header/set-identity.php:75
+msgid "Logo Width"
+msgstr "Ширина логотипа"
+
+#: customizer/section/layout/social-icon/social-icon.php:19
+msgid "Facebook URL"
+msgstr "URL-адрес Facebook"
+
+#: customizer/section/woo/shop.php:14
+msgid "Grid"
+msgstr "Сетка"
+
+#: customizer/section/woo/shop.php:15
+msgid "List"
+msgstr "Список"
+
+#: customizer/register-panels-and-sections.php:467 functions.php:149
+#: functions.php:178 lib/th-option/welcome.php:63
+msgid "Woocommerce"
+msgstr "WooCommerce"
+
+#: customizer/section/woo/shop.php:48
+msgid "Load More Text"
+msgstr "Загрузить больше текста"
+
+#: functions.php:155
+msgid "YITH WooCommerce Wishlist"
+msgstr "YITH WooCommerce Wishlist"
+
+#: customizer/register-panels-and-sections.php:340
+msgid "Square Icon"
+msgstr "Квадратный значок"
+
+#: customizer/section/layout/footer/above-footer.php:55
+#: customizer/section/layout/footer/above-footer.php:141
+#: customizer/section/layout/footer/above-footer.php:224
+#: customizer/section/layout/header/above-header.php:153
+#: customizer/section/layout/header/above-header.php:238
+msgid "Social Media"
+msgstr "Соцсети"
+
+#: customizer/section/layout/footer/above-footer.php:331
+#: customizer/section/layout/header/above-header.php:341
+msgid "Bottom Border"
+msgstr "Нижняя рамка"
+
+#: customizer/section/layout/header/main-header.php:128
+msgid "Call To"
+msgstr "Позвонить"
+
+#: functions.php:267 functions.php:276 functions.php:285 functions.php:294
+#: functions.php:303 functions.php:312
+msgid "Add widgets here to appear in top footer."
+msgstr "Добавьте виджеты сюда, чтоб они отображались в верхней части подвала."
+
+#: template-parts/author-bio.php:18
+msgid "Written by"
+msgstr "Написано"
+
+#: lib/breadcrumbs/breadcrumbs.php:712
+msgctxt "minute and hour archives time format"
+msgid "g:i a"
+msgstr "H:i"
+
+#: lib/page-meta-box/bigstore-page-meta-box.php:25
+msgid "Dynamic Sidebar"
+msgstr "Динамическая область виджетов"
+
+#: customizer/repeater/class-big-store-repeater.php:510
+#: customizer/repeater/class-big-store-repeater.php:662
+#: customizer/section/layout/footer/above-footer.php:52
+#: customizer/section/layout/footer/above-footer.php:67
+#: customizer/section/layout/footer/above-footer.php:138
+#: customizer/section/layout/footer/above-footer.php:152
+#: customizer/section/layout/footer/above-footer.php:221
+#: customizer/section/layout/footer/above-footer.php:235
+#: customizer/section/layout/footer/bottom-footer22.php:51
+#: customizer/section/layout/footer/bottom-footer22.php:70
+#: customizer/section/layout/header/above-header.php:65
+#: customizer/section/layout/header/above-header.php:81
+#: customizer/section/layout/header/above-header.php:166
+#: customizer/section/layout/header/above-header.php:235
+#: customizer/section/layout/header/above-header.php:252
+msgid "Text"
+msgstr "Текст"
+
+#: functions.php:366 inc/header-function.php:436
+msgid "Wishlist"
+msgstr "Список пожеланий"
+
+#: customizer/repeater/class-big-store-repeater.php:782
+#: customizer/repeater/class-big-store-repeater.php:872
+msgid "Icon"
+msgstr "Значок"
+
+#. translators: Fontawesome link with full list of icons available
+#: customizer/repeater/class-big-store-repeater.php:788
+msgid "Note: Some icons may not be displayed here. You can see the full list of icons at Fontawesome Website."
+msgstr "Примечание. Некоторые значки могут здесь не отображаться. Вы можете увидеть полный список значков на веб-сайте Fontawesome."
+
+#: customizer/repeater/class-big-store-repeater.php:830
+#: customizer/repeater/class-big-store-repeater.php:873
+msgid "Image"
+msgstr "Изображение"
+
+#: inc/admin-function.php:38
+msgid "Header Above Menu"
+msgstr "Заголовок над меню"
+
+#: customizer/repeater/class-big-store-repeater.php:889
+msgid "Social icons"
+msgstr "Значки соцсетей"
+
+#: customizer/repeater/class-big-store-repeater.php:919
+#: customizer/repeater/class-big-store-repeater.php:956
+msgid "Remove Icon"
+msgstr "Удалить значок"
+
+#: customizer/register-panels-and-sections.php:46
+msgid "Background"
+msgstr "Фон"
+
+#: inc/woocommerce/woo-core.php:101
+msgid "Product Sidebar"
+msgstr "Область виджетов товара"
+
+#: inc/woocommerce/woo-core.php:103
+msgid "This sidebar will be used on Single Product page."
+msgstr "Эта область виджетов используется на странице отдельного товара."
+
+#: customizer/register-panels-and-sections.php:87
+msgid "Exclude Category"
+msgstr "Исключить категорию"
+
+#: customizer/register-panels-and-sections.php:164
+msgid "Social Icon"
+msgstr "Значок соцсетей"
+
+#: functions.php:364
+msgid "Account"
+msgstr "Учётная запись"
+
+#: customizer/models/class-big-store-defaults-models.php:361
+#: customizer/models/class-big-store-defaults-models.php:365
+#: customizer/models/class-big-store-defaults-models.php:369
+#: customizer/models/class-big-store-defaults-models.php:373
+msgid "1008"
+msgstr "1008"
+
+#: customizer/section/color/main-header-color.php:67
+msgid "Link Color "
+msgstr "Цвет ссылки "
+
+#: customizer/section/layout/blog/blog.php:14
+msgid "Blog Post Content"
+msgstr "Содержимое записи блога"
+
+#: customizer/repeater/class-big-store-repeater.php:567
+#: customizer/repeater/class-big-store-repeater.php:710
+msgid "Delete field"
+msgstr "Удалить поле"
+
+#: customizer/register-panels-and-sections.php:173
+msgid "Frontpage Sections"
+msgstr "Разделы главной страницы"
+
+#: template-parts/content-none.php:44
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr "Запрошенную информацию найти не удалось. Возможно, будет полезен поиск по сайту."
+
+#: customizer/models/class-big-store-defaults-models.php:206
+#: customizer/models/class-big-store-defaults-models.php:214
+#: customizer/models/class-big-store-defaults-models.php:223
+msgid "\"Nunc eu elementum libero. Etiam egestas leo eget urna ultrices, in finibus eros gravida. Donec scelerisque pulvinar dapibus. Nam pretium risus sed metus ultrices blandit. Pellentesque rhoncus est non nunc ultricies accumsan. Nullam gravida turpis et lacinia cursus. Fusce iaculis mattis consectetur.\""
+msgstr "\"Nunc eu elementum libero. Etiam egestas leo eget urna ultrices, in finibus eros gravida. Donec scelerisque pulvinar dapibus. Nam pretium risus sed metus ultrices blandit. Pellentesque rhoncus est non nunc ultricies accumsan. Nullam gravida turpis et lacinia cursus. Fusce iaculis mattis consectetur.\""
+
+#. translators: 1: comment count number, 2: title.
+#: comments.php:40
+msgctxt "comments title"
+msgid "%1$s thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] "%1$s комментарий к %2$s"
+msgstr[1] "%1$s комментария к %2$s"
+msgstr[2] "%1$s комментариев к %2$s"
+
+#: customizer/section/layout/header/loader.php:39
+msgid "(You can also use GIF image.)"
+msgstr "(Вы также можете использовать изображение в формате GIF.)"
+
+#: customizer/register-panels-and-sections.php:70
+#: customizer/register-panels-and-sections.php:316
+msgid "Above Header"
+msgstr "Над заголовком"
+
+#: functions.php:230 functions.php:239 functions.php:248
+msgid "Add widgets here to appear in top header."
+msgstr "Добавьте сюда виджеты, чтобы они отображались в верхнем заголовке."
+
+#: functions.php:221
+msgid "Add widgets here to appear in your primary sidebar."
+msgstr "Добавьте сюда виджеты, которые будут отображаться на основной боковой панели."
+
+#: inc/woocommerce/woo-core.php:94
+msgid "Add widgets here to appear in your WooCommerce Sidebar."
+msgstr "Добавьте сюда виджеты, которые будут отображаться на боковой панели WooCommerce."
+
+#: customizer/section/layout/footer/above-footer.php:60
+#: customizer/section/layout/footer/above-footer.php:146
+#: customizer/section/layout/footer/above-footer.php:229
+#: customizer/section/layout/header/above-header.php:74
+#: customizer/section/layout/header/above-header.php:159
+#: customizer/section/layout/header/above-header.php:245
+#: inc/footer-function.php:235 inc/footer-function.php:269
+#: inc/footer-function.php:302 inc/footer.php:84 inc/footer.php:118
+#: inc/header-function.php:74 inc/header-function.php:124
+#: inc/header-function.php:174
+msgid "Add your content here"
+msgstr "Добавьте своё содержимое сюда"
+
+#: customizer/background/class-big-store-background-image-control.php:257
+msgid "Background Repeat"
+msgstr "Повторение фона"
+
+#: lib/breadcrumbs/breadcrumbs.php:248
+msgid "Browse:"
+msgstr "Обзор:"
+
+#: customizer/section/layout/header/main-header.php:90
+msgid "Button (Pro)"
+msgstr "Кнопка (Pro)"
+
+#: customizer/section/layout/header/main-header.php:119
+msgid "Button Link"
+msgstr "Ссылка кнопки"
+
+#: customizer/section/layout/header/main-header.php:147
+msgid "Call To Number"
+msgstr "Звонок на номер"
+
+#: customizer/section/layout/header/main-header.php:253
+msgid "Check to disable account icon in mobile device"
+msgstr "Установите флажок, чтобы отключить значок учетной записи на мобильном устройстве"
+
+#: customizer/section/layout/header/main-header.php:265
+msgid "Check to disable cart icon in mobile device"
+msgstr "Установите флажок, чтобы отключить значок корзины на мобильном устройстве"
+
+#: customizer/section/layout/footer/above-footer.php:47
+#: customizer/section/layout/footer/bottom-footer22.php:46
+#: customizer/section/layout/header/above-header.php:60
+msgid "Column 1"
+msgstr "Столбец 1"
+
+#: comments.php:63
+msgid "Comments are closed."
+msgstr "Обсуждение закрыто."
+
+#: customizer/extend-customizer/class-big-store-wp-customize-section.php:52
+msgid "Customizing"
+msgstr "Настройка"
+
+#: customizer/extend-customizer/class-big-store-wp-customize-section.php:50
+msgid "Customizing &#9656; %s"
+msgstr "Настройка &#9656; %s"
+
+#: customizer/section/layout/header/set-identity.php:40
+msgid "Display Site Title"
+msgstr "Отображать название сайта"
+
+#: customizer/custom-customizer.php:531
+msgid "Doc"
+msgstr "Документ"
+
+#: customizer/section/woo/product.php:45
+msgid "Enable Quick View."
+msgstr "Включить быстрый просмотр."
+
+#: customizer/section/layout/blog/blog.php:19
+msgid "Excerpt Content"
+msgstr "Содержание отрывка"
+
+#: functions.php:320
+msgid "Footer Widget Area %d"
+msgstr "Область виджетов в подвале %d"
+
+#: customizer/register-panels-and-sections.php:304 lib/th-option/welcome.php:62
+msgid "Global Colors"
+msgstr "Глобальные цвета"
+
+#: customizer/section/layout/footer/above-footer.php:100
+#: customizer/section/layout/footer/above-footer.php:185
+#: customizer/section/layout/footer/above-footer.php:285
+#: customizer/section/layout/header/above-header.php:114
+#: customizer/section/layout/header/above-header.php:182
+#: customizer/section/layout/header/above-header.php:285
+msgid "Go To Menu"
+msgstr "Перейти в меню"
+
+#: customizer/section/layout/footer/above-footer.php:117
+#: customizer/section/layout/footer/above-footer.php:202
+#: customizer/section/layout/footer/above-footer.php:251
+#: customizer/section/layout/header/above-header.php:131
+#: customizer/section/layout/header/above-header.php:216
+#: customizer/section/layout/header/above-header.php:268
+msgid "Go To Social Media"
+msgstr "Перейти в соцсети"
+
+#: customizer/section/layout/footer/above-footer.php:83
+#: customizer/section/layout/footer/above-footer.php:168
+#: customizer/section/layout/footer/above-footer.php:268
+#: customizer/section/layout/footer/widget-footer.php:64
+#: customizer/section/layout/header/above-header.php:97
+#: customizer/section/layout/header/above-header.php:199
+#: customizer/section/layout/header/above-header.php:301
+#: customizer/section/layout/header/main-header.php:164
+msgid "Go To Widget"
+msgstr "Перейти к виджету"
+
+#. Template Name of the theme
+msgid "Homepage Template"
+msgstr "Шаблон главной страницы"
+
+#: customizer/section/layout/blog/blog.php:76
+#: customizer/section/woo/shop.php:35
+msgid "Infinite Scroll (Pro)"
+msgstr "Бесконечная прокрутка (Pro)"
+
+#: lib/th-option/need-help.php:32
+msgid "Join the community of friendly ThemeHunk users. Get connected, share opinion, ask questions and help each other !"
+msgstr "Присоединяйтесь к сообществу пользователей ThemeHunk. Будьте на связи, делитесь мнениями, задавайте вопросы и помогайте друг другу!"
+
+#: functions.php:139
+msgid "Lead Form Builder"
+msgstr "Lead Form Builder"
+
+#: customizer/section/layout/blog/blog.php:75
+#: customizer/section/woo/shop.php:34
+msgid "Load More (Pro)"
+msgstr "Загрузить еще (Pro)"
+
+#: customizer/register-panels-and-sections.php:78
+#: customizer/register-panels-and-sections.php:324
+msgid "Main Header"
+msgstr "Основной заголовок"
+
+#: customizer/section/layout/blog/blog.php:20
+msgid "No Content"
+msgstr "Нет содержимого"
+
+#: inc/woocommerce/woo-core.php:254
+msgid "No more products to show."
+msgstr "Больше нет товаров для показа."
+
+#: lib/th-option/th-option.php:140
+msgid "No plugin specified"
+msgstr "Не указан плагин"
+
+#: functions.php:173
+msgid "One Click Demo Import"
+msgstr "One Click Demo Import"
+
+#: lib/th-option/th-option.php:161
+msgid "Plugin Successfully Activated"
+msgstr "Плагин успешно активирован"
+
+#: customizer/register-panels-and-sections.php:213
+#: customizer/register-panels-and-sections.php:533
+msgid "Product Carousel"
+msgstr "Карусель товаров"
+
+#: customizer/background/class-big-store-background-image-control.php:238
+msgid "Remove"
+msgstr "Удалить"
+
+#: customizer/register-panels-and-sections.php:206
+#: customizer/register-panels-and-sections.php:573
+msgid "Ribbon"
+msgstr "Лента"
+
+#: customizer/section/layout/header/main-header.php:84
+msgid "Right Column"
+msgstr "Правая колонка"
+
+#: searchform.php:12
+msgid "search.."
+msgstr "поиск.."
+
+#: customizer/register-panels-and-sections.php:355
+#: customizer/section/layout/header/main-header.php:209
+msgid "Sticky Header"
+msgstr "Прикрепленный заголовок"
+
+#: customizer/register-panels-and-sections.php:184
+#: customizer/register-panels-and-sections.php:541
+msgid "Tabbed Product Carousel"
+msgstr "Карусель похожих товаров"
+
+#: customizer/background/class-big-store-background-image-control.php:278
+msgid "Tile"
+msgstr "Плитка"
+
+#: customizer/register-panels-and-sections.php:39
+#: customizer/section-ordering.php:56
+#: customizer/section/color/above-footer-color.php:151
+#: customizer/section/color/above-header-color.php:76
+#: customizer/section/color/global-color.php:108
+#: customizer/section/layout/blog/blog.php:102
+#: customizer/section/layout/footer/above-footer.php:371
+#: customizer/section/layout/footer/bottom-footer22.php:88
+#: customizer/section/layout/footer/widget-footer.php:81
+#: customizer/section/layout/header/above-header.php:380
+#: customizer/section/layout/header/loader.php:55
+#: customizer/section/layout/header/main-header.php:283
+#: customizer/section/layout/header/set-identity.php:99
+#: customizer/section/layout/social-icon/social-icon.php:147
+#: customizer/section/woo/cart.php:80 customizer/section/woo/product.php:61
+#: customizer/section/woo/shop.php:64
+#: customizer/section/woo/single-product.php:174
+#: customizer/section/woo/tooltip.php:178
+msgid "To know more go with this"
+msgstr "Чтобы узнать больше, перейдите сюда"
+
+#: customizer/register-panels-and-sections.php:177
+#: customizer/register-panels-and-sections.php:517
+msgid "Top Slider"
+msgstr "Верхний слайдер"
+
+#: customizer/section/woo/single-product.php:29
+msgid "Up Sell Product"
+msgstr "Товар для доп. продаж"
+
+#: customizer/section/layout/header/above-header.php:67
+#: customizer/section/layout/header/above-header.php:152
+#: customizer/section/layout/header/main-header.php:92
+msgid "Widget (Pro)"
+msgstr "Виджет (Pro)"
+
+#: customizer/register-panels-and-sections.php:132
+msgid "Widget Footer"
+msgstr "Виджет подвала"
+
+#: functions.php:144
+msgid "WP Popup Builder – Popup Forms & Newsletter"
+msgstr "WP Popup Builder - всплывающие формы и информационная рассылка"
+
+#: customizer/section/woo/product.php:19
+msgid "Zoom"
+msgstr "Увеличить"
+
+#: customizer/section/woo/shop.php:10
+msgid "(Select layout to display products at shop page.)"
+msgstr "(Выберите макет для отображения товаров на странице магазина.)"
+
+#: customizer/section/layout/header/main-header.php:141
+msgid "+1800090098"
+msgstr "+1800090098"
+
+#: functions.php:258
+msgid "Add widgets here to appear in main header."
+msgstr "Добавьте виджеты сюда, чтоб они появились в основном заголовке."
+
+#: customizer/register-panels-and-sections.php:124
+#: customizer/register-panels-and-sections.php:440
+msgid "Above Footer"
+msgstr "Над подвалом"
+
+#: functions.php:228
+msgid "Above Header First Widget"
+msgstr "Первый виджет над заголовком"
+
+#: functions.php:237
+msgid "Above Header Second Widget"
+msgstr "Второй виджет над заголовком"
+
+#: functions.php:246
+msgid "Above Header Third Widget"
+msgstr "Третий виджет над заголовком"
+
+#: customizer/models/class-big-store-defaults-models.php:213
+msgid "Artist"
+msgstr "Исполнитель"
+
+#: inc/header-function.php:97 inc/header-function.php:147
+#: inc/header-function.php:197
+msgid "Assign Above header menu"
+msgstr "Назначить меню над заголовком"
+
+#: inc/footer-function.php:243 inc/footer-function.php:276
+#: inc/footer-function.php:309 inc/footer.php:57 inc/footer.php:91
+#: inc/footer.php:125
+msgid "Assign footer menu"
+msgstr "Назначить меню подвала"
+
+#: customizer/register-panels-and-sections.php:140
+msgid "Below Footer"
+msgstr "Ниже подвала"
+
+#: customizer/models/class-big-store-defaults-models.php:205
+#: customizer/models/class-big-store-defaults-models.php:222
+msgid "Business Owner"
+msgstr "Владелец бизнеса"
+
+#: customizer/section/layout/header/main-header.php:303
+msgid "Category Text"
+msgstr "Текст категории"
+
+#: customizer/section/layout/header/set-identity.php:55
+msgid "Display Tagline"
+msgstr "Отображать краткое описание"
+
+#: customizer/section/layout/header/main-header.php:22
+#: lib/th-option/free-pro.php:26
+msgid "Header Layout"
+msgstr "Разметка заголовка"
+
+#: customizer/models/class-big-store-defaults-models.php:238
+msgid "Gabriel"
+msgstr "Gabriel"
+
+#: customizer/section/layout/header/main-header.php:195
+msgid "Header Shadow"
+msgstr "Тень заголовка"
+
+#: lib/th-option/th-option.php:13
+msgid "Big Store Options"
+msgstr "Параметры Big Store"
+
+#: customizer/section/layout/header/main-header.php:241
+msgid "Check to disable whislist icon in mobile device"
+msgstr "Установите этот флажок, чтобы отключить значок списка пожеланий на мобильном устройстве"
+
+#: customizer/section/layout/header/main-header.php:315
+msgid "Choose Categories To Exclude"
+msgstr "Выбрать категории для исключения"
+
+#: customizer/section/layout/footer/bottom-footer22.php:63
+msgid "Copyright | Big Store| Developed by ThemeHunk"
+msgstr "Copyright | Big Store| Разработано ThemeHunk"
+
+#: customizer/repeater/class-big-store-repeater.php:169
+msgid "Customizer Repeater"
+msgstr "Настройки повторителя"
+
+#: customizer/background/class-big-store-background-image-control.php:296
+msgid "Center Bottom"
+msgstr "По центру внизу"
+
+#: customizer/background/class-big-store-background-image-control.php:294
+msgid "Center Top"
+msgstr "По центру вверху"
+
+#: customizer/section/woo/shop.php:9
+msgid "Display Product View"
+msgstr "Отображать просмотр товара"
+
+#: customizer/section/woo/single-product.php:108
+msgid "Display Related product"
+msgstr "Отображать сопутствующие товары"
+
+#: customizer/section/woo/single-product.php:100
+msgid "Related Product"
+msgstr "Сопутствующий товар"
+
+#: customizer/models/class-big-store-defaults-models.php:182
+msgid "Seo"
+msgstr "SEO"
+
+#: customizer/section/layout/social-icon/social-icon.php:117
+msgid "Dribble URL"
+msgstr "URL-адрес Dribble"
+
+#: customizer/section/layout/header/main-header.php:227
+msgid "Effect One"
+msgstr "Первый эффект"
+
+#: customizer/section/layout/header/main-header.php:228
+msgid "Effect Two"
+msgstr "Второй эффект"
+
+#: customizer/section/woo/checkout.php:22
+msgid "Enable Distraction Free Checkout."
+msgstr "Включите оформление заказа без отвлекающих факторов."
+
+#: customizer/section/layout/header/loader.php:8
+msgid "Enable Loader"
+msgstr "Включить анимацию загрузки"
+
+#: customizer/register-panels-and-sections.php:236
+#: customizer/register-panels-and-sections.php:589
+msgid "Highlight"
+msgstr "Выделение"
+
+#: customizer/section/layout/social-icon/social-icon.php:32
+msgid "LinkedIn URL"
+msgstr "URL-адрес LinkedIn"
+
+#: customizer/section/layout/header/main-header.php:66
+msgid "Menu Alignment"
+msgstr "Выравнивание меню"
+
+#: customizer/section/layout/header/main-header.php:179
+msgid "Mobile Menu"
+msgstr "Мобильное меню"
+
+#: customizer/section/layout/social-icon/social-icon.php:44
+msgid "Pinterest URL"
+msgstr "URL-адрес Pinterest"
+
+#: customizer/section/layout/blog/blog.php:70
+msgid "Post Pagination"
+msgstr "Пагинация записи"
+
+#: customizer/register-panels-and-sections.php:406 searchform.php:13
+msgid "Search"
+msgstr "Поиск"
+
+#: customizer/register-panels-and-sections.php:414
+msgid "Shop Icon"
+msgstr "Значок магазина"
+
+#: customizer/section/layout/social-icon/social-icon.php:130
+msgid "Skype URL"
+msgstr "URL-адрес Skype"
+
+#: customizer/section/woo/product.php:21
+msgid "Slide Swap (Pro)"
+msgstr "Замена слайдов (Pro)"
+
+#: customizer/section/layout/social-icon/social-icon.php:105
+msgid "Stumbleupon URL"
+msgstr "URL-адрес StumbleUpon"
+
+#: customizer/section/layout/social-icon/social-icon.php:81
+msgid "Tumblr URL"
+msgstr "URL-адрес Tumblr"
+
+#: customizer/section/layout/social-icon/social-icon.php:57
+msgid "Twitter URL"
+msgstr "URL-адрес Twitter"
+
+#: customizer/section/layout/social-icon/social-icon.php:93
+msgid "Youtube URL"
+msgstr "URL-адрес YouTube"
+
+#: customizer/section/woo/product.php:20
+msgid "Fade Swap (Pro)"
+msgstr "Замена затухания (Pro)"
+
+#: customizer/models/class-big-store-defaults-models.php:103
+#: customizer/models/class-big-store-defaults-models.php:109
+#: customizer/models/class-big-store-defaults-models.php:115
+#: customizer/models/class-big-store-defaults-models.php:121
+#: customizer/models/class-big-store-defaults-models.php:127
+#: customizer/models/class-big-store-defaults-models.php:133
+#: customizer/models/class-big-store-defaults-models.php:139
+#: customizer/models/class-big-store-defaults-models.php:145
+msgid "What do you want to know"
+msgstr "Что вы хотите узнать"
+
+#: customizer/register-panels-and-sections.php:193
+#: customizer/register-panels-and-sections.php:525
+msgid "Woo Category"
+msgstr "Категория WooCommerce"
+
+#: functions.php:256
+msgid "Main Header Widget"
+msgstr "Виджет основного заголовка"
+
+#: functions.php:202
+msgid "Megamenu plugin from Themehunk."
+msgstr "Плагин Megamenu от ThemeHunk."
+
+#: customizer/models/class-big-store-defaults-models.php:266
+msgid "Marketer"
+msgstr "Маркетолог"
+
+#: inc/woocommerce/woo-function.php:233
+msgid "Meta Information"
+msgstr "Мета информация"
+
+#: customizer/models/class-big-store-defaults-models.php:212
+msgid "Nataliya"
+msgstr "Nataliya"
+
+#: customizer/models/class-big-store-defaults-models.php:221
+#: customizer/models/class-big-store-defaults-models.php:292
+#: customizer/models/class-big-store-defaults-models.php:318
+msgid "Ramedrin"
+msgstr "Ramedrin"
+
+#: customizer/models/class-big-store-defaults-models.php:167
+#: customizer/models/class-big-store-defaults-models.php:175
+#: customizer/models/class-big-store-defaults-models.php:183
+msgid "Nam varius mauris eget sodales tempus. Quisque sollicitudin consectetur accumsan. Ut imperdiet mi velit, ut congue justo sagittis eget"
+msgstr "Nam varius mauris eget sodales tempus. Quisque sollicitudin consectetur accumsan. Ut imperdiet mi velit, ut congue justo sagittis eget"
+
+#. translators: Fontawesome link with full list of icons available
+#: customizer/repeater/class-big-store-repeater.php:894
+msgid "Note: Some icons may not be displayed here. You can see the full list of icons at Fontawesome website ."
+msgstr "Примечание. Некоторые значки могут здесь не отображаться. Вы можете посмотреть полный список иконок на сайте Fontawesome."
+
+#: customizer/models/class-big-store-defaults-models.php:105
+#: customizer/models/class-big-store-defaults-models.php:111
+#: customizer/models/class-big-store-defaults-models.php:117
+#: customizer/models/class-big-store-defaults-models.php:123
+#: customizer/models/class-big-store-defaults-models.php:129
+#: customizer/models/class-big-store-defaults-models.php:135
+#: customizer/models/class-big-store-defaults-models.php:141
+#: customizer/models/class-big-store-defaults-models.php:147
+msgid "Nulla et sodales nisl. Nam auctor quis odio eu congue. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+msgstr "Nulla et sodales nisl. Nam auctor quis odio eu congue. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+
+#: customizer/section/woo/cart.php:33
+#: customizer/section/woo/single-product.php:53
+#: customizer/section/woo/single-product.php:126
+msgid "Number Of Column To Show"
+msgstr "Количество столбцов для отображения"
+
+#: customizer/section/woo/cart.php:55
+#: customizer/section/woo/single-product.php:77
+#: customizer/section/woo/single-product.php:150
+msgid "Number Of Product To Show"
+msgstr "Количество товаров для отображения"
+
+#: functions.php:274
+msgid "Footer Top Second Widget"
+msgstr "2-й виджет верхней части подвала"
+
+#: functions.php:283
+msgid "Footer Top Third Widget"
+msgstr "3-й виджет верхней части подвала"
+
+#: functions.php:265
+msgid "Footer Top First Widget"
+msgstr "1-й виджет верхней части подвала"
+
+#: customizer/section/woo/checkout.php:38
+msgid "To know more go with this <a target=\"_blank\" href=\"%s\">Doc</a> !"
+msgstr "Чтобы узнать больше, ознакомьтесь с этим <a target=\"_blank\" href=\"%s\">Документом</a>!"
+
+#: customizer/background/class-big-store-background-image-control.php:279
+msgid "Tile Horizontally"
+msgstr "Плитка горизонтально"
+
+#: customizer/background/class-big-store-background-image-control.php:280
+msgid "Tile Vertically"
+msgstr "Плитка вертикально"
+
+#: inc/admin-function.php:40
+msgid "Sticky"
+msgstr "Прикрепить"
+
+#: customizer/register-panels-and-sections.php:199
+msgid "Product Tab Image Carousel"
+msgstr "Карусель изображений вкладки Товар"
+
+#: customizer/register-panels-and-sections.php:448
+msgid "Footer Widget"
+msgstr "Виджет подвала"
+
+#: customizer/register-panels-and-sections.php:456
+msgid "Bottom Footer"
+msgstr "Нижняя часть подвала"
+
+#: customizer/register-panels-and-sections.php:227
+#: customizer/register-panels-and-sections.php:549
+msgid "Product List Carousel"
+msgstr "Карусель списка товаров"
+
+#: customizer/register-panels-and-sections.php:613
+msgid "Custom Section"
+msgstr "Пользовательский раздел"
+
+#: customizer/register-panels-and-sections.php:621
+msgid "Custom Section Two"
+msgstr "Пользовательский 2-й раздел"
+
+#: customizer/register-panels-and-sections.php:629
+msgid "Custom Section Three"
+msgstr "Пользовательский 3-й раздел"
+
+#: customizer/register-panels-and-sections.php:638
+msgid "Custom Section Four"
+msgstr "Пользовательский 4-й раздел"
+
+#: customizer/models/class-big-store-defaults-models.php:70
+#: customizer/models/class-big-store-defaults-models.php:76
+#: customizer/models/class-big-store-defaults-models.php:82
+#: customizer/models/class-big-store-defaults-models.php:88
+msgid "Free Shiping"
+msgstr "Бесплатная доставка"
+
+#: customizer/models/class-big-store-defaults-models.php:71
+#: customizer/models/class-big-store-defaults-models.php:77
+#: customizer/models/class-big-store-defaults-models.php:83
+#: customizer/models/class-big-store-defaults-models.php:89
+msgid "On all order over "
+msgstr "При заказе на сумму свыше "
+
+#: customizer/models/class-big-store-defaults-models.php:204
+msgid "Surbhi"
+msgstr "Surbhi"
+
+#: customizer/models/class-big-store-defaults-models.php:265
+msgid "Maurics"
+msgstr "Maurics"
+
+#: customizer/models/class-big-store-defaults-models.php:240
+#: customizer/models/class-big-store-defaults-models.php:267
+#: customizer/models/class-big-store-defaults-models.php:294
+#: customizer/models/class-big-store-defaults-models.php:320
+msgid "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+msgstr "Lorem Ipsum - это просто фиктивный текст, используемый в полиграфии и типографском деле."
+
+#: customizer/section/color/below-header-color.php:158
+msgid "Sub Menu Link Color"
+msgstr "Цвет ссылки подменю"
+
+#: customizer/section/color/below-header-color.php:173
+msgid "Sub Menu Link Hover Color"
+msgstr "Цвет ссылки подменю при наведении"
+
+#: customizer/section/color/below-header-color.php:143
+msgid "Sub Menu BG Color"
+msgstr "Цвет фона подменю"
+
+#: customizer/section/layout/header/loader.php:38
+msgid "Pre Loader Image"
+msgstr "Изображение анимации загрузки"
+
+#: customizer/section/layout/header/main-header.php:134
+msgid "Call To Text"
+msgstr "Текст вызова"
+
+#: customizer/section/layout/header/main-header.php:223
+msgid "Sticky Header Effect"
+msgstr "Эффект прикрепленного заголовка"
+
+#: customizer/section/layout/blog/blog.php:18
+msgid "Full Content"
+msgstr "Всё содержимое"
+
+#: customizer/section/layout/social-icon/social-icon.php:8
+msgid "Show Original Color"
+msgstr "Показать исходный цвет"
+
+#: customizer/section/layout/blog/blog.php:85
+msgid "Force to disable sidebar in single page."
+msgstr "Принудительно отключить боковую панель на отдельной странице."
+
+#: customizer/section/layout/social-icon/social-icon.php:69
+msgid "Instagram URL"
+msgstr "URL-адрес Instagram"
+
+#: customizer/section/woo/single-product.php:14
+msgid "Force to disable sidebar in product page."
+msgstr "Принудительно отключите боковую панель на странице товара."
+
+#: functions.php:219
+msgid "Primary Sidebar"
+msgstr "Основная область виджетов"
+
+#: customizer/section/woo/product.php:14
+msgid "Product Image Hover Style"
+msgstr "Стиль изображение товара при наведении"
+
+#: customizer/section/woo/product.php:32
+msgid "Enable Product Tilte in Single line"
+msgstr "Включить название товара в отдельную строку"
+
+#: customizer/register-panels-and-sections.php:596
+msgid "Product Tab Image"
+msgstr "Изображение вкладки товара"
+
+#: functions.php:167
+msgid "Themehunk Customizer"
+msgstr "Themehunk Customizer"
+
+#: customizer/register-panels-and-sections.php:250
+#: customizer/register-panels-and-sections.php:603
+msgid "Big Featured Product"
+msgstr "Большой Рекомендуемый товар"
+
+#: customizer/background/class-big-store-background-image-control.php:284
+msgid "Cover"
+msgstr "Покрыть"
+
+#: customizer/section/woo/single-product.php:37
+msgid "Display up sell product"
+msgstr "Отображать товар для доп. продаж"
+
+#: customizer/register-panels-and-sections.php:262
+msgid "First Custom Section"
+msgstr "1-й пользовательский раздел"
+
+#: customizer/register-panels-and-sections.php:269
+msgid "Second Custom Section"
+msgstr "2-й пользовательский раздел"
+
+#: customizer/register-panels-and-sections.php:276
+msgid "Third Custom Section"
+msgstr "3-й пользовательский раздел"
+
+#: customizer/register-panels-and-sections.php:283
+msgid "Fourth Custom Section"
+msgstr "4-й пользовательский раздел"
+
+#: customizer/register-panels-and-sections.php:290
+#: lib/th-option/free-pro.php:184
+msgid "Section Ordering"
+msgstr "Порядок разделов"
+
+#: functions.php:301
+msgid "Footer Below Second Widget"
+msgstr "Второй виджет ниже подвала"
+
+#: functions.php:292
+msgid "Footer Below First Widget"
+msgstr "Первый виджет ниже подвала"
+
+#: functions.php:310
+msgid "Footer Below Third Widget"
+msgstr "Третий виджет ниже подвала"
+
+#: customizer/register-panels-and-sections.php:256
+#: customizer/register-panels-and-sections.php:557
+msgid "Tabbed Product List Carousel"
+msgstr "Карусель списка товаров со вкладками"
+
+#: inc/woocommerce/woocommerce-ajax.php:29
+msgid "<span class=\"count-item\">%d <span class=\"item\">item</span></span>"
+msgid_plural "<span class=\"count-item\">%d <span class=\"item\">items</span></span>"
+msgstr[0] "<span class=\"count-item\">%d <span class=\"item\">item</span></span>"
+msgstr[1] "<span class=\"count-item\">%d <span class=\"товара\">items</span></span>"
+msgstr[2] "<span class=\"count-item\">%d <span class=\"товаров\">items</span></span>"
+
+#: customizer/register-panels-and-sections.php:148
+msgid "RTL"
+msgstr "RTL"
+
+#: customizer/register-panels-and-sections.php:300
+msgid "Total Color & BG Options"
+msgstr "Все варианты цвета и фона"
+
+#: customizer/section/layout/blog/blog.php:74
+#: customizer/section/woo/shop.php:33
+msgid "Numbered"
+msgstr "Нумерация"
+
+#: customizer/register-panels-and-sections.php:647
+msgid "Pan / Mobile Menu Color"
+msgstr "Цвет меню панели /мобильных"
+
+#: lib/breadcrumbs/breadcrumbs.php:746
+msgctxt "hour archives time format"
+msgid "g a"
+msgstr "H"
+
+#. Author URI of the theme
+#, gp-priority: low
+msgid "https://www.themehunk.com"
+msgstr "https://www.themehunk.com"
+
+#. Author of the theme
+#: lib/th-option/th-option.php:47
+#, gp-priority: low
+msgid "ThemeHunk"
+msgstr "ThemeHunk"
+
+#. Theme URI of the theme
+#, gp-priority: low
+msgid "https://themehunk.com/product/big-store/"
+msgstr "https://themehunk.com/product/big-store/"

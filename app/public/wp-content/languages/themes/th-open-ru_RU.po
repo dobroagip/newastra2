@@ -1,0 +1,112 @@
+# Translation of Themes - Th Open in Russian
+# This file is distributed under the same license as the Themes - Th Open package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2023-03-01 17:11:41+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.0.0-alpha.4\n"
+"Language: ru\n"
+"Project-Id-Version: Themes - Th Open\n"
+
+#. Description of the theme
+#, gp-priority: high
+msgid "Th Open is a powerful responsive eCommerce WordPress theme specially designed for eStore websites. Theme is deeply integrated with WooCommerce plugin to sell your products online. Best suited for websites like electronic, food, home appliances site, gadget store, jewelry shop, fashion shop, furniture, grocery, clothing, and decorative stores. Theme contains multiple widgets options, Header and footer layout combinations, Color and Background option. It also has Sidebar option for both the FrontPage and inner pages to show Widgets. Some highlighted features are Advance product search, Top slider layout, Product carousel, Product carousel with tabbed category filter, Woo Category slider, Product list layout, Top header with three layouts, Ribbon section, Brand Section, Call to Action section. It is supported by widgets like Highlight Widget, Testimonial Widget and Blog post widget slider. Theme has some special features like Quick View, Compare Products, Wishlist, Dropdown cart, AJAX Search, Pre loader, and Social icons. Th Open is Integrated with Lead Form Builder and WP Popup Builder Plugin. You can Import the whole demo in just one click. It has a neat and clean Customize panel which makes your website designing easier. Check Out Demo – https://themehunk.com/product/open-shop-ecommerce-theme/"
+msgstr "Th Open — это мощная адаптивная тема WordPress для электронной коммерции, специально разработанная для веб-сайтов интернет-магазинов. Тема глубоко интегрирована с плагином WooCommerce для продажи ваших товаров в Интернете. Лучше всего подходит для таких веб-сайтов, как сайт электроники, продуктов питания, бытовой техники, магазин гаджетов, ювелирный магазин, магазин модной одежды, мебель, бакалея, одежда и декоративные магазины. Тема содержит несколько вариантов виджетов, комбинации макетов верхнего и нижнего колонтитула, параметры цвета и фона. У него также есть опция боковой панели как для главной страницы, так и для внутренних страниц для отображения виджетов. Некоторые выделенные функции: расширенный поиск продуктов, верхний макет слайдера, карусель продуктов, карусель продуктов с фильтром категорий с вкладками, слайдер категорий Woo, макет списка продуктов, верхний заголовок с тремя макетами, раздел ленты, раздел бренда, раздел призыва к действию. Он поддерживается такими виджетами, как Highlight Widget, Testimonial Widget и слайдер виджета публикации в блоге. Тема имеет некоторые специальные функции, такие как «Быстрый просмотр», «Сравнение продуктов», «Список желаний», «Выпадающая корзина», «Поиск AJAX», «Предзагрузчик» и «Соцсети». Th Open интегрирован с ведущим конструктором форм и плагином WP Popup Builder. Вы можете импортировать всю демонстрацию всего одним щелчком мыши. Он имеет аккуратную и чистую панель настройки, которая упрощает разработку вашего веб-сайта. Ознакомьтесь с демо-версией — https://themehunk.com/product/open-shop-ecommerce-theme/"
+
+#. Theme Name of the theme
+#, gp-priority: high
+msgid "Th Open"
+msgstr "Th Open"
+
+#: inc/header-function.php:623
+msgid "Add Cart"
+msgstr "Добавить в корзину"
+
+#: inc/header-function.php:592
+msgid "Please Install \"th advance product search\" Plugin"
+msgstr "Пожалуйста установите плагин \"th advance product search\""
+
+#: inc/header-function.php:380
+msgid "Info@gmail.com"
+msgstr "Info@gmail.com"
+
+#: inc/header-function.php:380
+msgid "Email :"
+msgstr "Email :"
+
+#: inc/header-function.php:379
+msgid "+1800090098"
+msgstr "+1800090098"
+
+#: inc/header-function.php:379
+msgid "Call To"
+msgstr "Позвонить"
+
+#: inc/header-function.php:371
+msgid "Button Text"
+msgstr "Текст кнопки"
+
+#: inc/header-function.php:231
+msgid "Category"
+msgstr "Категории"
+
+#: inc/header-function.php:98 inc/header-function.php:148
+#: inc/header-function.php:198
+msgid "Add Widget"
+msgstr "Добавить виджет"
+
+#: inc/header-function.php:91 inc/header-function.php:140
+#: inc/header-function.php:190
+msgid "Assign Above header menu"
+msgstr "Назначить меню над заголовком"
+
+#: inc/header-function.php:68 inc/header-function.php:117
+#: inc/header-function.php:167
+msgid "Add your content here"
+msgstr "Добавьте своё содержимое сюда"
+
+#: functions.php:85
+msgid "Widget"
+msgstr "Виджет"
+
+#: functions.php:84
+msgid "Button"
+msgstr "Кнопка"
+
+#: functions.php:83
+msgid "Call-To"
+msgstr "Позвонить"
+
+#: functions.php:82
+msgid "None"
+msgstr "Отсутствует"
+
+#: functions.php:78
+msgid "Column 1"
+msgstr "Столбец 1"
+
+#: functions.php:47
+msgid "Header Layout"
+msgstr "Разметка заголовка"
+
+#: functions.php:30
+msgid "Theme Color"
+msgstr "Цвет темы"
+
+#. Author URI of the theme
+#, gp-priority: low
+msgid "https://www.themehunk.com"
+msgstr "https://www.themehunk.com"
+
+#. Author of the theme
+#, gp-priority: low
+msgid "ThemeHunk"
+msgstr "ThemeHunk"
+
+#. Theme URI of the theme
+#, gp-priority: low
+msgid "https://themehunk.com/product/open-shop-ecommerce-theme/"
+msgstr "https://themehunk.com/product/open-shop-ecommerce-theme/"

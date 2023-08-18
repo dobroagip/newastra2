@@ -1,0 +1,1 @@
+/Users/user/Local Sites/newastra/app/public/wp-content/plugins/query-monitor/wp-content/db.php

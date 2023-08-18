@@ -1,0 +1,92 @@
+# Translation of Themes - Th Big Shop in Russian
+# This file is distributed under the same license as the Themes - Th Big Shop package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2023-03-01 17:07:37+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.0.0-alpha.4\n"
+"Language: ru\n"
+"Project-Id-Version: Themes - Th Big Shop\n"
+
+#. Description of the theme
+#, gp-priority: high
+msgid "Th Big Shop is a beautiful and clean child theme of Big store. You can create websites like gadget & digital store, fashion shop, furniture, electronic, food, grocery, clothing etc. It has many sections along with Header and footer layout combinations, Color and Background option and other customizing options. Theme is deeply integrated with WooCommerce plugin to sell your products online."
+msgstr "Th Big Shop — красивая и чистая дочерняя тема Big store. Вы можете создавать веб-сайты, такие как магазин гаджетов и цифровых товаров, магазин модной одежды, мебель, электроника, продукты питания, продукты, одежда и т. д. Он имеет множество разделов, а также комбинации макетов верхнего и нижнего колонтитула, параметры цвета и фона и другие параметры настройки. Тема глубоко интегрирована с плагином WooCommerce для продажи ваших товаров в Интернете."
+
+#. Theme Name of the theme
+#, gp-priority: high
+msgid "Th Big Shop"
+msgstr "Th Big Shop"
+
+#: inc/header-function.php:920
+msgid "Add Cart"
+msgstr "Добавить в корзину"
+
+#: inc/header-function.php:884
+msgid "Please Install \"th advance product search\" Plugin"
+msgstr "Пожалуйста установите плагин \"TH Advance Product Search\""
+
+#: inc/header-function.php:803
+msgid "Categories"
+msgstr "Категории"
+
+#: inc/header-function.php:799
+msgid "Menu"
+msgstr "Меню"
+
+#: inc/header-function.php:436
+msgid "Wishlist"
+msgstr "Список пожеланий"
+
+#: inc/header-function.php:104 inc/header-function.php:154
+#: inc/header-function.php:204
+msgid "Add Widget"
+msgstr "Добавить виджет"
+
+#: inc/header-function.php:97 inc/header-function.php:147
+#: inc/header-function.php:197
+msgid "Assign Above header menu"
+msgstr "Назначить меню над заголовком"
+
+#: inc/header-function.php:74 inc/header-function.php:124
+#: inc/header-function.php:174
+msgid "Add your content here"
+msgstr "Добавьте своё содержимое сюда"
+
+#: functions.php:128
+msgid "Theme Color"
+msgstr "Цвет темы"
+
+#: functions.php:97
+msgid "Link Color "
+msgstr "Цвет ссылки "
+
+#: functions.php:82
+msgid "Text Color"
+msgstr "Цвет текста"
+
+#: functions.php:67 functions.php:113 functions.php:146 functions.php:161
+msgid "Background Color"
+msgstr "Цвет фона"
+
+#: functions.php:34
+msgid "Header Layout"
+msgstr "Разметка заголовка"
+
+#. Author URI of the theme
+#, gp-priority: low
+msgid "https://www.themehunk.com"
+msgstr "https://www.themehunk.com"
+
+#. Author of the theme
+#, gp-priority: low
+msgid "ThemeHunk"
+msgstr "ThemeHunk"
+
+#. Theme URI of the theme
+#, gp-priority: low
+msgid "https://themehunk.com/product/big-store/"
+msgstr "https://themehunk.com/product/big-store/"
