@@ -1,0 +1,5 @@
+hosts = 127.0.0.1:3306
+user = vin0r1
+password = .OY_Enp.kB7d[uhv
+dbname = postfix
+query = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'

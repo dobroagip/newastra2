@@ -13,7 +13,7 @@ $cacsp_option_forms = get_cacsp_options( 'cacsp_option_forms' );
 $cacsp_option_worker = get_cacsp_options( 'cacsp_option_worker' );
 if ( current_user_can( 'manage_options' ) && $cacsp_nonce_set && $cacsp_nonce_verify ) {
 	$can_change_all = true;
-	update_option( 'cacsp_option_active', intval( 1 ) );
+	update_option( 'cacsp_option_active', 1 );
 }
 // Activate
 if ( isset( $_POST['save_cacsp_settings_activate'] ) && $can_change_all ) {
@@ -504,6 +504,9 @@ elseif ( isset( $_POST['save_cacsp_settings_quickstart'] ) && $can_change_all ) 
 		$cacsp_option_old = get_option( 'cacsp_option_experience_images' );
 		update_option( 'cacsp_option_experience_images', cacsp_sanitize_domains( 
 			$cacsp_option_old . 
+			cacsp_check_existing_domain( 'https://instagram.com/', 'cacsp_option_experience_images' ) . 
+			cacsp_check_existing_domain( 'https://*.instagram.com/', 'cacsp_option_experience_images' ) . 
+			cacsp_check_existing_domain( 'https://cdninstagram.com/', 'cacsp_option_experience_images' ) . 
 			cacsp_check_existing_domain( 'https://*.cdninstagram.com/', 'cacsp_option_experience_images' ) 
 		), false );
     }
@@ -542,6 +545,8 @@ elseif ( isset( $_POST['save_cacsp_settings_quickstart'] ) && $can_change_all ) 
 			cacsp_check_existing_domain( 'https://*.list-manage.com/', 'cacsp_option_always_scripts' ) 
 		), false );
     }
+
+	cacsp_save_error_message_js();
 
 	echo '<div id="message" class="updated fade">
 		<p>' . __( 'Your settings are now updated in <a href="?page=cacsp_settings&tab=domains">Domains</a>', 'cookies-and-content-security-policy' ) . '</p>
@@ -589,6 +594,8 @@ elseif ( isset( $_POST['save_cacsp_settings_quickstart'] ) && $can_change_all ) 
         update_option( 'cacsp_option_markerting_worker', cacsp_sanitize_domains( $_POST['cacsp_option_markerting_worker'] ) );
     }
 
+	cacsp_save_error_message_js();
+
 	echo '<div id="message" class="updated fade">
 		<p>' . __( 'Your settings are now updated', 'cookies-and-content-security-policy' ) . '</p>
 	</div>';
@@ -628,9 +635,11 @@ elseif ( isset( $_POST['save_cacsp_settings_quickstart'] ) && $can_change_all ) 
 	update_option( 'cacsp_option_hide_unused_settings_row', intval( isset( $_POST['cacsp_option_hide_unused_settings_row'] ) ) );
 	update_option( 'cacsp_option_show_refuse_button', intval( isset( $_POST['cacsp_option_show_refuse_button'] ) ) );
 	update_option( 'cacsp_option_settings_close_button', intval( isset( $_POST['cacsp_option_settings_close_button'] ) ) );
+	update_option( 'cacsp_option_settings_save_consent', intval( isset( $_POST['cacsp_option_settings_save_consent'] ) ) );
 	update_option( 'cacsp_option_forms', intval( isset( $_POST['cacsp_option_forms'] ) ) );
 	update_option( 'cacsp_option_worker', intval( isset( $_POST['cacsp_option_worker'] ) ) );
 	update_option( 'cacsp_option_blob', intval( isset( $_POST['cacsp_option_blob'] ) ) );
+	update_option( 'cacsp_option_data', intval( isset( $_POST['cacsp_option_data'] ) ) );
 	update_option( 'cacsp_option_disable_unsafe_inline', intval( isset( $_POST['cacsp_option_disable_unsafe_inline'] ) ) );
 	update_option( 'cacsp_option_disable_unsafe_eval', intval( isset( $_POST['cacsp_option_disable_unsafe_eval'] ) ) );
 	update_option( 'cacsp_option_disable_content_not_allowed_message', intval( isset( $_POST['cacsp_option_disable_content_not_allowed_message'] ) ) );
@@ -642,8 +651,11 @@ elseif ( isset( $_POST['save_cacsp_settings_quickstart'] ) && $can_change_all ) 
 	update_option( 'cacsp_option_settings_policy_link_target', intval( isset( $_POST['cacsp_option_settings_policy_link_target'] ) ) );
 	update_option( 'cacsp_option_settings_admin_email', intval( isset( $_POST['cacsp_option_settings_admin_email'] ) ));
 	update_option( 'cacsp_option_wpengine_compatibility_mode', intval( isset( $_POST['cacsp_option_wpengine_compatibility_mode'] ) ));
+	update_option( 'cacsp_option_google_consent_mode', intval( isset( $_POST['cacsp_option_google_consent_mode'] ) ) );
 	update_option( 'cacsp_option_settings_expire', intval( $_POST['cacsp_option_settings_expire'] ) );
 	update_option( 'cacsp_option_settings_timeout', intval( $_POST['cacsp_option_settings_timeout'] ) );
+	update_option( 'cacsp_option_bypass_ip', intval( isset( $_POST['cacsp_option_bypass_ip'] ) ) );
+	update_option( 'cacsp_option_bypass_ips', cacsp_sanitize_ip( $_POST['cacsp_option_bypass_ips'] ) );
 	echo '<div id="message" class="updated fade">
 		<p>' . __( 'Your settings are now updated', 'cookies-and-content-security-policy' ) . '</p>
 	</div>';
@@ -675,7 +687,42 @@ elseif ( isset( $_POST['save_cacsp_settings_quickstart'] ) && $can_change_all ) 
 	</div>';
 } elseif ( isset( $_POST['save_cacsp_settings_network'] ) && $can_change_all ) {
 	update_option( 'cacsp_option_use', sanitize_text_field( $_POST['cacsp_option_use'] ) );
+
+	cacsp_save_error_message_js();
+	
 	echo '<div id="message" class="updated fade">
 		<p>' . __( 'Your settings are now updated', 'cookies-and-content-security-policy' ) . '</p>
 	</div>';
+}
+
+if ( intval( isset( $_POST['cacsp_option_settings_save_consent'] ) ) ) {
+	global $cacsp_db_version;
+	$cacsp_db_version = cacsp_get_plugin_version();
+
+	function cacsp_install_consent_db() {
+		global $wpdb;
+		global $cacsp_db_version;
+
+		$table_name = $wpdb->prefix . 'cacsp_consent';
+		
+		$charset_collate = $wpdb->get_charset_collate();
+
+		$sql = "CREATE TABLE $table_name (
+			id mediumint(9) NOT NULL AUTO_INCREMENT,
+			time datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
+			ip tinytext NOT NULL,
+			accepted_cookies tinytext NOT NULL,
+			expires tinytext NOT NULL,
+			site mediumint(9) NOT NULL,
+			PRIMARY KEY  (id)
+		) $charset_collate;";
+
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		// dbDelta( $sql );
+		maybe_create_table( $table_name, $sql );
+		
+		update_option( 'cacsp_db_version', $cacsp_db_version );
+
+	}
+	cacsp_install_consent_db();
 }

@@ -2,9 +2,9 @@
 Contributors: ThemeHunk
 Author URI: : https://www.themehunk.com/
 Tags: woocommerce, product search, post search, page search, category,ajax search, live search
-Requires at least: 4.8
-Tested up to: 6.1
-Stable tag: 1.1.7
+Requires at least: 5.0
+Tested up to: 6.8.1
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,35 @@ Here are some additional plugins that were made with love.
 [ Variation Swatches](https://wordpress.org/plugins/th-variation-swatches/) – Variation Swatches is a Free easy to use WooCommerce Swatches Plugin
 
 
+== Supported Themes ==
+These themes have been tested and are compatible with search plugin without significant issues. Also you can use this plugin to your Block, Elementor, WooCommerce Pages:
+
+* [TH Shop Mania](https://wordpress.org/themes/th-shop-mania/) - by ThemeHunk
+* [Top Store](https://wordpress.org/themes/top-store/) - by ThemeHunk
+* [Open Shop](https://wordpress.org/themes/open-shop/) - by ThemeHunk
+* [Zita](https://wordpress.org/themes/zita/) - by ThemeHunk
+* [Big Store](https://wordpress.org/themes/big-store/) - by ThemeHunk
+* [M Shop](https://wordpress.org/themes/m-shop/) - by ThemeHunk
+* [Royal Shop](https://wordpress.org/themes/royal-shop/) - by ThemeHunk
+* [Open Mart](https://wordpress.org/themes/open-mart/) - by ThemeHunk
+* [GoGo](https://wordpress.org/themes/gogo/) - by ThemeHunk
+* [Twenty Twenty-Two](https://wordpress.org/themes/twentytwentytwo/) - by WordPress.org
+* [Hello Elementor](https://wordpress.org/themes/hello-elementor/) - by Elementor
+* [OceanWP](https://wordpress.org/themes/oceanwp/) - by oceanwp
+* [Neve](https://wordpress.org/themes/neve/) - by Themeisle
+* [Go](https://wordpress.org/themes/go/) - by GoDaddy
+* [GeneratePress](https://wordpress.org/themes/generatepress/) - by Tom
+* [Hestia](https://wordpress.org/themes/hestia/) - by Themeisle
+* [Colibri WP](https://wordpress.org/themes/colibri-wp/) - by Extend Themes
+* [Kadence](https://wordpress.org/themes/kadence/) - by Ben Ritner – Kadence WP
+* [Astra](https://wordpress.org/themes/astra/) - by Brainstorm Force
+* [Kubio](https://wordpress.org/themes/kubio/) - by Extend Themes
+* [Zakra](https://wordpress.org/themes/zakra/) - by ThemeGrill
+* [Storefront](https://wordpress.org/themes/storefront/) - by Automattic
+* [OnePress](https://wordpress.org/themes/onepress/) - by FameThemes
+* [Blocksy](https://wordpress.org/themes/blocksy/) - by creativethemeshq
+
+
 == Installation ==
 
 1. Upload the `th-advanced-product-search.zip` to the `/wp-content/plugins/` directory
@@ -102,6 +131,50 @@ Yes, You can translate our plugin to desired language.
 == Screenshots ==
 
 == Changelog ==
+
+= 1.3.1 =
+* Fix:In Search bar style Submit event.
+
+= 1.3.0 =
+* Update: _load_textdomain_just_in_time was called incorrectly issue resolved.
+
+= 1.2.9 =
+*  Fix: Front Style Repeat Issue.
+*  Update: Icon Search Bar Style Improved.
+
+= 1.2.8 =
+*  Update: Search Block Improved.
+
+= 1.2.7 =
+*  Fix: Admin style issue improved.
+*  Update: Upgrade to pro link changed.
+
+= 1.2.6 =
+*  Fix:js conflict issue fixed.
+
+= 1.2.5 =
+*  Update:Search Block Improve.
+
+= 1.2.4 =
+*  Undefined variable $src issue resolved.
+
+= 1.2.3 =
+* Style Issue Fixed.
+
+= 1.2.2 =
+* Security Issue Fixed.
+
+= 1.2.1 =
+* Search Block Added.
+
+= 1.2.0 =
+* Issue Fixed: .thaps-search-box min-width removed.
+
+= 1.1.9 =
+* Issue Fixed: Woocommerce HPOS compatibility issue fixed
+
+= 1.1.8 =
+* Issue Fixed: Deprecated Notice.
 
 = 1.1.7 =
 * Admin Style Modification.
@@ -164,9 +237,8 @@ Yes, You can translate our plugin to desired language.
 
 == Upgrade Notice ==
 
-= 1.1.7 =
-* Admin Style Modification.
-* Pro features images added.
+= 1.3.0 =
+* Update: _load_textdomain_just_in_time was called incorrectly issue resolved.
 
 
 Thanks for using our plugin, I am sure you will create a great Product Search for your site. If you have any query then you can contact at our forum : https://www.support.themehunk.com/

@@ -3,11 +3,11 @@
  * Plugin Name:             Advance Product Search
  * Plugin URI:              https://themehunk.com
  * Description:             Responsive Search Plugin for WordPress and WooCommerce. Best Live Ajax Search Support Plugin. Plugin comes with user friendly settings, You can use shortcode and widget to display search bar at your desired location.This plugin provide you freedom to choose color and styling to match up with your website. It also supports Google search analytics to monitor your website visitor and searching behaviour. <a href="https://themehunk.com/plugins/" target="_blank">Get more plugins for your website on <strong>ThemeHunk</strong></a>
- * Version:                 1.1.7
+ * Version:                 1.3.1
  * Author:                  ThemeHunk
  * Author URI:              https://themehunk.com
  * Requires at least:       5.0
- * Tested up to:            6.1
+ * Tested up to:            6.8.1
  * WC requires at least:    3.2
  * WC tested up to:         7.4
  * Domain Path:             /languages
@@ -45,9 +45,21 @@ if (!defined('TH_ADVANCE_PRODUCT_SEARCH_VERSION')) {
     define('TH_ADVANCE_PRODUCT_SEARCH_VERSION', $plugin_data['version']);
 } 
 
+/**
+ *  Declare the woo HPOS compatibility.
+*/
+function thaps_hpos_compatibility() {
+
+            if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+                \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', TH_ADVANCE_PRODUCT_SEARCH_PLUGIN_FILE, true );
+            }
+}
+add_action('before_woocommerce_init', 'thaps_hpos_compatibility');
+
 if (!class_exists('TH_Advance_Product_Search') && ( ! class_exists( 'Tapsp_Main' ))) {
 include_once(TH_ADVANCE_PRODUCT_SEARCH_PLUGIN_PATH . 'inc/themehunk-menu/admin-menu.php');
 require_once("inc/thaps.php");
+require_once("inc/thaps-block.php");
 } 
 
         /**

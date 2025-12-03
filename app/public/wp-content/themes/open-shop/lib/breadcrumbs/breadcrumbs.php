@@ -247,7 +247,7 @@ class open_shop_pro_Breadcrumb_Trail {
 		$defaults = array(
 			'browse'              => esc_html__( 'Browse:',                               'open-shop' ),
 			'aria_label'          => esc_attr_x( 'Breadcrumbs', 'breadcrumbs aria label', 'open-shop' ),
-			'home'                => esc_html__( 'home',                                  'open-shop' ),
+			'home'                => esc_html__( 'Home',                                  'open-shop' ),
 			'error_404'           => esc_html__( '404 Not Found',                         'open-shop' ),
 			'archives'            => esc_html__( 'Archives',                              'open-shop' ),
 			// Translators: %s is the search query. The HTML entities are opening and closing curly quotes.

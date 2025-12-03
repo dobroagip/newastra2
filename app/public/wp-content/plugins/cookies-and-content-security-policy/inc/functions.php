@@ -64,6 +64,11 @@ function cacsp_sanitize_domains( $domains, $new_row = true ) {
 	return $clean_domains;
 }
 
+function cacsp_sanitize_ip( $str ) {
+	$cacsp_sanitize_ip = sanitize_textarea_field( $str );
+	return $cacsp_sanitize_ip;
+}
+
 function cacsp_option_actived() {
 	$cacsp_option_actived = false;
 	$cacsp_main_site_id = null;
@@ -106,3 +111,144 @@ function cacsp_hide_admin_for_sub_sites() {
 		return false;
 	}
 }
+
+function cacsp_save_error_message_js( $blog_id = null, $check_exists = false ) {
+	//header( 'Content-Type: application/javascript' );
+	if ( $blog_id ) {
+		switch_to_blog( $blog_id );
+	}
+	$js = 'var CACSP_COOKIE_NAME = \'cookies_and_content_security_policy\';
+	if (cacspMessages.cacspWpEngineCompatibilityMode === \'1\') {
+		CACSP_COOKIE_NAME = \'wpe-us\';
+	}';
+	$js .= "\n";
+	// Always
+	$js .= 'var cacspalways = "' . get_cacsp_options( 'cacsp_option_always_frames', true ) . '";';
+	$js .= "\n";
+	// Statistics
+	$js .= 'var cacspstatistics = "' . get_cacsp_options( 'cacsp_option_statistics_frames', true ) . '";';
+	$js .= "\n";
+	// Experience
+	$js .= 'var cacspexperience = "' . get_cacsp_options( 'cacsp_option_experience_frames', true ) . '";';
+	$js .= "\n";
+	// Marketing
+	$js .= 'var cacspmarkerting = "' . get_cacsp_options( 'cacsp_option_markerting_frames', true ) . '";';
+	$js .= "\n";
+
+	$js .= "if (Cookies.get(CACSP_COOKIE_NAME)) {
+		cookie_filter = JSON.parse(Cookies.get(CACSP_COOKIE_NAME));
+		if (cookie_filter) {
+			var cacspAllowedDomains = cacspalways;
+			jQuery.each(cookie_filter, function( index, value ) {
+				cacspAllowedDomains += window['cacsp' + value];
+			});
+			jQuery(window).on('load', function() {
+				cookiesAndContentPolicyErrorMessage(cacspAllowedDomains, '" . home_url() . "');
+			});
+		}
+	} else {
+		jQuery(window).on('load', function() {
+			var cacspAllowedDomains = cacspalways;
+			cookiesAndContentPolicyErrorMessage(cacspAllowedDomains, '" . home_url() . "');
+		});
+	}";
+
+	$js .= "\n";
+	$js .= "if (window.MutationObserver) {
+		observer = new MutationObserver(function (mutations) {
+			mutations.forEach(function (mutation) {
+				mutation.addedNodes.forEach(function (node) {
+					if (typeof node.getElementsByTagName !== 'function') {
+						return;
+					}
+					var elements = node.querySelectorAll('iframe, object');
+					var elementsArr = Array.from(elements);
+					elementsArr.forEach(function () {
+						cookiesAndContentPolicyErrorMessage(cacspAllowedDomains, '" . home_url() . "');
+					});
+				});
+			});
+		});
+		observer.observe(document, {
+			attributes: true,
+			childList: true,
+			attributeOldValue: true,
+			subtree: true,
+		});
+	}";
+	$js = str_replace(array("\n", "\r", "\t"), '', $js);
+	$blog_id_js = '';
+	if ( is_multisite() ) {
+		$cacsp_site_id = get_main_site_id();
+		$cacsp_option_use = get_blog_option( $cacsp_site_id, 'cacsp_option_use' );
+		if ( $cacsp_option_use == 'default' ) {
+			$blog_id_js = '-blog-id-' . get_current_blog_id();
+		} 
+		if ( $cacsp_option_use == 'default' && !$blog_id ) {
+			//switch_to_blog( $cacsp_site_id );
+			$sites = get_sites();
+			foreach( $sites as $site ) {
+				$site_id = get_object_vars($site)["blog_id"];
+				cacsp_save_error_message_js( $site_id, $check_exists );
+			}
+			restore_current_blog();
+		} 
+	}
+    $file = cacsp_get_error_message_js_dir() . '/cookies-and-content-security-policy-error-message' . $blog_id_js . '.js'; 
+	if ( $check_exists && !file_exists( $file ) || !$check_exists ) {
+		$open = fopen( $file, "w" ); 
+		fwrite( $open, $js ); 
+		fclose( $open );
+	}
+}
+
+function cacsp_get_asset_last_modified_time( $path ) {
+	return gmdate( 'YmdHis', filemtime( $path ) );
+}
+
+function cacsp_get_error_message_js_dir() {
+	return wp_get_upload_dir()['basedir'];
+}
+
+function cacsp_insert_consent_data() {
+	check_ajax_referer( 'cacsp_insert', 'nonce' );
+
+	// Force same URL
+	$site_host = wp_parse_url( home_url(), PHP_URL_HOST );
+	foreach ( ['HTTP_ORIGIN','HTTP_REFERER'] as $h ) {
+        if ( ! empty($_SERVER[$h]) ) {
+            $host = wp_parse_url( $_SERVER[$h], PHP_URL_HOST );
+            if ( $host && ! hash_equals( $site_host, $host ) ) {
+                wp_send_json_error( ['message' => 'Forbidden'], 403 );
+				return;
+            }
+        }
+    }
+
+	global $wpdb;
+	$table_name = $wpdb->prefix . 'cacsp_consent';
+	$accepted_cookies = str_replace( 'markerting', 'marketing', $_POST['accepted_cookies'] );
+	// Max lenth all accepted
+	if ( strlen( $accepted_cookies ) > 32 ) {
+		wp_send_json_error( ['message' => 'Forbidden'], 403 );
+		return;
+	}
+	$expires = $_POST['expires'];
+	if ( is_multisite() ) {
+		$blog_id = get_current_blog_id();
+	} else {
+		$blog_id = 1;
+	}
+	$wpdb->insert( 
+		$table_name, 
+		array( 
+			'time' => sanitize_text_field( current_time( 'mysql' ) ), 
+			'ip' => sanitize_text_field( $_SERVER['REMOTE_ADDR'] ), 
+			'accepted_cookies' => sanitize_text_field( $accepted_cookies ), 
+			'expires' => sanitize_text_field( $expires ), 
+			'site' => sanitize_text_field( $blog_id ), 
+		) 
+	);
+}
+add_action( 'wp_ajax_cacsp_insert_consent_data', 'cacsp_insert_consent_data' );
+add_action( 'wp_ajax_nopriv_cacsp_insert_consent_data', 'cacsp_insert_consent_data' );

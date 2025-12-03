@@ -11,7 +11,7 @@
  * Theme functions and definitions
  */
 if ( ! function_exists( 'open_shop_setup' ) ) :
-define( 'OPEN_SHOP_THEME_VERSION','1.4.3');
+define( 'OPEN_SHOP_THEME_VERSION','1.6.7');
 define( 'OPEN_SHOP_THEME_DIR', get_template_directory() . '/' );
 define( 'OPEN_SHOP_THEME_URI', get_template_directory_uri() . '/' );
 define( 'OPEN_SHOP_THEME_SETTINGS', 'open-shop-settings' );
@@ -65,8 +65,13 @@ define( 'OPEN_SHOP_THEME_SETTINGS', 'open-shop-settings' );
 
         // Enqueue editor styles.
         add_editor_style( 'style-editor.css' );
+
+        add_editor_style( 'editor.css' );
         // Add support for responsive embedded content.
         add_theme_support( 'responsive-embeds' );
+
+        add_theme_support( 'custom-spacing' );
+
 		// Add theme support for selective refresh for widgets.
 		add_theme_support( 'customize-selective-refresh-widgets' );
 
@@ -120,6 +125,11 @@ define( 'OPEN_SHOP_THEME_SETTINGS', 'open-shop-settings' );
                 'active_filename' => 'hunk-companion/hunk-companion.php',
             ),
 
+			'vayu-blocks' => array(
+				'name' => esc_html__( 'Vayu blocks For Gutenberg', 'open-shop' ),
+				'img' => 'icon-128x128.png',
+				'active_filename' => 'vayu-blocks/vayu-blocks.php',
+				),
             'th-advance-product-search' => array(
             'name' => esc_html__( 'TH Advance Product Search', 'open-shop' ),
             'img' => 'icon-128x128.gif',
@@ -128,56 +138,40 @@ define( 'OPEN_SHOP_THEME_SETTINGS', 'open-shop-settings' );
 
             'th-all-in-one-woo-cart' => array(
                  'name' => esc_html__( 'Th All In One Woo Cart', 'open-shop' ),
-                  'img' => 'icon-128x128.png',
+                  'img' => 'icon-128x128.gif',
                  'active_filename' => 'th-all-in-one-woo-cart/th-all-in-one-woo-cart.php',
              ),
             
             'th-product-compare' => array(
                  'name' => esc_html__( 'Th Product Compare', 'open-shop' ),
-                  'img' => 'icon-128x128.png',
+                  'img' => 'icon-128x128.gif',
                  'active_filename' => 'th-product-compare/th-product-compare.php',
              ),
+
+            'th-wishlist' => array(
+				'name' => esc_html__( 'TH Wishlist for WooCommerce', 'open-shop' ),
+				'img' => 'icon-128x128.gif',
+				'active_filename' => 'th-wishlist/th-wishlist.php',
+				),
+
+			 'lead-form-builder' => array(
+                'name' => esc_html__( 'Lead Form Builder', 'open-shop' ),
+                 'img' => 'icon-128x128.png',
+                'active_filename' => 'lead-form-builder/lead-form-builder.php',
+            ),
 
             'th-variation-swatches' => array(
                 'name' => esc_html__( 'TH Variation Swatches', 'open-shop' ),
                  'img' => 'icon-128x128.gif',
                 'active_filename' => 'th-variation-swatches/th-variation-swatches.php',
             ),
-            'lead-form-builder' => array(
-                'name' => esc_html__( 'Lead Form Builder', 'open-shop' ),
-                 'img' => 'icon-128x128.png',
-                'active_filename' => 'lead-form-builder/lead-form-builder.php',
-            ),
-            'wp-popup-builder' => array(
-                'name' => esc_html__( 'WP Popup Builder – Popup Forms & Newsletter', 'open-shop' ),
-                 'img' => 'icon-128x128.png',
-                'active_filename' => 'wp-popup-builder/wp-popup-builder.php',
-            ), 
-			
-			'unlimited-blocks' => array(
-				'name' => esc_html__( 'Unlimited blocks For Gutenberg', 'open-shop' ),
-				'img' => 'icon-128x128.png',
-				'active_filename' => 'unlimited-blocks/unlimited-blocks.php',
-				),
-            'woocommerce' => array(
-                'name' => esc_html__( 'Woocommerce', 'open-shop' ),
-                 'img' => 'icon-128x128.png',
-                'active_filename' => 'woocommerce/woocommerce.php',
-            ),
-
-            'yith-woocommerce-wishlist' => array(
-                 'name' => esc_html__( 'YITH WooCommerce Wishlist', 'open-shop' ),
-                  'img' => 'icon-128x128.jpg',
-                 'active_filename' => 'yith-woocommerce-wishlist/init.php',
-             ),
-
-            'themehunk-megamenu-plus' => array(
-                'name' => esc_html__( 'ThemeHunk Megamenu – Menu builder', 'open-shop' ),
-                'img' => 'icon-128x128.png',
-                'active_filename' => 'themehunk-megamenu-plus/themehunk-megamenu.php',
-            ), 
-            
-
+           
+			'wp-popup-builder' => array(
+					'name' => esc_html__( 'WP Popup Builder – Popup Forms & Newsletter', 'open-shop' ),
+					 'img' => 'icon-128x128.png',
+					'active_filename' => 'wp-popup-builder/wp-popup-builder.php',
+				), 
+        
         ) );
 
         // Import Data Content plugins
@@ -187,31 +181,7 @@ define( 'OPEN_SHOP_THEME_SETTINGS', 'open-shop-settings' );
                 'name' => esc_html__( 'Hunk Companion', 'open-shop' ),
                 'img' => 'icon-128x128.png',
                 'active_filename' => 'hunk-companion/hunk-companion.php',
-            ),
-
-            'one-click-demo-import' => array(
-                'name' => esc_html__( 'One Click Demo Import', 'open-shop' ),
-                'img' => 'icon-128x128.png',
-                'active_filename' => 'one-click-demo-import/one-click-demo-import.php',
-            ), 
-            'woocommerce' => array(
-                'name' => esc_html__( 'Woocommerce', 'open-shop' ),
-                'img' => 'icon-128x128.png',
-                'active_filename' => 'woocommerce/woocommerce.php',
-            ),
-            'th-advance-product-search' => array(
-            'name' => esc_html__( 'TH Advance Product Search', 'open-shop' ),
-            'img' => 'icon-128x128.gif',
-            'active_filename' => 'th-advance-product-search/th-advance-product-search.php',
-            ),
-
-            'th-all-in-one-woo-cart' => array(
-                 'name' => esc_html__( 'TH All In One Woo Cart', 'open-shop' ),
-                  'img' => 'icon-128x128.png',
-                 'active_filename' => 'th-all-in-one-woo-cart/th-all-in-one-woo-cart.php',
-             ),
-
-
+            )
         ));
 
 
@@ -373,6 +343,7 @@ function open_shop_scripts(){
 	}
 	wp_enqueue_style( 'open-shop-style', get_stylesheet_uri(), array(), OPEN_SHOP_THEME_VERSION );
 	wp_add_inline_style('open-shop-style', open_shop_custom_style());
+	wp_add_inline_style('open-shop-style', '@font-face{font-family:"th-icon";src:url("' . esc_url(get_template_directory_uri() . '/third-party/fonts/th-icon/fonts/th-icon.ttf?k3xn19') . '") format("truetype");font-weight:normal;font-style:normal;font-display:block;}');
     //enqueue js
     //wp_enqueue_script("jquery-effects-core",array( 'jquery' ));
     wp_enqueue_script( 'jquery-ui-autocomplete',array( 'jquery' ),'',true );
@@ -416,11 +387,4 @@ require_once trailingslashit(OPEN_SHOP_THEME_DIR).'inc/init.php';
 //custom function conditional check for blog page
 function open_shop_is_blog(){
     return ( is_archive() || is_author() || is_category() || is_home() || is_single() || is_tag()) && 'post' == get_post_type();
-}
-
-if ( !empty(get_option( 'theme_mods_openshop-pro')) ) {
-function open_shop_theme_switch() {
-    update_option( 'theme_mods_openshop-pro', get_option( 'theme_mods_open-shop') );
-}
-add_action('switch_theme', 'open_shop_theme_switch');
 }

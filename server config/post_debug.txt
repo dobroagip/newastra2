@@ -1,0 +1,336 @@
+Order #7888 at 2025-04-14 12:26:52:
+Array
+(
+    [wc_order_attribution_source_type] => typein
+    [wc_order_attribution_referrer] => https://bardahl-shop.com.ua/checkout
+    [wc_order_attribution_utm_campaign] => (none)
+    [wc_order_attribution_utm_source] => (direct)
+    [wc_order_attribution_utm_medium] => (none)
+    [wc_order_attribution_utm_content] => (none)
+    [wc_order_attribution_utm_id] => (none)
+    [wc_order_attribution_utm_term] => (none)
+    [wc_order_attribution_utm_source_platform] => (none)
+    [wc_order_attribution_utm_creative_format] => (none)
+    [wc_order_attribution_utm_marketing_tactic] => (none)
+    [wc_order_attribution_session_entry] => https://bardahl-shop.com.ua/about-company/brend/history-brand.html
+    [wc_order_attribution_session_start_time] => 2025-04-10 20:19:51
+    [wc_order_attribution_session_pages] => 5
+    [wc_order_attribution_session_count] => 10
+    [wc_order_attribution_user_agent] => Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
+    [billing_first_name] => Вгьикфмф
+    [billing_last_name] => Вольф
+    [billing_city] => вгФВ
+    [billing_warehouses] => 3443
+    [sb_billing_company] => Дубень
+    [billing_EDRPOU] => 4453565445
+    [billing_phone] => +380674862114
+    [billing_email] => ulf@ukr.net
+    [shipping_company] => 
+    [order_comments] => 
+    [shipping_method] => Array
+        (
+            [0] => flat_rate:7
+        )
+
+    [payment_method] => cod
+    [terms] => on
+    [terms-field] => 1
+    [woocommerce-process-checkout-nonce] => 3feb3c36e2
+    [_wp_http_referer] => /?wc-ajax=update_order_review
+)
+
+
+Order #7889 at 2025-04-14 12:44:56:
+Array
+(
+    [wc_order_attribution_source_type] => typein
+    [wc_order_attribution_referrer] => https://bardahl-shop.com.ua/checkout
+    [wc_order_attribution_utm_campaign] => (none)
+    [wc_order_attribution_utm_source] => (direct)
+    [wc_order_attribution_utm_medium] => (none)
+    [wc_order_attribution_utm_content] => (none)
+    [wc_order_attribution_utm_id] => (none)
+    [wc_order_attribution_utm_term] => (none)
+    [wc_order_attribution_utm_source_platform] => (none)
+    [wc_order_attribution_utm_creative_format] => (none)
+    [wc_order_attribution_utm_marketing_tactic] => (none)
+    [wc_order_attribution_session_entry] => https://bardahl-shop.com.ua/about-company/brend/history-brand.html
+    [wc_order_attribution_session_start_time] => 2025-04-10 20:19:51
+    [wc_order_attribution_session_pages] => 11
+    [wc_order_attribution_session_count] => 10
+    [wc_order_attribution_user_agent] => Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
+    [billing_first_name] => Вгьикфмф
+    [billing_last_name] => Вольф
+    [billing_city] => вгФВ
+    [billing_warehouses] => 4445
+    [sb_billing_company] => вума
+    [billing_EDRPOU] => 4453565445
+    [billing_phone] => +380674862114
+    [billing_email] => ulf@ukr.net
+    [shipping_company] => 
+    [order_comments] => 
+    [shipping_method] => Array
+        (
+            [0] => flat_rate:7
+        )
+
+    [payment_method] => cod
+    [terms] => on
+    [terms-field] => 1
+    [woocommerce-process-checkout-nonce] => 3feb3c36e2
+    [_wp_http_referer] => /?wc-ajax=update_order_review
+)
+
+
+Order #7891 at 2025-04-14 20:38:54:
+Array
+(
+    [wc_order_attribution_source_type] => typein
+    [wc_order_attribution_referrer] => https://bardahl-shop.com.ua/checkout
+    [wc_order_attribution_utm_campaign] => (none)
+    [wc_order_attribution_utm_source] => (direct)
+    [wc_order_attribution_utm_medium] => (none)
+    [wc_order_attribution_utm_content] => (none)
+    [wc_order_attribution_utm_id] => (none)
+    [wc_order_attribution_utm_term] => (none)
+    [wc_order_attribution_utm_source_platform] => (none)
+    [wc_order_attribution_utm_creative_format] => (none)
+    [wc_order_attribution_utm_marketing_tactic] => (none)
+    [wc_order_attribution_session_entry] => https://bardahl-shop.com.ua/about-company/brend/history-brand.html
+    [wc_order_attribution_session_start_time] => 2025-04-10 20:19:51
+    [wc_order_attribution_session_pages] => 1
+    [wc_order_attribution_session_count] => 11
+    [wc_order_attribution_user_agent] => Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
+    [billing_first_name] => Sergey
+    [billing_last_name] => Kyslytsyn
+    [billing_city] => odessa
+    [billing_warehouses] => 5
+    [sb_billing_company] => promt
+    [billing_EDRPOU] => 456789123
+    [billing_phone] => +380674862116
+    [billing_email] => bardahl@gmail.com
+    [shipping_company] => 
+    [order_comments] => 
+    [shipping_method] => Array
+        (
+            [0] => flat_rate:7
+        )
+
+    [payment_method] => cod
+    [terms] => on
+    [terms-field] => 1
+    [woocommerce-process-checkout-nonce] => 70c18d1b14
+    [_wp_http_referer] => /?wc-ajax=update_order_review
+)
+
+
+Order #7892 at 2025-04-14 20:58:24:
+Array
+(
+    [wc_order_attribution_source_type] => organic
+    [wc_order_attribution_referrer] => https://www.google.com/
+    [wc_order_attribution_utm_campaign] => (none)
+    [wc_order_attribution_utm_source] => google
+    [wc_order_attribution_utm_medium] => organic
+    [wc_order_attribution_utm_content] => (none)
+    [wc_order_attribution_utm_id] => (none)
+    [wc_order_attribution_utm_term] => (none)
+    [wc_order_attribution_utm_source_platform] => (none)
+    [wc_order_attribution_utm_creative_format] => (none)
+    [wc_order_attribution_utm_marketing_tactic] => (none)
+    [wc_order_attribution_session_entry] => https://bardahl-shop.com.ua/?srsltid=AfmBOoqKJDpcOHFNNQx21PMnD_WQL1_bxxJRg3__x7Bb5ioyB0PKWmQY
+    [wc_order_attribution_session_start_time] => 2025-04-14 20:56:54
+    [wc_order_attribution_session_pages] => 4
+    [wc_order_attribution_session_count] => 3
+    [wc_order_attribution_user_agent] => Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
+    [billing_first_name] => Natalia
+    [billing_last_name] => Krasivska
+    [billing_city] => Old Tcarichanka, Odessa district
+    [billing_warehouses] => 185
+    [sb_billing_company] => Bauma
+    [billing_EDRPOU] => 23232323
+    [billing_phone] => +380675674554
+    [billing_email] => dobro@ukr.net
+    [shipping_company] => 
+    [order_comments] => 
+    [shipping_method] => Array
+        (
+            [0] => flat_rate:7
+        )
+
+    [payment_method] => cod
+    [terms] => on
+    [terms-field] => 1
+    [woocommerce-process-checkout-nonce] => cee37fbda4
+    [_wp_http_referer] => /?wc-ajax=update_order_review
+)
+
+
+Order #7893 at 2025-04-14 21:18:51:
+Array
+(
+    [wc_order_attribution_source_type] => typein
+    [wc_order_attribution_referrer] => https://bardahl-shop.com.ua/checkout
+    [wc_order_attribution_utm_campaign] => (none)
+    [wc_order_attribution_utm_source] => (direct)
+    [wc_order_attribution_utm_medium] => (none)
+    [wc_order_attribution_utm_content] => (none)
+    [wc_order_attribution_utm_id] => (none)
+    [wc_order_attribution_utm_term] => (none)
+    [wc_order_attribution_utm_source_platform] => (none)
+    [wc_order_attribution_utm_creative_format] => (none)
+    [wc_order_attribution_utm_marketing_tactic] => (none)
+    [wc_order_attribution_session_entry] => https://bardahl-shop.com.ua/about-company/brend/history-brand.html
+    [wc_order_attribution_session_start_time] => 2025-04-10 20:19:51
+    [wc_order_attribution_session_pages] => 1
+    [wc_order_attribution_session_count] => 12
+    [wc_order_attribution_user_agent] => Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
+    [billing_first_name] => Sergey
+    [billing_last_name] => Kyslytsyn
+    [billing_city] => odessa
+    [billing_warehouses] => 5
+    [sb_billing_company] => тгериТ
+    [billing_EDRPOU] => 45678912356
+    [billing_phone] => +380674862110
+    [billing_email] => bardl@gmail.com
+    [shipping_company] => 
+    [order_comments] => 
+    [shipping_method] => Array
+        (
+            [0] => flat_rate:7
+        )
+
+    [payment_method] => cod
+    [terms] => on
+    [terms-field] => 1
+    [woocommerce-process-checkout-nonce] => 70c18d1b14
+    [_wp_http_referer] => /?wc-ajax=update_order_review
+)
+
+
+Order #7894 at 2025-04-14 21:42:33:
+Array
+(
+    [wc_order_attribution_source_type] => organic
+    [wc_order_attribution_referrer] => https://www.google.com/
+    [wc_order_attribution_utm_campaign] => (none)
+    [wc_order_attribution_utm_source] => google
+    [wc_order_attribution_utm_medium] => organic
+    [wc_order_attribution_utm_content] => (none)
+    [wc_order_attribution_utm_id] => (none)
+    [wc_order_attribution_utm_term] => (none)
+    [wc_order_attribution_utm_source_platform] => (none)
+    [wc_order_attribution_utm_creative_format] => (none)
+    [wc_order_attribution_utm_marketing_tactic] => (none)
+    [wc_order_attribution_session_entry] => https://bardahl-shop.com.ua/?srsltid=AfmBOopf6VICF08ASfKiPHKR4ypw0Wo9WTPc1Iemsw_aX6TRxVm0bxn1
+    [wc_order_attribution_session_start_time] => 2025-04-14 21:39:25
+    [wc_order_attribution_session_pages] => 3
+    [wc_order_attribution_session_count] => 1
+    [wc_order_attribution_user_agent] => Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
+    [billing_first_name] => Vasil
+    [billing_last_name] => Vasil
+    [billing_city] => Barselona
+    [billing_warehouses] => 999
+    [sb_billing_company] => Bauma
+    [billing_EDRPOU] => 2464812017
+    [billing_phone] => +380675645545
+    [billing_email] => 
+    [shipping_company] => 
+    [order_comments] => 
+    [shipping_method] => Array
+        (
+            [0] => flat_rate:7
+        )
+
+    [payment_method] => cod
+    [terms] => on
+    [terms-field] => 1
+    [woocommerce-process-checkout-nonce] => 772e16b018
+    [_wp_http_referer] => /?wc-ajax=update_order_review
+)
+
+
+Order #7897 at 2025-04-18 09:56:26:
+Array
+(
+    [wc_order_attribution_source_type] => organic
+    [wc_order_attribution_referrer] => https://www.google.com/
+    [wc_order_attribution_utm_campaign] => (none)
+    [wc_order_attribution_utm_source] => google
+    [wc_order_attribution_utm_medium] => organic
+    [wc_order_attribution_utm_content] => (none)
+    [wc_order_attribution_utm_id] => (none)
+    [wc_order_attribution_utm_term] => (none)
+    [wc_order_attribution_utm_source_platform] => (none)
+    [wc_order_attribution_utm_creative_format] => (none)
+    [wc_order_attribution_utm_marketing_tactic] => (none)
+    [wc_order_attribution_session_entry] => https://bardahl-shop.com.ua/?srsltid=AfmBOoqKJDpcOHFNNQx21PMnD_WQL1_bxxJRg3__x7Bb5ioyB0PKWmQY
+    [wc_order_attribution_session_start_time] => 2025-04-14 20:56:54
+    [wc_order_attribution_session_pages] => 1
+    [wc_order_attribution_session_count] => 6
+    [wc_order_attribution_user_agent] => Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
+    [billing_first_name] => gfdd
+    [billing_last_name] => ghhgghh
+    [billing_city] => Kyiv
+    [billing_warehouses] => Branch 123
+    [sb_billing_company] => Test Company
+    [billing_EDRPOU] => 98765432
+    [billing_phone] => +380675674554
+    [billing_email] => 
+    [shipping_company] => 
+    [order_comments] => 
+    [shipping_method] => Array
+        (
+            [0] => flat_rate:7
+        )
+
+    [payment_method] => cod
+    [terms] => on
+    [terms-field] => 1
+    [woocommerce-process-checkout-nonce] => 3462a4fcfa
+    [_wp_http_referer] => /?wc-ajax=update_order_review
+)
+
+
+Order #7898 at 2025-04-18 10:01:38:
+Array
+(
+    [wc_order_attribution_source_type] => organic
+    [wc_order_attribution_referrer] => https://www.google.com/
+    [wc_order_attribution_utm_campaign] => (none)
+    [wc_order_attribution_utm_source] => google
+    [wc_order_attribution_utm_medium] => organic
+    [wc_order_attribution_utm_content] => (none)
+    [wc_order_attribution_utm_id] => (none)
+    [wc_order_attribution_utm_term] => (none)
+    [wc_order_attribution_utm_source_platform] => (none)
+    [wc_order_attribution_utm_creative_format] => (none)
+    [wc_order_attribution_utm_marketing_tactic] => (none)
+    [wc_order_attribution_session_entry] => https://bardahl-shop.com.ua/?srsltid=AfmBOoqKJDpcOHFNNQx21PMnD_WQL1_bxxJRg3__x7Bb5ioyB0PKWmQY
+    [wc_order_attribution_session_start_time] => 2025-04-14 20:56:54
+    [wc_order_attribution_session_pages] => 4
+    [wc_order_attribution_session_count] => 6
+    [wc_order_attribution_user_agent] => Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
+    [billing_first_name] => gfdd
+    [billing_last_name] => ghhgghh
+    [billing_city] => Kyiv
+    [billing_warehouses] => Branch 123@2
+    [sb_billing_company] => Test Company 2
+    [billing_EDRPOU] => 98765432222
+    [billing_phone] => +380675674554
+    [billing_email] => da@r.net
+    [shipping_company] => 
+    [order_comments] => 
+    [shipping_method] => Array
+        (
+            [0] => flat_rate:7
+        )
+
+    [payment_method] => cod
+    [terms] => on
+    [terms-field] => 1
+    [woocommerce-process-checkout-nonce] => 3462a4fcfa
+    [_wp_http_referer] => /?wc-ajax=update_order_review
+)
+
+

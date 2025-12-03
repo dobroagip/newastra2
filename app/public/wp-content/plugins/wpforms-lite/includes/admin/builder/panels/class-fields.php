@@ -1,5 +1,12 @@
 <?php
 
+// phpcs:ignore Generic.Commenting.DocComment.MissingShort
+/** @noinspection AutoloadingIssuesInspection */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Fields management panel.
  *
@@ -21,16 +28,31 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 		$this->order   = 10;
 		$this->sidebar = true;
 
-		if ( $this->form ) {
-			add_action( 'wpforms_builder_fields', [ $this, 'fields' ] );
-			add_action( 'wpforms_builder_fields_options', [ $this, 'fields_options' ] );
-			add_action( 'wpforms_builder_preview', [ $this, 'preview' ] );
+		$this->hooks();
+	}
 
-			// Template for form builder previews.
-			add_action( 'wpforms_builder_print_footer_scripts', [ $this, 'field_preview_templates' ] );
-			add_action( 'wpforms_builder_print_footer_scripts', [ $this, 'choices_limit_message_template' ] );
-			add_action( 'wpforms_builder_print_footer_scripts', [ $this, 'choices_empty_message_template' ] );
+	/**
+	 * Add hooks.
+	 *
+	 * @since 1.9.8
+	 *
+	 * @return void
+	 */
+	private function hooks(): void {
+
+		if ( ! $this->form ) {
+			return;
 		}
+
+		add_action( 'wpforms_builder_fields', [ $this, 'search' ], 5 );
+		add_action( 'wpforms_builder_fields', [ $this, 'fields' ] );
+		add_action( 'wpforms_builder_fields_options', [ $this, 'fields_options' ] );
+		add_action( 'wpforms_builder_preview', [ $this, 'preview' ] );
+
+		// Template for form builder previews.
+		add_action( 'wpforms_builder_print_footer_scripts', [ $this, 'field_preview_templates' ] );
+		add_action( 'wpforms_builder_print_footer_scripts', [ $this, 'choices_limit_message_template' ] );
+		add_action( 'wpforms_builder_print_footer_scripts', [ $this, 'choices_empty_message_template' ] );
 	}
 
 	/**
@@ -45,7 +67,15 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 
 		wp_enqueue_script(
 			'wpforms-builder-drag-fields',
-			WPFORMS_PLUGIN_URL . "assets/js/components/admin/builder/drag-fields{$min}.js",
+			WPFORMS_PLUGIN_URL . "assets/js/admin/builder/drag-fields{$min}.js",
+			[ 'wpforms-builder' ],
+			WPFORMS_VERSION,
+			true
+		);
+
+		wp_enqueue_script(
+			'wpforms-builder-search-fields',
+			WPFORMS_PLUGIN_URL . "assets/js/admin/builder/search-fields{$min}.js",
 			[ 'wpforms-builder' ],
 			WPFORMS_VERSION,
 			true
@@ -81,11 +111,29 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 		</ul>
 
 		<div class="wpforms-add-fields wpforms-tab-content">
-			<?php do_action( 'wpforms_builder_fields', $this->form ); ?>
+			<?php
+			/**
+			 * Fires to add fields.
+			 *
+			 * @since 1.0.0
+			 *
+			 * @param array $form Form.
+			 */
+			do_action( 'wpforms_builder_fields', $this->form ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+			?>
 		</div>
 
 		<div id="wpforms-field-options" class="wpforms-field-options wpforms-tab-content">
-			<?php do_action( 'wpforms_builder_fields_options', $this->form ); ?>
+			<?php
+			/**
+			 * Fires to add field options.
+			 *
+			 * @since 1.0.0
+			 *
+			 * @param array $form Form.
+			 */
+			do_action( 'wpforms_builder_fields_options', $this->form ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+			?>
 		</div>
 		<?php
 	}
@@ -124,12 +172,12 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 				<div class="wpforms-title-desc">
 					<div class="wpforms-title-desc-inner">
 						<h2 class="wpforms-form-name">
-							<?php echo esc_html( isset( $this->form_data['settings']['form_title'] ) ? $this->form_data['settings']['form_title'] : $this->form->post_title ); ?>
+							<?php echo esc_html( $this->form_data['settings']['form_title'] ?? $this->form->post_title ); ?>
 						</h2>
 						<span class="wpforms-form-desc">
 							<?php
 							echo wp_kses(
-								isset( $this->form_data['settings']['form_desc'] ) ? $this->form_data['settings']['form_desc'] : $this->form->post_excerpt,
+								$this->form_data['settings']['form_desc'] ?? $this->form->post_excerpt,
 								wpforms_builder_preview_get_allowed_tags()
 							);
 							?>
@@ -137,13 +185,34 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 					</div>
 				</div>
 
+				<?php
+
+				/**
+				 * Fires after the fields panel (form preview) title.
+				 *
+				 * @since 1.9.4
+				 *
+				 * @param array $form_data Form data.
+				 */
+				do_action( 'wpforms_builder_panel_fields_panel_content_title_after', $this->form_data );
+				?>
+
 				<div class="wpforms-no-fields-holder wpforms-hidden">
 					<?php $this->no_fields_options(); ?>
 					<?php $this->no_fields_preview(); ?>
 				</div>
 
 				<div class="wpforms-field-wrap">
-					<?php do_action( 'wpforms_builder_preview', $this->form ); ?>
+					<?php
+					/**
+					 * Fires to output the form preview.
+					 *
+					 * @since 1.0.0
+					 *
+					 * @param array $form Form.
+					 */
+					do_action( 'wpforms_builder_preview', $this->form ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+					?>
 				</div>
 
 				<?php
@@ -192,47 +261,9 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 *
 	 * @since 1.0.0
 	 */
-	public function fields() {
+	public function fields(): void {
 
-		$fields = [
-			'standard' => [
-				'group_name' => esc_html__( 'Standard Fields', 'wpforms-lite' ),
-				'fields'     => [],
-			],
-			'fancy'    => [
-				'group_name' => esc_html__( 'Fancy Fields', 'wpforms-lite' ),
-				'fields'     => [],
-			],
-			'payment'  => [
-				'group_name' => esc_html__( 'Payment Fields', 'wpforms-lite' ),
-				'fields'     => [],
-			],
-		];
-
-		/**
-		 * Allows developers to modify content of the the Add Field tab.
-		 *
-		 * With this filter developers can add their own fields or even fields groups.
-		 *
-		 * @since 1.4.0
-		 *
-		 * @param array $fields {
-		 *     Fields data multidimensional array.
-		 *
-		 *     @param array $standard Standard fields group.
-		 *         @param string $group_name Group name.
-		 *         @param array  $fields     Fields array.
-		 *
-		 *     @param array $fancy    Fancy fields group.
-		 *         @param string $group_name Group name.
-		 *         @param array  $fields     Fields array.
-		 *
-		 *     @param array $payment  Payment fields group.
-		 *         @param string $group_name Group name.
-		 *         @param array  $fields     Fields array.
-		 * }
-		 */
-		$fields = apply_filters( 'wpforms_builder_fields_buttons', $fields );
+		$fields = wpforms_get_builder_fields();
 
 		// Output the buttons.
 		foreach ( $fields as $id => $group ) {
@@ -261,7 +292,7 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 				 * @param array $field      Field data.
 				 * @param array $form_data  Form data.
 				 */
-				$atts = apply_filters(
+				$atts = apply_filters( // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 					'wpforms_builder_field_button_attributes',
 					[
 						'id'    => 'wpforms-add-fields-' . $field['type'],
@@ -274,6 +305,10 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 					$field,
 					$this->form_data
 				);
+
+				if ( ! empty( $field['keywords'] ) ) {
+					$atts['data']['field-keywords'] = $field['keywords'];
+				}
 
 				if ( ! empty( $field['class'] ) ) {
 					$atts['class'][] = $field['class'];
@@ -298,7 +333,7 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 *
 	 * @since 1.0.0
 	 */
-	public function fields_options() {
+	public function fields_options(): void {
 
 		// Check to make sure the form actually has fields created already.
 		if ( empty( $this->form_data['fields'] ) ) {
@@ -311,7 +346,15 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 
 		foreach ( $fields as $field ) {
 
-			$class = apply_filters( 'wpforms_builder_field_option_class', '', $field );
+			/**
+			 * Filters the class attribute of the field option container in the Form Builder.
+			 *
+			 * @since 1.3.0
+			 *
+			 * @param string $class Field option class.
+			 * @param array  $field Field data.
+			 */
+			$class = apply_filters( 'wpforms_builder_field_option_class', '', $field ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 
 			printf( '<div class="wpforms-field-option wpforms-field-option-%s %s" id="wpforms-field-option-%d" data-field-id="%d">', sanitize_html_class( $field['type'] ), wpforms_sanitize_classes( $class ), (int) $field['id'], (int) $field['id'] );
 
@@ -319,7 +362,14 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 
 			printf( '<input type="hidden" name="fields[%d][type]" value="%s" class="wpforms-field-option-hidden-type">', (int) $field['id'], esc_attr( $field['type'] ) );
 
-			do_action( "wpforms_builder_fields_options_{$field['type']}", $field );
+			/**
+			 * Fires after the field option container in the Form Builder.
+			 *
+			 * @since 1.0.0
+			 *
+			 * @param array $field Field data.
+			 */
+			do_action( "wpforms_builder_fields_options_{$field['type']}", $field ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 
 			echo '</div>';
 		}
@@ -330,7 +380,7 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 *
 	 * @since 1.0.0
 	 */
-	public function preview() {
+	public function preview(): void {
 
 		// Check to make sure the form actually has fields created already.
 		if ( empty( $this->form_data['fields'] ) ) {
@@ -358,18 +408,22 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	}
 
 	/**
-	 * Preview single field.
+	 * Preview a single field.
 	 *
 	 * @since 1.7.7
 	 *
 	 * @param array $field Field data.
 	 * @param array $args  Additional arguments.
+	 *
+	 * @noinspection PhpMissingParamTypeInspection
+	 * @noinspection PhpUnusedParameterInspection
 	 */
-	public function preview_single_field( $field, $args ) {
+	public function preview_single_field( $field, $args ): void { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
 
 		$class  = ! empty( $field['size'] ) ? 'size-' . esc_attr( $field['size'] ) : '';
 		$class .= ! empty( $field['label_hide'] ) ? ' label_hide' : '';
-		$class .= isset( $field['label'] ) && empty( $field['label'] ) && $field['type'] !== 'html' ? ' label_empty' : '';
+		$class .= ! empty( $field['read_only'] ) ? ' readonly' : '';
+		$class .= isset( $field['label'] ) && empty( $field['label'] ) && ! in_array( $field['type'], [ 'html', 'content' ], true ) ? ' label_empty' : '';
 		$class .= ! empty( $field['sublabel_hide'] ) ? ' sublabel_hide' : '';
 		$class .= ! empty( $field['required'] ) ? ' required' : '';
 		$class .= isset( $field['meta']['delete'] ) && $field['meta']['delete'] === false ? ' no-delete' : '';
@@ -398,14 +452,14 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 		}
 
 		printf(
-			'<div class="wpforms-field wpforms-field-%1$s %2$s" id="wpforms-field-%3$d" data-field-id="%3$d" data-field-type="%1$s">',
+			'<div class="wpforms-field wpforms-field-%1$s %2$s" id="wpforms-field-%3$s" data-field-id="%3$s" data-field-type="%1$s">',
 			esc_attr( $field['type'] ),
 			esc_attr( $class ),
-			absint( $field['id'] )
+			wpforms_validate_field_id( $field['id'] )
 		);
 
 		/**
-		 * Filters display field duplicate button flag.
+		 * Filters display the field duplicate button flag.
 		 *
 		 * @since 1.5.6.2
 		 *
@@ -460,7 +514,7 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 * @param array  $data Field array data.
 	 * @param string $name Input name prefix.
 	 */
-	private function generate_hidden_inputs( $data = [], $name = '' ) {
+	private function generate_hidden_inputs( $data = [], string $name = '' ): void {
 
 		if ( ! is_array( $data ) || empty( $data ) ) {
 			return;
@@ -491,8 +545,10 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 * @since 1.6.7
 	 *
 	 * @param array $field Field array data.
+	 *
+	 * @noinspection HtmlUnknownTarget
 	 */
-	public function unavailable_fields_preview( $field ) {
+	public function unavailable_fields_preview( array $field ): void {
 
 		// Using ucwords() for certain fields may generate incorrect words.
 		switch ( $field['type'] ) {
@@ -517,11 +573,11 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 			'<b>' . $field_type . '</b>'
 		);
 
-		$field_id = isset( $field['id'] ) ? $field['id'] : 0;
+		$field_id = $field['id'] ?? 0;
 
 		printf(
-			'<div class="wpforms-alert wpforms-alert-warning wpforms-alert-dismissible wpforms-alert-field-not-available" data-field-id="%d" data-field-type="unavailable">',
-			absint( $field_id )
+			'<div class="wpforms-alert wpforms-alert-warning wpforms-alert-dismissible wpforms-alert-field-not-available" data-field-id="%s" data-field-type="unavailable">',
+			wpforms_validate_field_id( $field['id'] )
 		);
 
 		printf(
@@ -530,13 +586,13 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 			</div>
 			<div class="wpforms-alert-buttons">
 				<a href="%2$s" target="_blank" rel="noopener noreferrer" class="wpforms-btn wpforms-btn-md wpforms-btn-light-grey">%3$s</a>
-				<button type="button" class="wpforms-dismiss-button" title="%4$s" data-field-id="%5$d" />
+				<button type="button" class="wpforms-dismiss-button" title="%4$s" data-field-id="%5$s" />
 			</div>',
 			$warning_message, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			'https://wpforms.com/docs/how-to-import-and-export-wpforms/#field-missing',
 			esc_html__( 'Learn More', 'wpforms-lite' ),
 			esc_attr__( 'Dismiss this message. The field will be deleted as well.', 'wpforms-lite' ),
-			absint( $field_id )
+			wpforms_validate_field_id( $field_id )
 		);
 
 		// Save unavailable fields data in hidden inputs.
@@ -550,7 +606,7 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 *
 	 * @since 1.6.0
 	 */
-	public function no_fields_options() {
+	public function no_fields_options(): void {
 
 		printf(
 			'<p class="no-fields wpforms-alert wpforms-alert-warning">%s</p>',
@@ -563,7 +619,7 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 *
 	 * @since 1.6.0
 	 */
-	public function no_fields_preview() {
+	public function no_fields_preview(): void {
 
 		printf(
 			'<div class="no-fields-preview">
@@ -583,9 +639,9 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 * @param array $a First item.
 	 * @param array $b Second item.
 	 *
-	 * @return array
+	 * @return int
 	 */
-	public function field_order( $a, $b ) {
+	public function field_order( array $a, array $b ): int {
 
 		return $a['order'] - $b['order'];
 	}
@@ -595,7 +651,7 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 *
 	 * @since 1.4.5
 	 */
-	public function field_preview_templates() {
+	public function field_preview_templates(): void {
 
 		// Checkbox, Radio, and Payment Multiple/Checkbox field choices.
 		?>
@@ -665,14 +721,14 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	 *
 	 * @since 1.6.9
 	 */
-	public function choices_limit_message_template() {
+	public function choices_limit_message_template(): void {
 
 		?>
 		<script type="text/html" id="tmpl-wpforms-choices-limit-message">
 			<div class="wpforms-alert-dynamic wpforms-alert wpforms-alert-warning">
 				<?php
 				printf(
-					wp_kses( /* translators: %s - total amount of choices. */
+					wp_kses( /* translators: %s - total number of choices. */
 						__( 'Showing the first 20 choices.<br> All %s choices will be displayed when viewing the form.', 'wpforms-lite' ),
 						[
 							'br' => [],
@@ -687,13 +743,13 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 	}
 
 	/**
-	 * Template for empty choices message.
+	 * Template for an empty choices message.
 	 *
 	 * @since 1.8.2
 	 *
 	 * @return void
 	 */
-	public function choices_empty_message_template() {
+	public function choices_empty_message_template(): void {
 
 		?>
 		<script type="text/html" id="tmpl-wpforms-empty-choice-message">
@@ -701,6 +757,35 @@ class WPForms_Builder_Panel_Fields extends WPForms_Builder_Panel {
 				{{ data.message }}
 			</div>
 		</script>
+		<?php
+	}
+
+	/**
+	 * Builder fields search.
+	 *
+	 * @since 1.8.3
+	 */
+	public function search(): void {
+		?>
+		<div class="wpforms-search-fields-wrapper">
+			<div class="wpforms-search-fields-input-wrapper">
+				<label for="wpforms-search-fields-input" class="wpforms-screen-reader-element"><?php esc_html_e( 'Search fields:', 'wpforms-lite' ); ?></label>
+				<input type="search" id="wpforms-search-fields-input" placeholder="<?php echo esc_attr__( 'Search fields...', 'wpforms-lite' ); ?>" autocomplete="off">
+				<i class="fa fa-times wpforms-search-fields-input-close" aria-hidden="true"></i>
+			</div>
+
+			<div class="wpforms-search-fields-list">
+				<div class="wpforms-add-fields-group">
+					<div class="wpforms-add-fields-buttons"></div>
+				</div>
+			</div>
+
+			<div class="wpforms-search-fields-no-results">
+				<p>
+					<?php esc_html_e( "Sorry, we didn't find any fields that match your criteria.", 'wpforms-lite' ); ?>
+				</p>
+			</div>
+		</div>
 		<?php
 	}
 }

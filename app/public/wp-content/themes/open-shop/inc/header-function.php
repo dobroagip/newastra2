@@ -214,6 +214,7 @@ if ( ! function_exists( 'open_shop_below_header_markup' ) ){
 function open_shop_below_header_markup(){ 
 $open_shop_menu_alignment = get_theme_mod('open_shop_menu_alignment','center');
 $open_shop_menu_open = get_theme_mod('open_shop_mobile_menu_open','left');
+$categoryText = get_theme_mod('open_shop_main_hdr_cat_txt','Category');
 ?> 
 <div class="below-header  mhdrdefault  <?php echo esc_attr($open_shop_menu_alignment);?>">
 			<div class="container">
@@ -227,7 +228,7 @@ $open_shop_menu_open = get_theme_mod('open_shop_mobile_menu_open','left');
                        <span class="cat-top"></span>
                        <span class="cat-bot"></span>
                      </span>
-						  	  	<span class="toggle-title"><?php _e('Category','open-shop');?></span>
+						  	  	<span class="toggle-title"><?php echo esc_html($categoryText); ?></span>
 						  	  	<span class="toggle-icon"></span>
 						  	  </div>
 						  </div>
@@ -369,7 +370,7 @@ function open_shop_main_header_optn(){
 if ( ! function_exists( 'open_shop_logo' ) ){
 function open_shop_logo(){
 $title_disable          = get_theme_mod( 'title_disable','enable');
-$tagline_disable        = get_theme_mod( 'tagline_disable','enable');
+$tagline_disable        = get_theme_mod( 'tagline_disable','');
 $description            = get_bloginfo( 'description', 'display' );
 open_shop_custom_logo(); 
 if($title_disable!='' || $tagline_disable!=''){
@@ -401,27 +402,19 @@ $acc_icon = get_theme_mod('open_shop_account_mobile_disable',false);
 <div class="header-icon">
      <?php 
      //Yith wishlist Icon
-    if( class_exists( 'YITH_WCWL' ) && (! class_exists( 'WPCleverWoosw' ))){
+    if( class_exists( 'THWL_Wishlist' ) || class_exists( 'YITH_WCWL' )){
       if($whs_icon == true){ 
        if (wp_is_mobile()!== true):
         ?>
-      <a class="whishlist" href="<?php echo esc_url( open_shop_whishlist_url() ); ?>"><i  class="th-icon th-icon-heartline" aria-hidden="true"></i></a>
+      <a class="whishlist" href="<?php echo esc_url( open_shop_whishlist_url() ); ?>" title="Wishlist"><i  class="th-icon th-icon-heartline" aria-hidden="true"></i>
+        <span class="th-whishlist-text tooltip"><?php _e('Wishlist','open-shop');?></span>
+      </a>
       
      <?php endif; }
      elseif($whs_icon == false){?>
-        <a class="whishlist" href="<?php echo esc_url( open_shop_whishlist_url() ); ?>"><i  class="th-icon th-icon-heartline" aria-hidden="true"></i></a>
-    <?php  } }
-
-    //WPC Smart Wishlist Icon
-    if( class_exists( 'WPCleverWoosw' )){
-      if($whs_icon == true){ 
-       if (wp_is_mobile()!== true):
-        ?>
-      <a class="whishlist" href="<?php echo esc_url( WPcleverWoosw::get_url()); ?>"><i  class="th-icon th-icon-heartline" aria-hidden="true"></i></a>
-      
-     <?php endif; }
-     elseif($whs_icon == false){?>
-        <a class="whishlist" href="<?php echo esc_url( WPcleverWoosw::get_url()); ?>"><i  class="th-icon th-icon-heartline" aria-hidden="true"></i></a>
+        <a class="whishlist" href="<?php echo esc_url( open_shop_whishlist_url() ); ?>"  title="Wishlist"><i  class="th-icon th-icon-heartline" aria-hidden="true"></i>
+        <span class="th-whishlist-text tooltip"><?php _e('Wishlist','open-shop');?></span>
+      </a>
     <?php  } }
 
 
@@ -516,10 +509,7 @@ add_action('open_shop_site_preloader','open_shop_preloader');
               
         }?></a>        
                      <?php 
-                     if( class_exists( 'WPCleverWoosw' )){ ?>
-                      <a class="whishlist" href="<?php echo esc_url( WPcleverWoosw::get_url()); ?>"><i  class="th-icon th-icon-heartline" aria-hidden="true"></i></a>
-                   <?php  }
-                    if( class_exists( 'YITH_WCWL' ) && (! class_exists( 'WPCleverWoosw' ))){
+                    if( class_exists( 'THWL_Wishlist' ) || class_exists( 'YITH_WCWL' )){
                       ?>
                       <a class="whishlist" href="<?php echo esc_url(open_shop_whishlist_url() ); ?>"><i  class="th-icon th-icon-heartline" aria-hidden="true"></i></a>
                      <?php } 

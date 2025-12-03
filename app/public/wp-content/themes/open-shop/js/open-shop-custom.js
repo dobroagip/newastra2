@@ -26,8 +26,7 @@
              $this.cat_toggle();
              }
         },
-        
-       
+
         sticky_header: function () {
  
                     var position = jQuery(window).scrollTop(); 

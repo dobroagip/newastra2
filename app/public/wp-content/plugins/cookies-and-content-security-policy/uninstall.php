@@ -59,6 +59,7 @@ $cacsp_options = array(
 	'cacsp_option_forms', 
 	'cacsp_option_worker', 
 	'cacsp_option_blob', 
+	'cacsp_option_data', 
 	'cacsp_option_meta',
 	'cacsp_option_debug',
 	'cacsp_option_no_x_csp', 
@@ -90,6 +91,7 @@ $cacsp_options = array(
 	'cacsp_option_settings_timeout', 
 	'cacsp_option_settings_admin_email', 
 	'cacsp_option_wpengine_compatibility_mode', 
+	'cacsp_option_google_consent_mode',
 	'cacsp_option_use', 
 	'cacsp_option_text_close', 
 	'cacsp_option_disable_unsafe_inline', 
@@ -97,6 +99,10 @@ $cacsp_options = array(
 	'cacsp_option_disable_content_not_allowed_message', 
 	'cacsp_option_settings_policy_link_target', 
 	'cacsp_option_experience_form', 
+	'cacsp_option_bypass_ip', 
+	'cacsp_option_bypass_ips', 
+	'cacsp_option_settings_save_consent', 
+	'cacsp_db_version', 
 );
 
 foreach ( $cacsp_options as $cacsp_option ) {

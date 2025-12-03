@@ -29,12 +29,25 @@ if ( ! class_exists( 'Taiowc_Markup' ) ):
          */
         public function __construct(){
             
+        // Render the cart modal only once in the footer
+        add_action( 'wp_footer', [ $this, 'render_cart_modal_once' ] );
 
         }
 
-        public function taiowc_cart_show(){
-                  
+        public function render_cart_modal_once() {
+        static $rendered = false;
+        if ( $rendered ) {
+            return;
+        }
+        $rendered = true;
 
+        // Output the modal HTML only once
+        $this->taiowc_cart_item_show();
+        }
+
+        public function taiowc_cart_show(){
+    
+            if ( class_exists( 'WooCommerce' ) && ! is_null( WC()->cart ) ) {
             ?>
                
                        <a class="taiowc-content" href="#">
@@ -71,10 +84,15 @@ if ( ! class_exists( 'Taiowc_Markup' ) ):
                         </a>
                 
 
-        <?php }
+        <?php } 
+    }
 
 
-        public function taiowc_cart_item_show(){ ?>
+        public function taiowc_cart_item_show(){ 
+            
+            ?>
+
+            <div class="taiowc-model-wrap">
 
             <div class="taiowc-cart-model">   
 
@@ -117,7 +135,7 @@ if ( ! class_exists( 'Taiowc_Markup' ) ):
              
             </div>
 
-            
+            </div>
 
         <?php }
 
@@ -161,13 +179,15 @@ if ( ! class_exists( 'Taiowc_Markup' ) ):
 
             ?>
                 <div class="cart-total">
-                    <span class="taiowc-payment-title"><?php _e('Payment Details','taiowc'); ?></span>
+                    <span class="taiowc-payment-title"><?php esc_html_e('Payment Details','th-all-in-one-woo-cart'); ?></span>
 
                      <div class="taiowc-total-wrap">
                                 
                             <div class="taiowc-subtotal">
-                                <span class="taiowc-label"><?php _e('Підсумок','taiowc'); ?></span>
-                                <span class="taiowc-value"><?php echo wp_kses_post(WC()->cart->get_cart_subtotal()); ?></span>
+                                <span class="taiowc-label"><?php esc_html_e('Sub Total','th-all-in-one-woo-cart'); ?></span>
+                                <span class="taiowc-value"><?php if(WC()->cart){
+                                    echo wp_kses_post(WC()->cart->get_cart_subtotal());
+                                 } ?></span>
                               </div>
 
                    </div>

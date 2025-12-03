@@ -3,6 +3,8 @@
 namespace WPForms\Integrations\Stripe;
 
 use Stripe\Exception\ApiErrorException;
+use WPForms\Helpers\Transient;
+use WPForms\Vendor\Stripe\SubscriptionSchedule;
 
 /**
  * Stripe payment processing.
@@ -72,7 +74,34 @@ class Process {
 	 *
 	 * @var Api\ApiInterface
 	 */
-	private $api;
+	protected $api;
+
+	/**
+	 * Whether the payment has been processed.
+	 *
+	 * @since 1.8.3
+	 *
+	 * @var bool
+	 */
+	protected $is_payment_processed = false;
+
+	/**
+	 * Save matched subscription settings.
+	 *
+	 * @since 1.8.4
+	 *
+	 * @var array
+	 */
+	private $subscription_settings = [];
+
+	/**
+	 * Save the matched plan id.
+	 *
+	 * @since 1.9.6
+	 *
+	 * @var string|null
+	 */
+	private $plan_id = null;
 
 	/**
 	 * Initialize.
@@ -95,13 +124,12 @@ class Process {
 	 */
 	private function hooks() {
 
-		add_action( 'wpforms_process', [ $this, 'process_entry' ], 10, 4 );
+		add_action( 'wpforms_process', [ $this, 'process_entry' ], 10, 3 );
 		add_action( 'wpforms_process_payment_saved', [ $this, 'process_payment_saved' ], 10, 3 );
 		add_action( 'wpformsstripe_api_common_set_error_from_exception', [ $this, 'process_card_error' ] );
 		add_filter( 'wpforms_forms_submission_prepare_payment_data', [ $this, 'prepare_payment_data' ] );
 		add_filter( 'wpforms_forms_submission_prepare_payment_meta', [ $this, 'prepare_payment_meta' ], 10, 3 );
-		add_filter( 'wpforms_entry_email_process', [ $this, 'process_email' ], 70, 4 );
-		add_action( 'wpforms_process_complete', [ $this, 'process_entry_data' ], 10, 4 );
+		add_action( 'wpforms_process_entry_saved', [ $this, 'process_entry_data' ], 10, 4 );
 	}
 
 	/**
@@ -133,6 +161,10 @@ class Process {
 			return;
 		}
 
+		if ( $this->is_submitted_payment_data_corrupted( $entry ) ) {
+			return;
+		}
+
 		$this->api->set_payment_tokens( $entry );
 
 		$error = $this->get_entry_errors();
@@ -149,6 +181,27 @@ class Process {
 	}
 
 	/**
+	 * Bypass captcha if payment has been processed.
+	 *
+	 * @since 1.8.3
+	 * @deprecated 1.9.6
+	 *
+	 * @param bool $bypass_captcha Whether to bypass captcha.
+	 *
+	 * @return bool
+	 */
+	public function bypass_captcha( $bypass_captcha ) {
+
+		_deprecated_function( __METHOD__, '1.9.6 of the WPForms plugin' );
+
+		if ( $bypass_captcha ) {
+			return $bypass_captcha;
+		}
+
+		return $this->is_payment_processed;
+	}
+
+	/**
 	 * Check on process entry errors.
 	 *
 	 * @since 1.8.2
@@ -158,13 +211,13 @@ class Process {
 	protected function is_process_entry_error() {
 
 		// Check for processing errors.
-		if ( ! empty( wpforms()->get( 'process' )->errors[ $this->form_id ] ) || ! $this->is_card_field_visibility_ok() ) {
+		if ( ! empty( wpforms()->obj( 'process' )->errors[ $this->form_id ] ) || ! $this->is_card_field_visibility_ok() ) {
 			return true;
 		}
 
 		// Check rate limit.
 		if ( ! $this->is_rate_limit_ok() ) {
-			wpforms()->get( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Unable to process payment, please try again later.', 'wpforms-lite' );
+			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Unable to process payment, please try again later.', 'wpforms-lite' );
 
 			return true;
 		}
@@ -180,8 +233,11 @@ class Process {
 	 * @param array $payment_meta Payment meta.
 	 * @param array $fields       Final/sanitized submitted field data.
 	 * @param array $form_data    Form data and settings.
+	 *
+	 * @noinspection PhpMissingParamTypeInspection
+	 * @noinspection PhpUnusedParameterInspection
 	 */
-	public function prepare_payment_meta( $payment_meta, $fields, $form_data ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
+	public function prepare_payment_meta( $payment_meta, $fields, $form_data ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 
 		$payment = $this->api->get_payment();
 
@@ -198,7 +254,7 @@ class Process {
 		$subscription = $this->api->get_subscription();
 
 		if ( ! empty( $subscription->id ) ) {
-			$payment_meta['subscription_period'] = sanitize_text_field( $this->settings['recurring']['period'] );
+			$payment_meta['subscription_period'] = sanitize_text_field( $this->subscription_settings['period'] );
 		}
 
 		if ( ! empty( $charge_details['brand'] ) ) {
@@ -218,10 +274,7 @@ class Process {
 		}
 
 		$log = [
-			'value' => sprintf(
-				'Stripe payment intent created. (Payment Intent ID: %s)',
-				$payment->id
-			),
+			'value' => $payment->object === 'payment_intent' ? sprintf( 'Stripe payment intent created. (Payment Intent ID: %s)', $payment->id ) : 'Stripe payment was created.',
 			'date'  => gmdate( 'Y-m-d H:i:s' ),
 		];
 
@@ -272,7 +325,7 @@ class Process {
 		$payment_url = add_query_arg(
 			[
 				'page'       => 'wpforms-payments',
-				'view'       => 'single',
+				'view'       => 'payment',
 				'payment_id' => $payment_id,
 			],
 			admin_url( 'admin.php' )
@@ -281,6 +334,18 @@ class Process {
 		// Update the Stripe charge metadata to include the Payment ID.
 		$payment->metadata['payment_id']  = $payment_id;
 		$payment->metadata['payment_url'] = esc_url_raw( $payment_url );
+
+		// Clean up spam reason in case it was set before.
+		$payment->metadata['spam_reason'] = null;
+
+		$custom_metadata = $this->get_mapped_custom_metadata( 'payment' );
+
+		array_walk(
+			$custom_metadata,
+			static function ( &$value, $key ) use ( $payment ) {
+				$payment->metadata[ $key ] = $value;
+			}
+		);
 
 		/**
 		 * Allow to add additional payment metadata to the Stripe payment.
@@ -296,12 +361,12 @@ class Process {
 
 		array_walk(
 			$additional_meta,
-			static function( $meta, $key ) use ( &$payment ) {
+			static function ( $meta, $key ) use ( &$payment ) {
 				$payment->metadata[ $key ] = $meta;
 			}
 		);
 
-		$payment->save();
+		$payment->update( $payment->id, $payment->serializeParameters(), Helpers::get_auth_opts() );
 
 		$subscription = $this->api->get_subscription();
 
@@ -310,23 +375,20 @@ class Process {
 			$subscription->metadata['payment_id']  = $payment_id;
 			$subscription->metadata['payment_url'] = esc_url_raw( $payment_url );
 
-			$subscription->save();
+			$this->maybe_set_subscription_schedule( $subscription );
+
+			// Clean up cycles value.
+			$subscription->metadata['cycles'] = null;
+
+			$subscription->update( $subscription->id, $subscription->serializeParameters(), Helpers::get_auth_opts() );
 		}
 
-		wpforms()->get( 'payment_meta' )->add(
-			[
-				'payment_id' => $payment_id,
-				'meta_key'   => 'log', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_value' => wp_json_encode( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-					[
-						'value' => sprintf(
-							'Stripe charge complete. (Charge ID: %s)',
-							$payment->latest_charge
-						),
-						'date'  => gmdate( 'Y-m-d H:i:s' ),
-					]
-				),
-			]
+		wpforms()->obj( 'payment_meta' )->add_log(
+			$payment_id,
+			sprintf(
+				'Stripe charge processed. (Charge ID: %1$s)',
+				isset( $payment->latest_charge ) ? $payment->latest_charge : $payment->id
+			)
 		);
 
 		/**
@@ -342,6 +404,65 @@ class Process {
 		 * @param mixed $customer     Stripe customer object.
 		 */
 		do_action( 'wpforms_stripe_process_complete', $fields, $form_data, $payment_id, $payment, $subscription, $this->api->get_customer() ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+	}
+
+	/**
+	 * Get mapped custom metadata.
+	 *
+	 * @since 1.9.6
+	 *
+	 * @param string $type Object type ( e.g 'customer', 'payment' ).
+	 *
+	 * @return array
+	 */
+	private function get_mapped_custom_metadata( string $type ): array {
+
+		$settings_key = ! is_null( $this->plan_id ) ? 'recurring_custom_metadata_' . $this->plan_id : 'custom_metadata';
+
+		if ( empty( $this->form_data['payments']['stripe'][ $settings_key ] ) ) {
+			return [];
+		}
+
+		$metadata = [];
+
+		foreach ( $this->form_data['payments']['stripe'][ $settings_key ] as $data ) {
+
+			// Skip if the field type not set or the meta-key is empty.
+			if ( $data['object_type'] !== $type || empty( $data['meta_key'] ) ) {
+				continue;
+			}
+
+			// Skip if either the key or value is empty.
+			if ( ! $data['meta_key'] || ! $data['meta_value'] ) {
+				continue;
+			}
+
+			$field_id = $data['meta_value'];
+
+			if ( ! isset( $this->fields[ $field_id ]['value'] ) || wpforms_is_empty_string( $this->fields[ $field_id ]['value'] ) ) {
+				continue;
+			}
+
+			// Add quantity for the field value.
+			if ( wpforms_payment_has_quantity( $this->fields[ $field_id ], $this->form_data ) ) {
+				$field_value = wpforms_payment_format_quantity( $this->fields[ $field_id ] );
+			} else {
+				$field_value = $this->fields[ $field_id ]['value'];
+			}
+
+			// Key length limited to 40 characters long by Stripe API.
+			$key = wp_html_excerpt( sanitize_text_field( $data['meta_key'] ), 40 );
+
+			// Check whether the meta-key is empty once again after sanitization.
+			if ( empty( $key ) ) {
+				continue;
+			}
+
+			// Value length limited to 500 characters long by Stripe API.
+			$metadata[ $key ] = wp_html_excerpt( wpforms_decode_string( $field_value ), 500 );
+		}
+
+		return $metadata;
 	}
 
 	/**
@@ -462,6 +583,8 @@ class Process {
 	 *
 	 * @since 1.8.2
 	 *
+	 * @deprecated 1.9.5
+	 *
 	 * @param bool  $process         Whether to process or not.
 	 * @param array $fields          Form fields.
 	 * @param array $form_data       Form data.
@@ -470,6 +593,8 @@ class Process {
 	 * @return bool
 	 */
 	public function process_email( $process, $fields, $form_data, $notification_id ) {
+
+		_deprecated_function( __METHOD__, '1.9.5 of the WPForms plugin', 'WPFormsStripe\Process::process_email()' );
 
 		if ( ! $process ) {
 			return false;
@@ -484,6 +609,10 @@ class Process {
 		}
 
 		if ( empty( $this->api->get_payment() ) ) {
+			return false;
+		}
+
+		if ( ! $this->is_payment_processed ) {
 			return false;
 		}
 
@@ -508,7 +637,7 @@ class Process {
 			return;
 		}
 
-		wpforms()->get( 'entry' )->update(
+		wpforms()->obj( 'entry' )->update(
 			$entry_id,
 			[
 				'type' => 'payment',
@@ -561,24 +690,53 @@ class Process {
 	 */
 	public function process_payment() {
 
-		$this->api->setup_stripe();
-
-		$error = $this->api->get_error();
-
-		if ( $error ) {
-			$this->process_api_error( 'general' );
-
+		if ( $this->is_api_errors() ) {
 			return;
 		}
 
 		// Proceed to executing the purchase.
-		if ( empty( $this->settings['recurring']['enable'] ) ) {
-			$this->process_payment_single();
+		if ( ! empty( $this->settings['enable_recurring'] ) || ! empty( $this->settings['recurring']['enable'] ) ) {
+			$this->process_payment_subscription();
 
 			return;
 		}
 
-		$this->process_payment_subscription();
+		$this->process_payment_single();
+	}
+
+	/**
+	 * Process a subscription payment for forms with old payments interface.
+	 *
+	 * @since 1.8.4
+	 */
+	protected function process_legacy_payment_subscription() {
+
+		if ( ! $this->is_recurring_settings_ok( $this->settings['recurring'] ) ) {
+			return;
+		}
+
+		$args = $this->get_base_subscription_args();
+
+		$args['settings']       = $this->settings['recurring'];
+		$args['email']          = sanitize_email( $this->fields[ $args['settings']['email'] ]['value'] );
+		$args['customer_name']  = ! empty( $args['settings']['customer_name'] ) ? sanitize_text_field( $this->fields[ $args['settings']['customer_name'] ]['value'] ) : '';
+		$args['customer_phone'] = ! empty( $args['settings']['customer_phone'] ) ? sanitize_text_field( $this->fields[ $args['settings']['customer_phone'] ]['value'] ) : '';
+
+		// Customer address.
+		if ( wpforms()->is_pro() && isset( $args['settings']['customer_address'] ) && $args['settings']['customer_address'] !== '' ) {
+			$args['customer_address'] = $this->map_address_field( $this->fields[ $args['settings']['customer_address'] ], $args['settings']['customer_address'] );
+		}
+
+		// Set plan id to get correct mapped meta.
+		$this->plan_id = '';
+
+		// Customer custom metadata.
+		$args['customer_metadata'] = $this->get_mapped_custom_metadata( 'customer' );
+
+		$this->process_subscription( $args );
+
+		// Set payment processing flag.
+		$this->is_payment_processed = true;
 	}
 
 	/**
@@ -588,7 +746,7 @@ class Process {
 	 */
 	public function process_payment_single() {
 
-		$amount_decimals = $this->get_decimals_amount();
+		$amount_decimals = wpforms_get_currency_multiplier();
 
 		// Define the basic payment details.
 		$args = [
@@ -604,26 +762,78 @@ class Process {
 			$args['application_fee_amount'] = (int) ( round( $this->amount * 0.03, 2 ) * $amount_decimals );
 		}
 
+		// Store spam reason if exists.
+		if ( isset( $this->form_data['spam_reason'] ) ) {
+			$args['metadata']['spam_reason'] = $this->form_data['spam_reason'];
+		}
+
 		// Payment description.
 		if ( ! empty( $this->settings['payment_description'] ) ) {
 			$args['description'] = html_entity_decode( $this->settings['payment_description'], ENT_COMPAT, 'UTF-8' );
 		}
 
 		// Receipt email.
-		if ( ! empty( $this->settings['receipt_email'] ) && ! empty( $this->fields[ $this->settings['receipt_email'] ]['value'] ) ) {
+		if ( isset( $this->settings['receipt_email'] ) && $this->settings['receipt_email'] !== '' && ! empty( $this->fields[ $this->settings['receipt_email'] ]['value'] ) ) {
 			$args['receipt_email'] = sanitize_email( $this->fields[ $this->settings['receipt_email'] ]['value'] );
 		}
 
 		// Customer email.
-		if ( ! empty( $this->settings['customer_email'] ) && ! empty( $this->fields[ $this->settings['customer_email'] ]['value'] ) ) {
+		if ( isset( $this->settings['customer_email'] ) && $this->settings['customer_email'] !== '' && ! empty( $this->fields[ $this->settings['customer_email'] ]['value'] ) ) {
 			$args['customer_email'] = sanitize_email( $this->fields[ $this->settings['customer_email'] ]['value'] );
 		}
 
+		// Customer name.
+		if ( isset( $this->settings['customer_name'] ) && $this->settings['customer_name'] !== '' && ! empty( $this->fields[ $this->settings['customer_name'] ]['value'] ) ) {
+			$args['customer_name'] = sanitize_text_field( $this->fields[ $this->settings['customer_name'] ]['value'] );
+		}
+
+		// Customer phone.
+		if ( isset( $this->settings['customer_phone'] ) && $this->settings['customer_phone'] !== '' && ! empty( $this->fields[ $this->settings['customer_phone'] ]['value'] ) ) {
+			$args['customer_phone'] = sanitize_text_field( $this->fields[ $this->settings['customer_phone'] ]['value'] );
+		}
+
+		// Customer custom metadata.
+		$args['customer_metadata'] = $this->get_mapped_custom_metadata( 'customer' );
+
+		$args = $this->payment_single_map_address( $args );
+
 		$this->api->process_single( $args );
+
+		// Set payment processing flag.
+		$this->is_payment_processed = true;
 
 		$this->update_credit_card_field_value();
 
 		$this->process_api_error( 'single' );
+	}
+
+	/**
+	 * Map address field for single payment.
+	 *
+	 * @since 1.9.0
+	 *
+	 * @param array $args Payment arguments.
+	 *
+	 * @return array
+	 */
+	private function payment_single_map_address( array $args ): array {
+
+		if ( ! wpforms()->is_pro() ) {
+			return $args;
+		}
+
+		// Customer address.
+		if ( isset( $this->settings['customer_address'] ) && $this->settings['customer_address'] !== '' ) {
+			$args['customer_address'] = $this->map_address_field( $this->fields[ $this->settings['customer_address'] ], $this->settings['customer_address'] );
+		}
+
+		// Shipping address.
+		if ( isset( $this->settings['shipping_address'] ) && $this->settings['shipping_address'] !== '' ) {
+			$args['shipping']['name']    = $args['customer_name'] ?? '';
+			$args['shipping']['address'] = $this->map_address_field( $this->fields[ $this->settings['shipping_address'] ], $this->settings['shipping_address'] );
+		}
+
+		return $args;
 	}
 
 	/**
@@ -633,46 +843,79 @@ class Process {
 	 */
 	public function process_payment_subscription() {
 
-		$error = '';
-
-		// Check subscription settings are provided.
-		if ( empty( $this->settings['recurring']['period'] ) || empty( $this->settings['recurring']['email'] ) ) {
-			$error = esc_html__( 'Stripe subscription payment stopped, missing form settings.', 'wpforms-lite' );
-		}
-
-		// Check for required customer email.
-		if ( empty( $this->fields[ $this->settings['recurring']['email'] ]['value'] ) ) {
-			$error = esc_html__( 'Stripe subscription payment stopped, customer email not found.', 'wpforms-lite' );
-		}
-
-		// Before proceeding, check if any basic errors were detected.
-		if ( $error ) {
-			$this->log_error( $error );
-			$this->display_error( $error );
+		if ( Helpers::is_legacy_payment_settings( $this->form_data ) ) {
+			$this->process_legacy_payment_subscription();
 
 			return;
 		}
 
-		$amount_decimals = $this->get_decimals_amount();
+		$args = $this->get_base_subscription_args();
 
-		$args = [
-			'form_id'    => $this->form_id,
-			'form_title' => sanitize_text_field( $this->form_data['settings']['form_title'] ),
-			'amount'     => $this->amount * $amount_decimals,
-			'email'      => sanitize_email( $this->fields[ $this->settings['recurring']['email'] ]['value'] ),
-			'settings'   => $this->settings['recurring'],
-		];
+		foreach ( $this->settings['recurring'] as $key => $recurring ) {
 
-		if ( ! Helpers::is_license_ok() && Helpers::is_application_fee_supported() ) {
-			$args['application_fee_percent'] = 3;
+			if ( ! $this->is_subscription_plan_valid( $recurring ) ) {
+				continue;
+			}
+
+			$this->plan_id = $key;
+
+			$args['email']       = sanitize_email( $this->fields[ $recurring['email'] ]['value'] );
+			$args['settings']    = $recurring;
+			$args['description'] = sanitize_text_field( $recurring['name'] );
+
+			// Customer name.
+			if ( isset( $recurring['customer_name'] ) && $recurring['customer_name'] !== '' && ! empty( $this->fields[ $recurring['customer_name'] ]['value'] ) ) {
+				$args['customer_name'] = sanitize_text_field( $this->fields[ $recurring['customer_name'] ]['value'] );
+			}
+
+			// Customer phone.
+			if ( isset( $recurring['customer_phone'] ) && $recurring['customer_phone'] !== '' && ! empty( $this->fields[ $recurring['customer_phone'] ]['value'] ) ) {
+				$args['customer_phone'] = sanitize_text_field( $this->fields[ $recurring['customer_phone'] ]['value'] );
+			}
+
+			// Customer address.
+			if ( wpforms()->is_pro() && isset( $recurring['customer_address'] ) && $recurring['customer_address'] !== '' ) {
+				$args['customer_address'] = $this->map_address_field( $this->fields[ $recurring['customer_address'] ], $recurring['customer_address'] );
+			}
+
+			// Customer custom metadata.
+			$args['customer_metadata'] = $this->get_mapped_custom_metadata( 'customer' );
+
+			// Validate the number of cycle to process.
+			if ( ! empty( $recurring['cycles'] ) && ( $recurring['cycles'] === 'undefined' || ( is_numeric( $recurring['cycles'] ) && $recurring['cycles'] > 0 ) ) ) {
+				$args['cycles'] = sanitize_text_field( $recurring['cycles'] );
+			}
+
+			$this->process_subscription( $args );
+
+			return;
 		}
 
-		$this->api->process_subscription( $args );
+		if ( ! empty( $this->settings['enable_one_time'] ) ) {
+			$this->process_payment_single();
 
-		// Update the credit card field value to contain basic details.
-		$this->update_credit_card_field_value();
+			return;
+		}
 
-		$this->process_api_error( 'subscription' );
+		$this->log_error(
+			esc_html__( 'Stripe Subscription payment stopped validation error.', 'wpforms-lite' ),
+			$this->fields,
+			'conditional_logic'
+		);
+	}
+
+	/**
+	 * Validate plan before process.
+	 *
+	 * @since 1.8.4
+	 *
+	 * @param array $plan Plan settings.
+	 *
+	 * @return bool
+	 */
+	protected function is_subscription_plan_valid( $plan ) {
+
+		return ! empty( $plan['email'] ) && $this->is_recurring_settings_ok( $plan );
 	}
 
 	/**
@@ -708,7 +951,7 @@ class Process {
 			 * @param array  $details Card details.
 			 * @param object $payment Stripe payment objects.
 			 */
-			wpforms()->get( 'process' )->fields[ $field_id ]['value'] = apply_filters( 'wpforms_stripe_creditcard_value', $details, $this->api->get_payment() ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+			wpforms()->obj( 'process' )->fields[ $field_id ]['value'] = apply_filters( 'wpforms_stripe_creditcard_value', $details, $this->api->get_payment() ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 		}
 	}
 
@@ -726,7 +969,7 @@ class Process {
 
 		foreach ( $this->fields as $field ) {
 
-			if ( $this->api->get_config( 'field_slug' ) !== $field['type'] ) {
+			if ( empty( $field['type'] ) || $this->api->get_config( 'field_slug' ) !== $field['type'] ) {
 				continue;
 			}
 
@@ -786,8 +1029,8 @@ class Process {
 		}
 
 		$message = sprintf(
-			/* translators: %s - error message. */
-			esc_html__( 'Credit Card Payment Error: %s', 'wpforms-lite' ),
+		/* translators: %s - error message. */
+			esc_html__( 'Payment Error: %s', 'wpforms-lite' ),
 			$message
 		);
 
@@ -828,7 +1071,7 @@ class Process {
 			}
 
 			if ( ! empty( $field['required'] ) ) {
-				wpforms()->get( 'process' )->errors[ $this->form_id ]['footer'] = $error;
+				wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = $error;
 
 				return;
 			}
@@ -848,7 +1091,7 @@ class Process {
 			return;
 		}
 
-		if ( ! is_a( $e, '\Stripe\Exception\CardException' ) ) {
+		if ( ! is_a( $e, '\WPForms\Vendor\Stripe\Exception\CardException' ) ) {
 			return;
 		}
 
@@ -877,14 +1120,262 @@ class Process {
 	}
 
 	/**
-	 * Get decimals amount.
+	 * Check if any API errors occurs.
 	 *
-	 * @since 1.8.2
+	 * @since 1.8.4
 	 *
-	 * @return int
+	 * @return bool
 	 */
-	private function get_decimals_amount() {
+	protected function is_api_errors() {
 
-		return (int) str_pad( 1, wpforms_get_currency_decimals( strtolower( wpforms_get_currency() ) ) + 1, 0, STR_PAD_RIGHT );
+		$this->api->setup_stripe();
+
+		$error = $this->api->get_error();
+
+		if ( $error ) {
+			$this->process_api_error( 'general' );
+
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Check if recurring settings is configured correctly.
+	 *
+	 * @since 1.8.4
+	 *
+	 * @param {array} $settings Settings data.
+	 *
+	 * @return bool
+	 */
+	protected function is_recurring_settings_ok( $settings ) {
+
+		$error = '';
+
+		// Check subscription settings are provided.
+		if ( empty( $settings['period'] ) || empty( $settings['email'] ) ) {
+			$error = esc_html__( 'Stripe subscription payment stopped, missing form settings.', 'wpforms-lite' );
+		}
+
+		// Check for required customer email.
+		if ( ! $error && empty( $this->fields[ $settings['email'] ]['value'] ) ) {
+			$error = esc_html__( 'Stripe subscription payment stopped, customer email not found.', 'wpforms-lite' );
+		}
+
+		// Before proceeding, check if any basic errors were detected.
+		if ( $error ) {
+			$this->log_error( $error );
+			$this->display_error( $error );
+
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Process subscription API call.
+	 *
+	 * @since 1.8.4
+	 *
+	 * @param array $args Prepared subscription arguments.
+	 */
+	protected function process_subscription( $args ) {
+
+		$this->subscription_settings = $args['settings'];
+
+		if ( ! Helpers::is_license_ok() && Helpers::is_application_fee_supported() ) {
+			$args['application_fee_percent'] = 3;
+		}
+
+		// Store spam reason if exists.
+		if ( isset( $this->form_data['spam_reason'] ) ) {
+			$args['metadata']['spam_reason'] = $this->form_data['spam_reason'];
+		}
+
+		$this->api->process_subscription( $args );
+
+		// Set payment processing flag.
+		$this->is_payment_processed = true;
+
+		// Update the credit card field value to contain basic details.
+		$this->update_credit_card_field_value();
+
+		$this->process_api_error( 'subscription' );
+	}
+
+	/**
+	 * Get base subscription arguments.
+	 *
+	 * @since 1.8.4
+	 *
+	 * @return array
+	 */
+	protected function get_base_subscription_args() {
+
+		return [
+			'form_id'    => $this->form_id,
+			'form_title' => sanitize_text_field( $this->form_data['settings']['form_title'] ),
+			'amount'     => $this->amount * wpforms_get_currency_multiplier(),
+		];
+	}
+
+	/**
+	 * Map WPForms Address field to Stripe format.
+	 *
+	 * @since 1.8.8
+	 *
+	 * @param array  $submitted_data Submitted address data.
+	 * @param string $field_id       Address field ID.
+	 *
+	 * @return array
+	 */
+	private function map_address_field( array $submitted_data, string $field_id ): array {
+
+		$line    = sanitize_text_field( $submitted_data['address1'] );
+		$country = '';
+
+		if ( isset( $submitted_data['address2'] ) ) {
+			$line .= ' ' . sanitize_text_field( $submitted_data['address2'] );
+		}
+
+		if ( isset( $submitted_data['country'] ) ) {
+			$country = sanitize_text_field( $submitted_data['country'] );
+		} elseif ( $this->form_data['fields'][ $field_id ]['scheme'] !== 'international' ) {
+			$country = 'US';
+		}
+
+		return [
+			'line1'       => $line,
+			'state'       => isset( $submitted_data['state'] ) ? sanitize_text_field( $submitted_data['state'] ) : '',
+			'city'        => sanitize_text_field( $submitted_data['city'] ),
+			'postal_code' => sanitize_text_field( $submitted_data['postal'] ),
+			'country'     => $country,
+		];
+	}
+
+	/**
+	 * Check the submitted payment data whether it was corrupted.
+	 * If so, refund a payment / cancel subscription.
+	 *
+	 * @since 1.8.8.2
+	 *
+	 * @param array $entry Submitted entry data.
+	 *
+	 * @return bool
+	 */
+	private function is_submitted_payment_data_corrupted( array $entry ): bool {
+
+		// Bail early if there are no payment intents.
+		if ( empty( $entry['payment_intent_id'] ) ) {
+			return false;
+		}
+
+		// Get stored corrupted payment intents if exist.
+		$corrupted_intents = (array) Transient::get( 'corrupted-stripe-intents' );
+
+		// We must prevent a processing if payment intent was identified as corrupted.
+		// Also if the transaction ID exists in DB (transaction ID is unique value).
+		if ( in_array( $entry['payment_intent_id'], $corrupted_intents, true ) || wpforms()->obj( 'payment' )->get_by( 'transaction_id', $entry['payment_intent_id'] ) ) {
+			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Secondary form submission was declined.', 'wpforms-lite' );
+
+			return true;
+		}
+
+		$intent = $this->api->retrieve_payment_intent(
+			$entry['payment_intent_id'],
+			[
+				'expand' => [ 'invoice.subscription' ],
+			]
+		);
+
+		// Round to the nearest whole number because $this->amount can contain a number close to,
+		// but slightly under it, due to how it is stored in the memory.
+		$submitted_amount = round( $this->amount * wpforms_get_currency_multiplier() );
+
+		// Prevent form submission if a mismatch of the payment amount is detected.
+		if ( ! empty( $intent ) && (int) $submitted_amount !== (int) $intent->amount ) {
+			wpforms()->obj( 'process' )->errors[ $this->form_id ]['footer'] = esc_html__( 'Irregular activity detected. Your submission has been declined and payment refunded.', 'wpforms-lite' );
+
+			$args = [
+				'reason' => 'fraudulent',
+			];
+
+			// We can't cancel a payment because it's already paid.
+			// So we can perform a refund only.
+			$this->api->refund_payment( $entry['payment_intent_id'], $args );
+
+			// Cancel subscription if exists.
+			if ( ! empty( $intent->invoice->subscription ) ) {
+				$this->api->cancel_subscription( $intent->invoice->subscription->id );
+			}
+
+			// This payment indent is identified as corrupted.
+			// Store it in order to prevent re-using it (form re-submitting).
+			if ( ! in_array( $entry['payment_intent_id'], $corrupted_intents, true ) ) {
+				$corrupted_intents[] = $entry['payment_intent_id'];
+
+				Transient::set( 'corrupted-stripe-intents', $corrupted_intents, WEEK_IN_SECONDS );
+			}
+
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Maybe create a subscription schedule if the cycles was set.
+	 *
+	 * @since 1.9.8
+	 *
+	 * @param object $subscription Stripe subscription object.
+	 */
+	private function maybe_set_subscription_schedule( object $subscription ): void {
+
+		if ( empty( $subscription->metadata['cycles'] ) || $subscription->metadata['cycles'] === 'unlimited' || (int) $subscription->metadata['cycles'] < 1 || empty( $subscription->items->data ) ) {
+			return;
+		}
+
+		try {
+			$schedule = SubscriptionSchedule::create(
+				[
+					'from_subscription' => $subscription->id,
+				],
+				Helpers::get_auth_opts()
+			);
+
+			$subscription_item = $subscription->items->data[0];
+
+			$schedule::update(
+				$schedule->id,
+				[
+					'end_behavior' => 'cancel',
+					'phases'       => [
+						[
+							'start_date' => $subscription_item->current_period_start,
+							'items'      => [
+								[
+									'plan' => $subscription_item->plan->id,
+								],
+							],
+							'iterations' => $subscription->metadata['cycles'],
+						],
+					],
+				],
+				Helpers::get_auth_opts()
+			);
+		} catch ( \Exception $e ) {
+
+			wpforms_log(
+				'Stripe: Unable to create Subscription Schedule.',
+				$e->getMessage(),
+				[
+					'type' => [ 'payment', 'error' ],
+				]
+			);
+		}
 	}
 }

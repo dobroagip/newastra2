@@ -1,7 +1,7 @@
 <?php
 // Network
 
-$cookies_and_cacsp_dir = plugin_dir_path( __FILE__ );
+// $cookies_and_cacsp_dir = plugin_dir_path( __FILE__ );
 
 add_action( "network_admin_menu", "cacsp_new_menu_item_network" );
 function cacsp_new_menu_item_network() {
@@ -28,7 +28,7 @@ function cacsp_network_settings() {
 			?>
 			<h1><?php esc_html_e( 'Cookies and Content Security Policy', 'cookies-and-content-security-policy' ); ?></h1>
 			<h2><?php esc_html_e( 'Network settings', 'cookies-and-content-security-policy' ); ?></h2>
-			<p><?php esc_html_e( 'Choose how to handle domains, texts, settings and colors in you network.', 'cookies-and-content-security-policy' ); ?></h2>
+			<p><?php esc_html_e( 'Choose how to handle domains, texts, settings and colors in you network.', 'cookies-and-content-security-policy' ); ?></p>
 			<table class="form-table">
 				<tr>
 					<td>

@@ -1,0 +1,22 @@
+/var/log/nginx/*.log
+/web/sites/bardahl-shop.com.ua/log/*.log
+/web/sites/automall.in.ua/log/*.log
+/web/sites/dobrobut-oil.com.ua/log/*.log
+/web/sites/bardahl-ukraine.com/log/*.log
+/web/sites/pma.bardahl-shop.com.ua/log/*.log {
+    daily
+    dateformat -%Y%m%d
+    olddir /var/log/nginx/old
+    rotate 10
+    size 7M
+    missingok
+    notifempty
+    compress
+    delaycompress
+    create 0640 nginx nginx
+    sharedscripts
+    postrotate
+        [ -f /var/run/nginx.pid ] && kill -USR1 $(cat /var/run/nginx.pid)
+    endscript
+    maxage 30
+}

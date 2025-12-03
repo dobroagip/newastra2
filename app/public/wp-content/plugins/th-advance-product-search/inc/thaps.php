@@ -31,6 +31,7 @@ if ( ! class_exists( 'TH_Advance_Product_Search' ) ):
         public function __construct(){
         $this->includes();
         $this->hooks();
+        // Plugin is compatible with HPOS.
 
         }
 
@@ -61,7 +62,7 @@ if ( ! class_exists( 'TH_Advance_Product_Search' ) ):
         public function is_wc_active() {
             return class_exists( 'WooCommerce' );
         }
-        
+
 
         public function is_required_php_version() {
             return version_compare( PHP_VERSION, '5.6.0', '>=' );

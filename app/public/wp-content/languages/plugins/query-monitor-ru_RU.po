@@ -1,21 +1,78 @@
-# Translation of Plugins - Query Monitor - Stable (latest release) in Russian
-# This file is distributed under the same license as the Plugins - Query Monitor - Stable (latest release) package.
+# Translation of Plugins - Query Monitor &#8211; The developer tools panel for WordPress - Stable (latest release) in Russian
+# This file is distributed under the same license as the Plugins - Query Monitor &#8211; The developer tools panel for WordPress - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2023-07-10 07:21:57+0000\n"
+"PO-Revision-Date: 2025-09-30 17:52:07+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
-"X-Generator: GlotPress/4.0.0-alpha.4\n"
+"X-Generator: GlotPress/4.0.1\n"
 "Language: ru\n"
-"Project-Id-Version: Plugins - Query Monitor - Stable (latest release)\n"
+"Project-Id-Version: Plugins - Query Monitor &#8211; The developer tools panel for WordPress - Stable (latest release)\n"
+
+#. translators: 1: PHP class name, 2: Version number.
+#: classes/Deprecated_Class_Run.php:35
+msgid "Class %1$s is deprecated since version %2$s with no alternative available."
+msgstr "Класс %1$s считается устаревшим с версии %2$s, без альтернативы для замены."
+
+#. translators: 1: PHP class name, 2: Version number, 3: Alternative class or
+#. function name.
+#: classes/Deprecated_Class_Run.php:26
+msgid "Class %1$s is deprecated since version %2$s! Use %3$s instead."
+msgstr "Класс %1$s считается устаревшим с версии %2$s! Вместо него используйте %3$s."
+
+#. translators: An HTTP API request redirected to another URL
+#: output/html/http.php:205
+msgid "This HTTP request was redirected to:"
+msgstr "Этот HTTP-запрос был перенаправлен на:"
+
+#. translators: %s: The name of a filter that short-circuited an HTTP API
+#. request
+#: output/html/http.php:194
+msgid "This HTTP request was short-circuited by the %s filter and was not sent"
+msgstr "Этот HTTP-запрос был заблокирован фильтром %s и не был отправлен"
+
+#: output/html/environment.php:281
+msgid "Basic Auth"
+msgstr "Базовая авторизация"
+
+#: output/html/assets.php:53
+msgid "Module"
+msgstr "Модуль"
+
+#: collectors/logger.php:173
+msgid "Assertion failed"
+msgstr "Утверждение не прошло"
+
+#. translators: %s: Assertion message
+#: collectors/logger.php:169
+msgid "Assertion failed: %s"
+msgstr "Утверждение не прошло: %s"
+
+#: collectors/logger.php:161
+msgid "Assertion passed"
+msgstr "Утверждение прошло"
+
+#. translators: %s: Assertion message
+#: collectors/logger.php:157
+msgid "Assertion passed: %s"
+msgstr "Утверждение прошло: %s"
+
+#: classes/Collector.php:124 output/html/environment.php:240
+msgid "empty string"
+msgstr "пустая строка"
+
+#. translators: %s: Drop-in plugin file name
+#: classes/Component_Dropin.php:12
+msgid "Drop-in: %s"
+msgstr "Вкрапление: %s"
 
 #: output/html/hooks.php:36
 msgid "Hooks, Actions, & Filters"
-msgstr "Хуки, Действия и Фильтры"
+msgstr "Хуки, События и Фильтры"
 
-#: output/html/environment.php:241
+#: output/html/environment.php:245
 msgid "Development Mode"
 msgstr "Режим разработки"
 
@@ -25,15 +82,19 @@ msgctxt "Total Doing it Wrong occurrences"
 msgid "Total: %s"
 msgstr "Всего: %s"
 
+#: output/html/doing_it_wrong.php:57
+msgid "No occurrences."
+msgstr "Нет вхождений."
+
 #. translators: %s: Total number of Doing it Wrong occurrences
 #: output/html/doing_it_wrong.php:43
 msgctxt "Doing it Wrong"
 msgid "Doing it Wrong (%s)"
-msgstr "Делаю это неправильно (%s)"
+msgstr "Неверные действия (%s)"
 
 #: output/html/doing_it_wrong.php:41
 msgid "Doing it Wrong occurrences"
-msgstr "Неправильные ситуации, когда что-то делается неправильно"
+msgstr "Случаи неверных действий"
 
 #. translators: %s: Total number of Doing it Wrong occurrences
 #: output/html/doing_it_wrong.php:40
@@ -43,77 +104,83 @@ msgstr "Всего: %s"
 
 #: output/html/doing_it_wrong.php:31
 msgid "Doing it Wrong"
-msgstr "Делать это неправильно"
+msgstr "Неверное действие"
 
 #. translators: %s: Name of WordPress filter
-#: dispatchers/Html.php:595
+#: dispatchers/Html.php:608
 msgid "The file link format for your editor is set by the %s filter."
 msgstr "Формат ссылки на файл для вашего редактора устанавливается фильтром %s."
 
+#. translators: 1: WordPress hook name, 2: Version number, 3: Optional message
+#. regarding the change.
+#: classes/Deprecated_Hook_Run.php:38
+msgid "Hook %1$s is deprecated since version %2$s with no alternative available. %3$s"
+msgstr "Хук %1$s устарел с выхода версии %2$s и не имеет альтернативы. %3$s"
+
 #. translators: 1: WordPress hook name, 2: Version number, 3: Alternative hook
 #. name, 4: Optional message regarding the change.
-#: collectors/doing_it_wrong.php:314
+#: classes/Deprecated_Hook_Run.php:28
 msgid "Hook %1$s is deprecated since version %2$s! Use %3$s instead. %4$s"
 msgstr "Хук %1$s устарел начиная с версии %2$s! Используйте %3$s вместо него. %4$s"
 
 #. translators: 1: PHP function name, 2: Version number.
-#: collectors/doing_it_wrong.php:283
+#: classes/Deprecated_Argument_Run.php:35
 msgid "Function %1$s was called with an argument that is deprecated since version %2$s with no alternative available."
 msgstr "Функция %1$s была вызвана с аргументом, который устарел начиная с версии %2$s без доступной альтернативы."
 
 #. translators: 1: PHP function name, 2: Version number, 3: Optional message
 #. regarding the change.
-#: collectors/doing_it_wrong.php:275
+#: classes/Deprecated_Argument_Run.php:26
 msgid "Function %1$s was called with an argument that is deprecated since version %2$s! %3$s"
 msgstr "Функция %1$s была вызвана с аргументом, который устарел начиная с версии %2$s! %3$s."
 
 #. translators: 1: PHP file name, 2: Version number, 3: Optional message
 #. regarding the change.
-#: collectors/doing_it_wrong.php:244
+#: classes/Deprecated_File_Included.php:38
 msgid "File %1$s is deprecated since version %2$s with no alternative available. %3$s"
 msgstr "Файл %1$s устарел с версии %2$s без доступной альтернативы. %3$s."
 
 #. translators: 1: PHP file name, 2: Version number, 3: Alternative file name,
 #. 4: Optional message regarding the change.
-#: collectors/doing_it_wrong.php:235
+#: classes/Deprecated_File_Included.php:28
 msgid "File %1$s is deprecated since version %2$s! Use %3$s instead. %4$s"
 msgstr "Файл %1$s устарел с версии %2$s! Вместо него используйте %3$s. %4$s"
 
 #. translators: 1: PHP class name, 2: PHP parent class name, 3: Version number,
 #. 4: __construct() method.
-#: collectors/doing_it_wrong.php:202
+#: classes/Deprecated_Constructor_Run.php:26
 msgid "The called constructor method for %1$s class in %2$s is deprecated since version %3$s! Use %4$s instead."
 msgstr "Вызванный метод конструктора для класса %1$s в %2$s устарел, начиная с версии %3$s! Вместо этого используйте %4$s."
 
 #. translators: 1: PHP class name, 2: Version number, 3: __construct() method.
-#: collectors/doing_it_wrong.php:193
+#: classes/Deprecated_Constructor_Run.php:36
 msgid "The called constructor method for %1$s class is deprecated since version %2$s! Use %3$s instead."
 msgstr "Вызванный метод конструктора для класса %1$s устарел, начиная с версии %2$s! Вместо этого используйте %3$s."
 
 #. translators: 1: PHP function name, 2: Version number, 3: Alternative
 #. function name.
-#: collectors/doing_it_wrong.php:163
+#: classes/Deprecated_Function_Run.php:26
 msgid "Function %1$s is deprecated since version %2$s! Use %3$s instead."
 msgstr "Функция %1$s устарела, начиная с версии %2$s! Вместо этого используйте %3$s."
 
 #. translators: 1: PHP function name, 2: Version number.
-#: collectors/doing_it_wrong.php:155
+#: classes/Deprecated_Function_Run.php:35
 msgid "Function %1$s is deprecated since version %2$s with no alternative available."
 msgstr "Функция %1$s устарела с версии %2$s без доступной альтернативы."
 
 #. translators: Developer debugging message. 1: PHP function name, 2:
 #. Explanatory message, 3: WordPress version number.
-#: collectors/doing_it_wrong.php:132
+#: classes/Doing_It_Wrong_Run.php:33
 msgid "Function %1$s was called incorrectly. %2$s %3$s"
 msgstr "Функция %1$s была вызвана неправильно. %2$s %3$s"
 
 #. translators: %s: Version number.
-#: collectors/doing_it_wrong.php:123
+#: classes/Doing_It_Wrong_Run.php:26
 msgid "(This message was added in version %s.)"
 msgstr "(Это сообщение было добавлено в версии %s.)"
 
 #. translators: %s: Number of PHP errors
-#: output/html/php_errors.php:185
+#: output/html/php_errors.php:201
 msgctxt "PHP error count"
 msgid "Total: %s"
 msgid_plural "Total: %s"
@@ -121,7 +188,7 @@ msgstr[0] "Всего: %s"
 msgstr[1] "Всего: %s"
 msgstr[2] "Всего: %s"
 
-#: output/html/theme.php:88
+#: output/html/theme.php:84
 msgid "Block Template"
 msgstr "Шаблон блока"
 
@@ -144,10 +211,10 @@ msgstr "Функция"
 
 #: output/html/multisite.php:37
 msgid "No data logged."
-msgstr "Данныз пока нет."
+msgstr "Данных пока нет."
 
 #. translators: A closure is an anonymous PHP function
-#: classes/Util.php:377
+#: classes/Util.php:421
 msgid "Unknown closure"
 msgstr "Неизвестное замыкание"
 
@@ -156,54 +223,48 @@ msgstr "Неизвестное замыкание"
 msgid "%s Language"
 msgstr "%s язык"
 
-#. translators: 1: CLI command to run, 2: plugin directory name
-#: classes/PHP.php:54
-msgid "Dependencies for Query Monitor need to be installed. Run %1$s from the %2$s directory."
-msgstr "Необходимо установить зависимости для Query Monitor. Запустите %1$s из каталога %2$s."
-
-#: dispatchers/Html.php:611
+#: dispatchers/Html.php:624
 msgctxt "colour scheme"
 msgid "Dark"
 msgstr "Темная"
 
-#: dispatchers/Html.php:610
+#: dispatchers/Html.php:623
 msgctxt "colour scheme"
 msgid "Light"
 msgstr "Светлая"
 
-#: dispatchers/Html.php:609
+#: dispatchers/Html.php:622
 msgctxt "colour scheme"
 msgid "Auto"
 msgstr "Авто"
 
-#: dispatchers/Html.php:606
+#: dispatchers/Html.php:619
 msgid "Your browser color scheme is respected by default. You can override it here."
 msgstr "По умолчанию используется цветовая схема вашего браузера. Вы можете изменить ее здесь."
 
-#: dispatchers/Html.php:604
+#: dispatchers/Html.php:617
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#. translators: %s: Memory used in megabytes
 #. translators: %s: Memory usage in megabytes with a decimal fraction. Note the
 #. space between value and unit symbol.
-#: output/headers/overview.php:40 output/html/overview.php:391
+#: output/headers/overview.php:40 output/html/overview.php:392
 msgid "%s MB"
 msgstr "%s МБ"
 
-#: output/html/overview.php:360
+#: output/html/overview.php:361
 msgid "Speak to your web host about enabling an opcode cache such as OPcache."
 msgstr "Обратитесь к своему хостинг-провайдеру, чтобы узнать как включить кэширование опкодов, например с помощью расширения OPcache."
 
-#: output/html/overview.php:357
+#: output/html/overview.php:358
 msgid "Opcode cache not in use"
 msgstr "Кэш Opcode не используется"
 
-#: output/html/overview.php:341
+#: output/html/overview.php:342
 msgid "Opcode Cache"
 msgstr "Кэш Opcode"
 
-#: output/html/overview.php:324
+#: output/html/overview.php:325
 msgid "Speak to your web host about enabling an object cache extension such as Redis or Memcached."
 msgstr "Обратитесь к своему хостинг-провайдеру, чтобы узнать как включить расширения объектного кэширования, такие как Redis или Memcached."
 
@@ -227,11 +288,9 @@ msgstr "%1$s байт (%2$s МБ)"
 
 #. translators: %s: A time in seconds with a decimal fraction. No space between
 #. value and unit symbol.
-#. translators: %s: A time in seconds with a decimal fraction. No space between
-#. value and unit.
-#: output/html/db_queries.php:497 output/html/overview.php:105
+#: output/html/db_queries.php:489 output/html/overview.php:105
 #: output/html/overview.php:190 output/html/overview.php:238
-#: output/html/overview.php:386
+#: output/html/overview.php:387
 msgctxt "Time in seconds"
 msgid "%ss"
 msgstr "%sс"
@@ -241,13 +300,13 @@ msgstr "%sс"
 msgid "All (%d)"
 msgstr "Все (%d)"
 
-#: output/html/environment.php:276
+#: output/html/environment.php:280
 msgid "Architecture"
 msgstr "Архитектура"
 
 #. translators: %s: Number of database queries. Note the space between value
 #. and unit symbol.
-#: output/html/db_queries.php:502 output/html/db_queries.php:516
+#: output/html/db_queries.php:494 output/html/db_queries.php:508
 msgid "%s Q"
 msgid_plural "%s Q"
 msgstr[0] "%s З"
@@ -262,24 +321,24 @@ msgstr "Ни один файл CSS не был поставлен в очере�
 msgid "No JavaScript files were enqueued."
 msgstr "Ни один файл JavaScript не был поставлен в очередь."
 
-#: output/Html.php:325
+#: output/Html.php:324
 msgid "Non-WordPress Core"
-msgstr " Не ядро WordPress"
+msgstr "Не ядро WordPress"
 
-#: dispatchers/Html.php:651
+#: dispatchers/Html.php:664
 msgid "Allow the wp-content/db.php file symlink to be put into place during activation. Set to false to prevent the symlink creation."
 msgstr "Разрешить установку символической ссылки  на файл wp-content/db.php во время активации. Установите значение в false, чтобы предотвратить создание символической ссылки."
 
 #. translators: %s: Number of hooks
-#: dispatchers/Html.php:383
+#: dispatchers/Html.php:388
 msgid "Hooks in Use (%s)"
 msgstr "Используемые хуки (%s)"
 
-#: dispatchers/Html.php:294
+#: dispatchers/Html.php:293
 msgid "Data collection ceased"
 msgstr "Сбор данных прекращен"
 
-#: classes/Util.php:246 output/Html.php:320 output/html/hooks.php:95
+#: classes/Component_Core.php:10 output/Html.php:319 output/html/hooks.php:96
 msgid "WordPress Core"
 msgstr "Ядро WordPress"
 
@@ -296,30 +355,30 @@ msgstr "Контекст"
 #. megabytes
 #: output/headers/overview.php:47 output/html/overview.php:161
 msgid "%1$s%% of %2$s MB server limit"
-msgstr "%1$s%% от лимита сервера %2$s МБ"
+msgstr "%1$s%% от лимита сервера в %2$s МБ"
 
-#: classes/QueryMonitor.php:80
+#: classes/QueryMonitor.php:84
 msgctxt "verb"
 msgid "Sponsor"
-msgstr "Спонсор"
+msgstr "Спонсировать"
 
 #. translators: %s: File name
-#: output/html/db_queries.php:196
+#: output/html/db_queries.php:194
 msgid "Extended query information such as the component and affected rows is not available. Query Monitor was unable to symlink its %s file into place."
 msgstr "Расширенная информация запроса, такая как компонент и затронутые строки, недоступна. Query Monitor не смог создать символическую ссылку на свой файл %s."
 
 #. translators: 1: File name, 2: Configuration constant name
-#: output/html/db_queries.php:193
+#: output/html/db_queries.php:191
 msgid "Extended query information such as the component and affected rows is not available. Query Monitor was prevented from symlinking its %1$s file into place by the %2$s constant."
 msgstr "Расширенная информация о запросе, такая как компонент и затронутые строки, недоступна. Query Monitor не смог создать символическую ссылку на свой файл %1$s из константы %2$s."
 
 #. translators: %s: File name
-#: output/html/db_queries.php:190
+#: output/html/db_queries.php:188
 msgid "Extended query information such as the component and affected rows is not available. A conflicting %s file is present."
 msgstr "Расширенная информация о запросе, такая как компонент и затронутые строки, недоступна. Присутствует конфликтующий файл %s."
 
 #. translators: %s: Dependency name
-#: classes/Util.php:182
+#: classes/Component_Altis_Vendor.php:12
 msgid "Dependency: %s"
 msgstr "Зависимости: %s"
 
@@ -328,20 +387,20 @@ msgstr "Зависимости: %s"
 msgid "No data logged. <a href=\"%s\">Read about logging variables in Query Monitor</a>."
 msgstr "Данных нет. <a href=\"%s\">Прочтите о записи переменных в Query Monitor</a>."
 
-#: output/html/environment.php:227
+#: output/html/environment.php:226
 msgid "Environment Type"
 msgstr "Тип окружения"
 
-#: dispatchers/Html.php:639
+#: dispatchers/Html.php:652
 msgid "Hide Query Monitor itself from various panels. Set to false if you want to see how Query Monitor hooks into WordPress."
 msgstr "Скрыть Query Monitor из различных панелей. Установите значение false, если хотите увидеть, как Query Monitor подключается к WordPress."
 
-#: dispatchers/Html.php:265
+#: dispatchers/Html.php:264
 msgid "PHP Fatal Error"
-msgstr "PHP Fatal Error"
+msgstr "Критическая ошибка PHP"
 
 #. translators: 1: CLI command to run, 2: plugin directory name
-#: dispatchers/Html.php:212
+#: dispatchers/Html.php:211
 msgid "Asset files for Query Monitor need to be built. Run %1$s from the %2$s directory."
 msgstr "Необходимо создать файлы ресурсов для Query Monitor. Запустите %1$s из каталога %2$s."
 
@@ -350,24 +409,24 @@ msgstr "Необходимо создать файлы ресурсов для Q
 msgid "This message was triggered by %s."
 msgstr "Это сообщение инициировано %s."
 
-#: dispatchers/Html.php:591
+#: dispatchers/Html.php:604
 msgid "Saved! Reload to apply changes."
 msgstr "Сохранено! Перезагрузите, чтобы применить изменения."
 
-#: dispatchers/Html.php:587
+#: dispatchers/Html.php:600
 msgid "Set editor cookie"
-msgstr "Установить файл cookie редактора"
+msgstr "Установить cookie-файл редактора"
 
-#: dispatchers/Html.php:565
+#: dispatchers/Html.php:576
 msgid "You can set your editor here, so that when you click on stack trace links the file opens in your editor."
 msgstr "Здесь вы можете настроить свой редактор, чтобы при нажатии на ссылки трассировки стека файл открывался в вашем редакторе."
 
-#: dispatchers/Html.php:562
+#: dispatchers/Html.php:573
 msgid "Editor"
 msgstr "Редактор"
 
 #. translators: %s: Number of logs that are available
-#: output/html/logger.php:218
+#: output/html/logger.php:219
 msgid "Logs (%s)"
 msgstr "Журналы (%s)"
 
@@ -437,19 +496,19 @@ msgid "Request Data"
 msgstr "Данные запроса"
 
 #. translators: %s: Default value for a PHP constant
-#: dispatchers/Html.php:694
+#: dispatchers/Html.php:707
 msgid "Default value: %s"
 msgstr "Значение по умолчанию: %s"
 
-#: output/html/theme.php:185
+#: output/html/theme.php:181
 msgid "Not Loaded"
 msgstr "Не загружен"
 
-#. translators: 1: Required PHP version number, 2: Current PHP version number,
-#. 3: URL of PHP update help page
+#. translators: 1: Query Monitor, 2: Required PHP version number, 3: Current
+#. PHP version number, 4: URL of PHP update help page
 #: classes/PHP.php:32
-msgid "The Query Monitor plugin requires PHP version %1$s or higher. This site is running PHP version %2$s. <a href=\"%3$s\">Learn about updating PHP</a>."
-msgstr "Плагин Query Monitor требует версию PHP %1$s или выше. На сайте используется PHP версии %2$s. <a href=\"%3$s\">Узнать больше об обновлении PHP</a>."
+msgid "The %1$s plugin requires PHP version %2$s or higher. This site is running PHP version %3$s. <a href=\"%4$s\">Learn about updating PHP</a>."
+msgstr "Плагин %1$s требует версию PHP %2$s или выше. На сайте используется PHP версии %3$s. <a href=\"%4$s\">Узнать больше об обновлении PHP</a>."
 
 #. translators: %s: Total number of enqueued scripts
 #: output/html/assets_scripts.php:37
@@ -463,28 +522,28 @@ msgctxt "Enqueued styles"
 msgid "Styles (%s)"
 msgstr "Стили (%s)"
 
-#: output/html/overview.php:330
+#: output/html/overview.php:331
 msgid "Object cache statistics are not available"
-msgstr "Статистика по объектному кэшу не доступна"
+msgstr "Статистика по объектному кэшу недоступна"
 
-#: output/Html.php:394
+#: output/Html.php:393
 msgid "Toggle more information"
 msgstr "Посмотреть больше информации"
 
-#: output/Html.php:381
+#: output/Html.php:380
 msgid "Sort data by this column"
 msgstr "Сортировать данные по этому столбцу"
 
 #: output/Html.php:177 output/html/hooks.php:59
 msgid "Callback"
-msgstr "Колбек"
+msgstr "Колбэк"
 
 #. translators: %s: Panel name
 #: output/Html.php:167
 msgid "%s: Related Hooks with Filters or Actions Attached"
 msgstr "%s: Связанные хуки с прикрепленными фильтрами или событиями"
 
-#: output/Html.php:147 output/html/hooks.php:62 output/html/hooks.php:159
+#: output/Html.php:147 output/html/hooks.php:62 output/html/hooks.php:160
 msgid "Filter"
 msgstr "Фильтр"
 
@@ -501,7 +560,7 @@ msgid "Translation File"
 msgstr "Файл перевода"
 
 #. translators: %s: Name of cache driver
-#: output/html/overview.php:348
+#: output/html/overview.php:349
 msgid "Opcode cache in use: %s"
 msgstr "Используемый драйвер для Opcode: %s"
 
@@ -518,11 +577,11 @@ msgstr "Нет (классический блок)"
 msgid "Render Time"
 msgstr "Время отрисовки"
 
-#: output/html/theme.php:209
+#: output/html/theme.php:205
 msgid "Twig Template Files"
 msgstr "Файлы шаблонов Twig"
 
-#: dispatchers/Html.php:480
+#: dispatchers/Html.php:491
 msgid "Toggle panel position"
 msgstr "Переключить положение панели панели"
 
@@ -541,9 +600,9 @@ msgstr "Связанный медиафайл не существует."
 msgctxt "Content blocks used"
 msgid "Total: %s"
 msgid_plural "Total: %s"
-msgstr[0] "Всего: : %s"
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Всего: %s"
+msgstr[1] "Всего: %s"
+msgstr[2] "Всего: %s"
 
 #: classes/QueryMonitor.php:61
 msgid "Add-ons"
@@ -559,7 +618,7 @@ msgstr "Нет ограничения памяти. Директива конф�
 msgid "No execution time limit. The %1$s PHP configuration directive is set to %2$s."
 msgstr "Нет ограничения по времени выполнения.   Директива конфигурации PHP %1$s имеет значение %2$s."
 
-#: classes/Collector_Assets.php:320
+#: classes/Collector_Assets.php:469
 msgid "Insecure content"
 msgstr "Небезопасное содержимое"
 
@@ -579,7 +638,7 @@ msgstr "Внутренний HTML"
 
 #: output/html/block_editor.php:67
 msgid "Render Callback"
-msgstr "Обратный вызов"
+msgstr "Колбэк отрисовки"
 
 #: output/html/block_editor.php:61
 msgid "Attributes"
@@ -595,7 +654,7 @@ msgstr "Эта запись не содержит блоков."
 
 #. translators: %s: The number of times that a template part file was included
 #. in the page
-#: output/html/theme.php:170
+#: output/html/theme.php:166
 msgctxt "template parts"
 msgid "Included %s time"
 msgid_plural "Included %s times"
@@ -607,35 +666,35 @@ msgstr[2] "Включен %s раз"
 msgid "Blocks"
 msgstr "Блоки"
 
-#: classes/QueryMonitor.php:213
+#: classes/QueryMonitor.php:217
 msgctxt "Human readable label for the user capability required to view Query Monitor."
 msgid "View Query Monitor"
 msgstr "Просмотр Query Monitor"
 
 #: output/html/transients.php:129
 msgid "No transients set."
-msgstr "В транзитном кэше ничего нет."
+msgstr "Нет установленных транзиентов."
 
 #: output/html/overview.php:62
 msgid "PHP errors were triggered during an Ajax request. See your browser developer console for details."
 msgstr "Ошибки PHP были вызваны во время запроса Ajax. Смотрите консоль разработчика вашего браузера для подробностей."
 
-#: output/html/logger.php:220 output/raw/logger.php:21
+#: output/html/logger.php:221 output/raw/logger.php:21
 msgid "Logs"
 msgstr "Журналы"
 
-#: output/html/http.php:315
+#: output/html/http.php:367
 msgid "No HTTP API calls."
 msgstr "Нет вызовов HTTP API."
 
 #. translators: %s: Number of HTTP API requests
-#: output/html/http.php:303
+#: output/html/http.php:355
 msgctxt "HTTP API calls"
 msgid "Total: %s"
 msgid_plural "Total: %s"
 msgstr[0] "Всего: %s"
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "Всего: %s"
+msgstr[2] "Всего: %s"
 
 #: output/html/environment.php:158
 msgid "Client Version"
@@ -649,20 +708,16 @@ msgstr "Расширение"
 msgid "Server Version"
 msgstr "Версия сервера"
 
-#: output/html/db_queries.php:302
-msgid "No queries! Nice work."
-msgstr "Нет запросов! Хорошая работа."
-
 #. translators: %s: Number of user capability checks
-#: output/html/caps.php:197
+#: output/html/caps.php:198
 msgctxt "User capability checks"
 msgid "Total: %s"
 msgid_plural "Total: %s"
 msgstr[0] "Всего: %s"
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "Всего: %s"
+msgstr[2] "Всего: %s"
 
-#: output/html/assets.php:77
+#: output/html/assets.php:78
 msgid "Source"
 msgstr "Источник"
 
@@ -678,61 +733,61 @@ msgctxt "Enqueued scripts"
 msgid "Total: %s"
 msgstr "Всего: %s"
 
-#: output/Html.php:375
+#: output/Html.php:374
 msgid "Sequence"
 msgstr "Последовательность"
 
 #. translators: %s: Current value for a PHP constant
-#: dispatchers/Html.php:708
+#: dispatchers/Html.php:721
 msgid "Current value: %s"
 msgstr "Текущее значение: %s"
 
 #. translators: %s: Name of the config file
-#: dispatchers/Html.php:674
+#: dispatchers/Html.php:687
 msgid "The following PHP constants can be defined in your %s file in order to control the behavior of Query Monitor:"
 msgstr "Следующие константы PHP могут быть заданы в вашем файле %s для того чтобы контролировать поведение Query Monitor:"
 
-#: dispatchers/Html.php:670
+#: dispatchers/Html.php:683
 msgid "Configuration"
 msgstr "Конфигурация"
 
-#: dispatchers/Html.php:647
+#: dispatchers/Html.php:660
 msgid "In the Hooks & Actions panel, show every hook that has an action or filter attached (instead of every action hook that fired during the request)."
-msgstr "Отобразить на панели «Хуки и действия»  каждый хук, к которому прикреплено действие или фильтр (вместо каждого действия хука, сработавшего во время запроса)."
+msgstr "Отобразить на панели «События и фильтры» все хуки, к которым прикреплено событие или фильтр (вместо каждого события хука, сработавшего во время запроса)."
 
-#: dispatchers/Html.php:643
+#: dispatchers/Html.php:656
 msgid "Don't specify jQuery as a dependency of Query Monitor. If jQuery isn't enqueued then Query Monitor will still operate, but with some reduced functionality."
 msgstr "Не указывайте jQuery как зависимость от Query Monitor. Если jQuery не поставлен в очередь, Query Monitor все еще будет работать, но с некоторыми ограниченными возможностями."
 
-#: dispatchers/Html.php:635
+#: dispatchers/Html.php:648
 msgid "Hide WordPress core on the Hooks & Actions panel."
-msgstr "Скрыть ядро ​​WordPress на панели «Хуки и действия»."
+msgstr "Скрыть ядро ​​WordPress на панели «События и фильтры»."
 
-#: dispatchers/Html.php:631
+#: dispatchers/Html.php:644
 msgid "Enable the Capability Checks panel."
 msgstr "Включить панель проверки возможностей."
 
-#: dispatchers/Html.php:627
+#: dispatchers/Html.php:640
 msgid "Disable the handling of PHP errors."
 msgstr "Отключить обработку ошибок PHP."
 
-#: dispatchers/Html.php:623
+#: dispatchers/Html.php:636
 msgid "Disable Query Monitor entirely."
 msgstr "Полностью отключить Query Monitor."
 
-#: dispatchers/Html.php:619
+#: dispatchers/Html.php:632
 msgid "If an individual database query takes longer than this time to execute, it's considered \"slow\" and triggers a warning."
 msgstr "Если выполнение отдельного запроса к базе данных занимает больше времени, чем это время, он считается \"медленным\" и выдает предупреждение."
 
-#: dispatchers/Html.php:556
+#: dispatchers/Html.php:567
 msgid "Authentication cookie is set"
 msgstr "Cookie аутентификации установлен"
 
-#: dispatchers/Html.php:549
+#: dispatchers/Html.php:560
 msgid "You can set an authentication cookie which allows you to view Query Monitor output when you&rsquo;re not logged in, or when you&rsquo;re logged in as a different user."
 msgstr "Вы можете установить cookie аутентификации, который позволяет просматривать выходные данные Query Monitor, когда вы не вошли в систему или когда вы вошли в систему как другой пользователь."
 
-#: dispatchers/Html.php:487
+#: dispatchers/Html.php:498
 msgid "Query Monitor Menu"
 msgstr "Меню Query Monitor"
 
@@ -741,6 +796,7 @@ msgid "Logger"
 msgstr "Регистратор"
 
 #. Description of the plugin
+#: query-monitor.php
 msgid "The developer tools panel for WordPress."
 msgstr "Панель инструментов разработчика для WordPress."
 
@@ -752,7 +808,7 @@ msgstr "%s тайминг"
 #. translators: %s: Approximate memory used in kilobytes
 #: output/html/timing.php:110 output/html/timing.php:142
 msgid "~%s kB"
-msgstr "~%s kB"
+msgstr "~%s кБ"
 
 #: output/html/timing.php:63
 msgid "Memory"
@@ -762,7 +818,7 @@ msgstr "Память"
 msgid "Tracked Function"
 msgstr "Отслеживаемая функция"
 
-#: output/html/theme.php:279
+#: output/html/theme.php:275
 msgid "Template"
 msgstr "Шаблон"
 
@@ -771,18 +827,18 @@ msgid "Current User"
 msgstr "Текущий пользователь"
 
 #. translators: used between list items, there is a space after the comma
-#: output/html/php_errors.php:280
+#: output/html/php_errors.php:296
 msgid ", "
 msgstr ", "
 
 #. translators: %s: List of PHP error types
 #. translators: %s: Number of errors
-#: output/html/php_errors.php:277 output/html/php_errors.php:327
+#: output/html/php_errors.php:293 output/html/php_errors.php:343
 msgid "PHP Errors (%s)"
 msgstr "Ошибки PHP (%s)"
 
 #. translators: %s: Number of PHP warnings
-#: output/html/php_errors.php:230
+#: output/html/php_errors.php:246
 msgctxt "PHP error level"
 msgid "%s Warning"
 msgid_plural "%s Warnings"
@@ -791,7 +847,7 @@ msgstr[1] "%s Предупреждения"
 msgstr[2] "%s Предупреждений"
 
 #. translators: %s: Number of PHP notices
-#: output/html/php_errors.php:228
+#: output/html/php_errors.php:244
 msgctxt "PHP error level"
 msgid "%s Notice"
 msgid_plural "%s Notices"
@@ -800,7 +856,7 @@ msgstr[1] "%s Уведомления"
 msgstr[2] "%s Уведомлений"
 
 #. translators: %s: Number of strict PHP errors
-#: output/html/php_errors.php:226
+#: output/html/php_errors.php:242
 msgctxt "PHP error level"
 msgid "%s Strict"
 msgid_plural "%s Stricts"
@@ -809,7 +865,7 @@ msgstr[1] "%s Требования"
 msgstr[2] "%s Требований"
 
 #. translators: %s: Number of deprecated PHP errors
-#: output/html/php_errors.php:224
+#: output/html/php_errors.php:240
 msgctxt "PHP error level"
 msgid "%s Deprecated"
 msgid_plural "%s Deprecated"
@@ -818,11 +874,11 @@ msgstr[1] "%s Устаревшие"
 msgstr[2] "%s Устаревших"
 
 #: output/html/doing_it_wrong.php:69 output/html/logger.php:85
-#: output/html/php_errors.php:64
+#: output/html/php_errors.php:79
 msgid "Message"
 msgstr "Сообщение"
 
-#: output/html/logger.php:83 output/html/php_errors.php:62
+#: output/html/logger.php:83 output/html/php_errors.php:77
 msgid "Level"
 msgstr "Уровень"
 
@@ -830,34 +886,33 @@ msgstr "Уровень"
 msgid "A JavaScript problem on the page is preventing Query Monitor from working correctly. jQuery may have been blocked from loading."
 msgstr "Проблема JavaScript на странице не позволяет корректно работать с Query Monitor. Возможно, jQuery заблокирован для загрузки."
 
-#: output/html/http.php:78 output/html/languages.php:96
+#: output/html/languages.php:96
 msgid "Size"
 msgstr "Размер"
 
-#: output/html/environment.php:272 output/html/http.php:216
+#: output/html/environment.php:276 output/html/http.php:277
 msgid "IP Address"
 msgstr "IP Адрес"
 
-#: output/html/http.php:215
+#: output/html/http.php:276
 msgid "Response Content Type"
 msgstr "Тип содержимого ответа"
 
-#: output/html/http.php:201
+#: output/html/http.php:81
+msgid "Response Size"
+msgstr "Размер ответа"
+
+#: output/html/http.php:262
 msgid "Transfer Start Time (TTFB)"
 msgstr "Время начала передачи (TTFB)"
 
-#: output/html/http.php:200
+#: output/html/http.php:261
 msgid "Connection Time"
 msgstr "Время соединения"
 
-#: output/html/http.php:199
+#: output/html/http.php:260
 msgid "DNS Resolution Time"
 msgstr "Время разрешения DNS"
-
-#. translators: An HTTP API request redirected to another URL
-#: output/html/http.php:172
-msgid "Redirected to:"
-msgstr "Перенаправлено:"
 
 #: output/html/http.php:69
 msgid "URL"
@@ -872,7 +927,7 @@ msgid "Priority"
 msgstr "Приоритет"
 
 #. translators: OS stands for Operating System
-#: output/html/environment.php:275
+#: output/html/environment.php:279
 msgid "OS"
 msgstr "ОС"
 
@@ -893,16 +948,16 @@ msgstr "Условия со значением Истина (true)"
 msgid "For performance reasons, this panel is not enabled by default. To enable it, add the following code to your %s file:"
 msgstr "По соображениям производительности эта панель не включена по умолчанию. Чтобы включить её, добавьте следующий код в файл %s:"
 
-#: output/html/assets.php:68
+#: output/html/assets.php:69
 msgid "Handle"
 msgstr "Дескриптор"
 
-#: output/html/assets.php:75 output/html/environment.php:160
-#: output/html/environment.php:273
+#: output/html/assets.php:76 output/html/environment.php:160
+#: output/html/environment.php:277
 msgid "Host"
 msgstr "Хост"
 
-#: output/html/assets.php:60 output/html/assets.php:152
+#: output/html/assets.php:61 output/html/assets.php:153
 msgid "Other"
 msgstr "Другие"
 
@@ -918,12 +973,12 @@ msgstr "Класс:"
 msgid "List Table"
 msgstr "Таблица записей"
 
-#: dispatchers/Html.php:482
+#: dispatchers/Html.php:493
 msgid "Close Panel"
 msgstr "Закрыть панель"
 
-#: classes/QueryMonitor.php:60 dispatchers/Html.php:467
-#: dispatchers/Html.php:478 dispatchers/Html.php:543
+#: classes/QueryMonitor.php:60 dispatchers/Html.php:478
+#: dispatchers/Html.php:489 dispatchers/Html.php:554
 msgid "Settings"
 msgstr "Настройки"
 
@@ -940,39 +995,34 @@ msgid "Timing"
 msgstr "Тайминг"
 
 #. translators: %d: Multisite network ID
-#: collectors/request.php:178
+#: collectors/request.php:179
 msgid "Current Network: #%d"
 msgstr "Текущая сеть: #%d"
 
-#: collectors/php_errors.php:408
+#: output/html/php_errors.php:63
 msgctxt "Silenced PHP error level"
 msgid "Deprecated (Silenced)"
 msgstr "Устаревшие"
 
-#: collectors/php_errors.php:407
+#: output/html/php_errors.php:62
 msgctxt "Silenced PHP error level"
 msgid "Strict (Silenced)"
 msgstr "Строгий"
 
-#: collectors/php_errors.php:406
+#: output/html/php_errors.php:61
 msgctxt "Silenced PHP error level"
 msgid "Notice (Silenced)"
 msgstr "Уведомление"
 
-#: collectors/php_errors.php:405
+#: output/html/php_errors.php:60
 msgctxt "Silenced PHP error level"
 msgid "Warning (Silenced)"
 msgstr "Предупреждение"
 
 #. translators: A non-blocking HTTP API request
-#: output/html/http.php:57 output/html/http.php:99
+#: output/html/http.php:57 output/html/http.php:119
 msgid "Non-blocking"
 msgstr "Не блокирующий"
-
-#. translators: %s: Plugin name
-#: classes/Util.php:217
-msgid "VIP Client MU Plugin: %s"
-msgstr "VIP-клиент MU Плагин: %s"
 
 #. translators: %s: Timing lap number
 #: classes/Timer.php:91
@@ -980,29 +1030,29 @@ msgid "Lap %s"
 msgstr "Этап %d"
 
 #. translators: No user
-#: collectors/request.php:155
+#: collectors/request.php:156
 msgctxt "user"
 msgid "None"
 msgstr "Никто"
 
 #. translators: %d: User ID
-#: collectors/request.php:150
+#: collectors/request.php:151
 msgid "Current User: #%d"
 msgstr "Текущий пользователь: #%d"
 
-#: output/html/db_queries.php:220
+#: output/html/db_queries.php:218
 msgid "Non-SELECT"
 msgstr "Не SELECT"
 
 #: output/html/db_queries.php:97
 msgid "Error Message"
-msgstr "Сообщение об ошибке"
+msgstr "Сообщение ошибки"
 
 #: output/html/db_queries.php:98
 msgid "Error Code"
 msgstr "Код ошибки"
 
-#: output/html/caps.php:208
+#: output/html/caps.php:209
 msgid "No capability checks were recorded."
 msgstr "Никаких проверок возможностей не было зарегистрировано."
 
@@ -1026,7 +1076,7 @@ msgstr "Проверки возможностей"
 #. translators: %s: Number of transient values that were updated
 #: output/html/transients.php:148
 msgid "Transient Updates (%s)"
-msgstr "Транзитный кэш (%s)"
+msgstr "Обновления транзиентов (%s)"
 
 #: output/html/transients.php:51
 msgctxt "size of transient value"
@@ -1040,18 +1090,18 @@ msgstr "Тип"
 
 #: output/html/transients.php:46
 msgid "Updated Transient"
-msgstr "Название опции"
+msgstr "Обновленный транзиент"
 
 #: output/html/transients.php:146
 msgid "Transient Updates"
-msgstr "Транзитный кэш"
+msgstr "Транзиентный кэш"
 
 #: output/html/request.php:107
 msgid "View Main Query"
 msgstr "Просмотр основного запроса"
 
 #. translators: %s: Number of calls to the HTTP API
-#: output/html/http.php:354
+#: output/html/http.php:406
 msgid "HTTP API Calls (%s)"
 msgstr "Вызовов HTTP API (%s)"
 
@@ -1059,7 +1109,7 @@ msgstr "Вызовов HTTP API (%s)"
 msgid "Status"
 msgstr "Статус"
 
-#: output/html/http.php:31 output/html/http.php:352
+#: output/html/http.php:31 output/html/http.php:404
 #: output/html/overview.php:229 output/raw/http.php:21
 msgid "HTTP API Calls"
 msgstr "Вызовы HTTP API"
@@ -1076,7 +1126,7 @@ msgstr "Отчет об ошибках"
 msgid "Hooks & Actions"
 msgstr "События и фильтры"
 
-#: output/html/db_queries.php:239 output/html/db_queries.php:431
+#: output/html/db_queries.php:237 output/html/db_queries.php:423
 msgid "Main Query"
 msgstr "Основной запрос"
 
@@ -1086,39 +1136,39 @@ msgstr "Основной запрос"
 msgid "%1$s%% hit rate (%2$s hits, %3$s misses)"
 msgstr "Попадание %1$s%% (хиты %2$s, пропущено %3$s)"
 
-#: output/html/theme.php:137
+#: output/html/theme.php:133
 msgid "Template Hierarchy"
 msgstr "Иерархия шаблонов"
 
-#: collectors/php_errors.php:402
+#: output/html/php_errors.php:57
 msgctxt "Suppressed PHP error level"
 msgid "Deprecated (Suppressed)"
 msgstr "Устаревшее (скрытое)"
 
-#: collectors/php_errors.php:401
+#: output/html/php_errors.php:56
 msgctxt "Suppressed PHP error level"
 msgid "Strict (Suppressed)"
 msgstr "Строгие (скрытое)"
 
-#: collectors/php_errors.php:400
+#: output/html/php_errors.php:55
 msgctxt "Suppressed PHP error level"
 msgid "Notice (Suppressed)"
 msgstr "Уведомления (скрытые)"
 
-#: collectors/php_errors.php:399
+#: output/html/php_errors.php:54
 msgctxt "Suppressed PHP error level"
 msgid "Warning (Suppressed)"
 msgstr "Предупреждения (скрытые)"
 
-#: output/html/assets.php:67
+#: output/html/assets.php:68
 msgid "Position"
 msgstr "Расположение"
 
-#: output/html/assets.php:54
+#: output/html/assets.php:55
 msgid "Footer"
 msgstr "Подвал"
 
-#: output/html/assets.php:53
+#: output/html/assets.php:54
 msgid "Header"
 msgstr "Шапка"
 
@@ -1135,46 +1185,46 @@ msgid "Property"
 msgstr "Свойство"
 
 #. translators: 1: Post type name, 2: Post ID
-#: collectors/request.php:250
+#: collectors/request.php:251
 msgid "Single %1$s: #%2$d"
 msgstr "Один элемент %1$s: #%2$d"
 
 #. translators: %d: Multisite site ID
-#: collectors/request.php:167
+#: collectors/request.php:168
 msgid "Current Site: #%d"
 msgstr "Текущий сайт: #%d"
 
-#: collectors/php_errors.php:396
+#: output/html/php_errors.php:51
 msgctxt "PHP error level"
 msgid "Deprecated"
 msgstr "Устаревшее"
 
-#: collectors/php_errors.php:395
+#: output/html/php_errors.php:50
 msgctxt "PHP error level"
 msgid "Strict"
 msgstr "Строгие"
 
-#: collectors/php_errors.php:394
+#: output/html/php_errors.php:49
 msgctxt "PHP error level"
 msgid "Notice"
 msgstr "Уведомления"
 
-#: collectors/php_errors.php:393
+#: output/html/php_errors.php:48
 msgctxt "PHP error level"
 msgid "Warning"
 msgstr "Предупреждения"
 
-#. translators: %s: Hook name
-#: collectors/http.php:302
+#. translators: An HTTP API request was not executed. %s: Hook name
+#: output/html/http.php:103
 msgid "Request not executed due to a filter on %s"
 msgstr "Запрос не выполнен из-за фильтра в %s"
 
 #. translators: Undefined PHP constant
-#: classes/Collector.php:120
+#: classes/Collector.php:122
 msgid "undefined"
 msgstr "не определено"
 
-#: output/html/theme.php:144
+#: output/html/theme.php:140
 msgid "Template Parts"
 msgstr "Части шаблонов"
 
@@ -1184,7 +1234,7 @@ msgstr "Объектный кэш"
 
 #. translators: An HTTP API request has disabled certificate verification. 1:
 #. Relevant argument name
-#: output/html/http.php:125
+#: output/html/http.php:145
 msgid "Certificate verification disabled (%s)"
 msgstr "Проверка сертификата отключена (%s)"
 
@@ -1218,17 +1268,17 @@ msgid "Duplicate Queries"
 msgstr "Дубли запросов"
 
 #. translators: %s: Plugin name
-#: classes/Util.php:197
+#: classes/Component_MU_Plugin.php:12 classes/Component_MU_Vendor.php:12
 msgid "MU Plugin: %s"
 msgstr "MU плагин: %s"
 
-#: output/html/php_errors.php:144
+#: output/html/php_errors.php:160
 msgid "Unknown location"
 msgstr "Неизвестное расположение"
 
 #: output/html/db_callers.php:111 output/html/languages.php:137
 #: output/html/overview.php:221 output/html/overview.php:253
-#: output/html/theme.php:181
+#: output/html/theme.php:177
 msgid "None"
 msgstr "Ничего"
 
@@ -1244,7 +1294,7 @@ msgstr "Не найдено"
 msgid "Text Domain"
 msgstr "Текстовый домен"
 
-#: output/html/environment.php:270
+#: output/html/environment.php:274
 msgid "Software"
 msgstr "ПО"
 
@@ -1261,21 +1311,19 @@ msgstr "Запросы базы данных не регистрировалис
 msgid "Languages"
 msgstr "Языки"
 
-#: classes/Util.php:407
-msgid "Unable to determine source of lambda function"
-msgstr "Невозможно определить источник лямбда-функции"
-
 #. Author of the plugin
+#: query-monitor.php
 msgid "John Blackbourn"
 msgstr "John Blackbourn"
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
+#: query-monitor.php
 msgid "https://querymonitor.com/"
 msgstr "https://querymonitor.com/"
 
 #. translators: %s: Symlink file location
-#: classes/QueryMonitor.php:181
+#: classes/QueryMonitor.php:185
 msgid "The symlink at %s is no longer pointing to the correct location. Please remove the symlink, then deactivate and reactivate Query Monitor."
 msgstr "Символическая ссылка на %s больше не указывает на правильное местоположение. Удалите символическую ссылку, затем деактивируйте и повторно активируйте Query Monitor."
 
@@ -1288,15 +1336,15 @@ msgid "Type"
 msgstr "Тип"
 
 #. translators: %s: Template file name
-#: output/html/theme.php:264
+#: output/html/theme.php:260
 msgid "Template: %s"
 msgstr "Шаблон: %s"
 
-#: output/html/theme.php:223
+#: output/html/theme.php:219
 msgid "Body Classes"
 msgstr "Классы body"
 
-#: output/html/theme.php:117
+#: output/html/theme.php:113
 msgid "Template File"
 msgstr "Файл шаблона"
 
@@ -1329,17 +1377,17 @@ msgstr "Соответствующий запрос"
 msgid "Matched Rule"
 msgstr "Согласованное правило"
 
-#: output/html/php_errors.php:65
+#: output/html/php_errors.php:80
 msgid "Location"
 msgstr "Местонахождение"
 
-#: output/html/db_dupes.php:51 output/html/php_errors.php:66
+#: output/html/db_dupes.php:51 output/html/php_errors.php:81
 msgid "Count"
 msgstr "Количество"
 
 #. translators: %s: Memory used in kilobytes
-#: output/html/http.php:264 output/html/languages.php:145
-#: output/html/languages.php:168
+#: output/html/http.php:226 output/html/http.php:232
+#: output/html/languages.php:145 output/html/languages.php:168
 msgid "%s kB"
 msgstr "%s кБ"
 
@@ -1354,9 +1402,9 @@ msgstr "Время генерации страницы"
 #. translators: 1: Percentage of time limit used, 2: Time limit in seconds
 #: output/headers/overview.php:32 output/html/overview.php:119
 msgid "%1$s%% of %2$ss limit"
-msgstr "%1$s%% от предела в  %2$sс"
+msgstr "%1$s%% от предела в %2$sс"
 
-#: output/html/http.php:79
+#: output/html/http.php:82
 msgid "Timeout"
 msgstr "Таймаут"
 
@@ -1365,17 +1413,17 @@ msgid "Response"
 msgstr "Ответ"
 
 #. translators: %s: Error message text
-#: output/html/block_editor.php:275 output/html/hooks.php:207
+#: output/html/block_editor.php:275 output/html/hooks.php:208
 msgid "Error: %s"
 msgstr "Ошибка: %s"
 
 #. translators: %s: Action name
-#: output/html/hooks.php:151
+#: output/html/hooks.php:152
 msgid "Warning: The %s action is extremely resource intensive. Try to avoid using it."
-msgstr "Предупреждение. Действие %s чрезвычайно ресурсоемкое. Старайтесь не использовать его."
+msgstr "Предупреждение. Событие %s чрезвычайно ресурсоемкое. Старайтесь не использовать его."
 
 #: output/Html.php:143 output/html/hooks.php:55 output/html/hooks.php:61
-#: output/html/hooks.php:159
+#: output/html/hooks.php:160
 msgid "Action"
 msgstr "Событие"
 
@@ -1383,22 +1431,22 @@ msgstr "Событие"
 msgid "Hook"
 msgstr "Хук"
 
-#: output/html/environment.php:267
+#: output/html/environment.php:271
 msgid "Server"
 msgstr "Сервер"
 
-#: output/html/environment.php:56 output/html/environment.php:231
-#: output/html/environment.php:245
+#: classes/QueryMonitor.php:62 output/html/environment.php:56
+#: output/html/environment.php:230 output/html/environment.php:249
 msgid "Help"
 msgstr "Помощь"
 
 #. translators: %s: Number of slow database queries
-#: output/html/db_queries.php:587
+#: output/html/db_queries.php:579
 msgid "Slow Queries (%s)"
 msgstr "Медленные запросы (%s)"
 
 #. translators: %s: Number of database errors
-#: output/html/db_queries.php:573
+#: output/html/db_queries.php:565
 msgid "Database Errors (%s)"
 msgstr "Ошибки базы данных (%s)"
 
@@ -1408,7 +1456,7 @@ msgstr "Строки"
 
 #: output/html/caps.php:93 output/html/db_callers.php:51
 #: output/html/db_queries.php:95 output/html/db_queries.php:129
-#: output/html/db_queries.php:245 output/html/doing_it_wrong.php:70
+#: output/html/db_queries.php:243 output/html/doing_it_wrong.php:70
 #: output/html/http.php:74 output/html/languages.php:94
 #: output/html/logger.php:86 output/html/multisite.php:53
 #: output/html/transients.php:52
@@ -1418,13 +1466,13 @@ msgstr "Источник вызова"
 #. translators: %s: Database query time in seconds
 #: output/html/db_queries.php:121
 msgid "Slow Database Queries (above %ss)"
-msgstr "Медленные запросы в базу данных (больше %s сек.)"
+msgstr "Медленные запросы к базе данных (свыше %s с.)"
 
-#: output/Html.php:178 output/html/caps.php:95 output/html/db_components.php:51
+#: output/Html.php:178 output/html/caps.php:96 output/html/db_components.php:51
 #: output/html/db_queries.php:96 output/html/db_queries.php:132
 #: output/html/db_queries.php:254 output/html/doing_it_wrong.php:71
-#: output/html/hooks.php:75 output/html/http.php:76 output/html/logger.php:88
-#: output/html/multisite.php:56 output/html/php_errors.php:68
+#: output/html/hooks.php:76 output/html/http.php:79 output/html/logger.php:89
+#: output/html/multisite.php:56 output/html/php_errors.php:84
 #: output/html/timing.php:64 output/html/transients.php:53
 msgid "Component"
 msgstr "Компонент"
@@ -1434,7 +1482,7 @@ msgid "Call stack:"
 msgstr "Стек вызовов:"
 
 #: output/html/db_dupes.php:50 output/html/db_queries.php:94
-#: output/html/db_queries.php:128 output/html/db_queries.php:232
+#: output/html/db_queries.php:128 output/html/db_queries.php:230
 msgid "Query"
 msgstr "Запрос"
 
@@ -1444,13 +1492,13 @@ msgstr "Ошибки базы даных"
 
 #: output/html/db_callers.php:60 output/html/db_components.php:60
 #: output/html/db_dupes.php:52 output/html/db_queries.php:139
-#: output/html/db_queries.php:270 output/html/http.php:80
+#: output/html/db_queries.php:270 output/html/http.php:83
 #: output/html/timing.php:62
 msgid "Time"
 msgstr "Время"
 
 #. translators: %s: Name of missing script or style dependency
-#: output/html/assets.php:143
+#: output/html/assets.php:144
 msgid "%s (missing)"
 msgstr "%s (отсутствует)"
 
@@ -1460,16 +1508,16 @@ msgstr "%s (отсутствует)"
 msgid "none"
 msgstr "ничего"
 
-#: output/html/assets.php:84 output/html/environment.php:62
-#: output/html/environment.php:220 output/html/environment.php:271
+#: output/html/assets.php:85 output/html/environment.php:62
+#: output/html/environment.php:220 output/html/environment.php:275
 msgid "Version"
 msgstr "Версия"
 
-#: output/html/assets.php:82
+#: output/html/assets.php:83
 msgid "Dependents"
 msgstr "Зависимости"
 
-#: output/html/assets.php:79
+#: output/html/assets.php:80
 msgid "Dependencies"
 msgstr "Зависимости"
 
@@ -1483,36 +1531,36 @@ msgstr "Скрипты"
 
 #: output/html/admin.php:112
 msgid "Column Action:"
-msgstr "Действие столбца:"
+msgstr "Столбец события:"
 
 #: output/html/admin.php:109
 msgid "Column Filters:"
-msgstr "Фильтры колонки:"
+msgstr "Столбец фильтров:"
 
-#: output/Html.php:317
+#: output/Html.php:316
 msgctxt "\"All\" option for filters"
 msgid "All"
 msgstr "Все"
 
-#: dispatchers/Html.php:538
+#: dispatchers/Html.php:549
 msgid "Clear authentication cookie"
 msgstr "Очистить файл cookie для проверки подлинности"
 
-#: dispatchers/Html.php:539
+#: dispatchers/Html.php:550
 msgid "Set authentication cookie"
-msgstr "Установить аутентификационную куку"
+msgstr "Установить аутентификационный cookie"
 
-#: dispatchers/Html.php:547
+#: dispatchers/Html.php:558
 msgid "Authentication"
 msgstr "Аутентификация"
 
-#: dispatchers/Html.php:258
+#: dispatchers/Html.php:257
 msgid "PHP Errors in Ajax Response"
-msgstr "Ошибки PHP  в ответе Ajax"
+msgstr "Ошибки PHP в ответе Ajax"
 
 #. Plugin Name of the plugin
-#: classes/QueryMonitor.php:195 classes/QueryMonitor.php:228
-#: dispatchers/Html.php:147 dispatchers/Html.php:437 dispatchers/Html.php:825
+#: query-monitor.php classes/QueryMonitor.php:199 classes/QueryMonitor.php:232
+#: dispatchers/Html.php:147 dispatchers/Html.php:448 dispatchers/Html.php:841
 #: dispatchers/WP_Die.php:132
 msgid "Query Monitor"
 msgstr "Query Monitor"
@@ -1521,22 +1569,22 @@ msgstr "Query Monitor"
 msgid "Transients"
 msgstr "Транзиенты"
 
-#: collectors/request.php:287
+#: collectors/request.php:288
 msgid "Unknown queried object"
 msgstr "Неизвестный запрашиваемый объект"
 
 #. translators: %s: Post type name
-#: collectors/request.php:280
+#: collectors/request.php:281
 msgid "Post type archive: %s"
-msgstr "Архив типа записи: %s"
+msgstr "Архив типа записей: %s"
 
 #. translators: %s: Taxonomy term name
-#: collectors/request.php:270
+#: collectors/request.php:271
 msgid "Term archive: %s"
 msgstr "Архив термина: %s"
 
 #. translators: %s: Author name
-#: collectors/request.php:260
+#: collectors/request.php:261
 msgid "Author archive: %s"
 msgstr "Архив автора: %s"
 
@@ -1545,11 +1593,11 @@ msgstr "Архив автора: %s"
 msgid "Request"
 msgstr "HTTP запрос"
 
-#: output/html/php_errors.php:32 output/html/php_errors.php:288
+#: output/html/php_errors.php:32 output/html/php_errors.php:304
 msgid "PHP Errors"
 msgstr "Ошибки PHP"
 
-#: dispatchers/Html.php:444 dispatchers/Html.php:493
+#: dispatchers/Html.php:455 dispatchers/Html.php:504
 #: output/html/overview.php:30
 msgid "Overview"
 msgstr "Обзор"
@@ -1558,7 +1606,8 @@ msgstr "Обзор"
 msgid "Error"
 msgstr "Ошибка"
 
-#: collectors/http.php:341
+#. translators: An HTTP API request timed out
+#: output/html/http.php:109
 msgid "Request timed out"
 msgstr "Истекло время запроса"
 
@@ -1566,18 +1615,18 @@ msgstr "Истекло время запроса"
 msgid "Environment"
 msgstr "Системная среда"
 
-#: output/html/db_queries.php:38 output/html/db_queries.php:561
+#: output/html/db_queries.php:38 output/html/db_queries.php:553
 #: output/html/overview.php:183 output/raw/db_queries.php:26
 msgid "Database Queries"
 msgstr "Запросы базы данных"
 
 #: output/html/db_components.php:30 output/html/db_components.php:127
 msgid "Queries by Component"
-msgstr "SQL запросы по компонентам"
+msgstr "Запросы по компоненту"
 
 #: output/html/db_callers.php:30 output/html/db_callers.php:131
 msgid "Queries by Caller"
-msgstr "SQL запросы по источнику вызова"
+msgstr "Запросы по источнику"
 
 #: output/html/conditionals.php:31 output/html/conditionals.php:107
 #: output/raw/conditionals.php:21
@@ -1588,46 +1637,41 @@ msgstr "Условные теги"
 msgid "Admin Screen"
 msgstr "Консоль"
 
-#. translators: 1: Line number, 2: File name
-#: classes/Util.php:402
-msgid "Anonymous function on line %1$d of %2$s"
-msgstr "Анонимная функция на строке %1$d в %2$s"
-
 #. translators: A closure is an anonymous PHP function. 1: Line number, 2: File
 #. name
-#: classes/Util.php:371
+#: classes/Util.php:414 output/Html.php:508
 msgid "Closure on line %1$d of %2$s"
 msgstr "Замыкание в строке %1$d %2$s"
 
-#: classes/Backtrace.php:235 classes/Util.php:250
-#: collectors/environment.php:278 output/html/db_queries.php:354
-#: output/html/db_queries.php:450 output/html/environment.php:70
+#: classes/Component_Unknown.php:10 output/html/db_queries.php:346
+#: output/html/db_queries.php:442 output/html/environment.php:70
 #: output/html/environment.php:77 output/html/environment.php:85
-#: output/html/environment.php:171 output/html/environment.php:288
-#: output/html/overview.php:143 output/html/php_errors.php:170
-#: output/html/request.php:153 output/html/theme.php:132
-#: output/html/theme.php:258
+#: output/html/environment.php:171 output/html/environment.php:293
+#: output/html/overview.php:143 output/html/php_errors.php:186
+#: output/html/request.php:153 output/html/theme.php:128
+#: output/html/theme.php:254
 msgid "Unknown"
 msgstr "Неизвестно"
 
-#: classes/Util.php:233 output/html/theme.php:66
+#: classes/Component_Template.php:10 output/html/theme.php:64
 msgid "Parent Theme"
 msgstr "Родительская тема"
 
-#: classes/Util.php:228 output/html/theme.php:31 output/html/theme.php:48
+#: classes/Component_Stylesheet.php:14 output/html/theme.php:31
+#: output/html/theme.php:48
 msgid "Theme"
 msgstr "Тема"
 
-#: classes/Util.php:226
+#: classes/Component_Stylesheet.php:11
 msgid "Child Theme"
 msgstr "Дочерняя тема"
 
 #. translators: %s: Plugin name
-#: classes/Util.php:220
+#: classes/Component_VIP_Plugin.php:12
 msgid "VIP Plugin: %s"
 msgstr "VIP Плагин: %s"
 
 #. translators: %s: Plugin name
-#: classes/Util.php:200
+#: classes/Component_Plugin.php:12
 msgid "Plugin: %s"
 msgstr "Плагин: %s"

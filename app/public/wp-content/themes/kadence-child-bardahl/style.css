@@ -1,0 +1,669 @@
+/*
+ Theme Name:   Kadence Child – Bardahl Ukraine
+ Theme URI:    https://bardahl-ukraine.com
+ Description:  Премиум-магазин Bardahl
+ Author:     SERGBARD
+ Template:     kadence
+ Version:      1.0.1
+*/
+
+@import url("../kadence/style.css");
+
+/* === Google Fonts === */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap');
+
+/* === ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ИЗ FIGMA === */
+:root {
+  --bardahl-yellow: #FFD500;
+  --bardahl-black: #000000;
+  --bardahl-dark: #1A1A1A;
+  --bardahl-red: #DC3545;
+}
+
+/* === БАЗОВАЯ ТИПОГРАФИКА === */
+body {
+  font-family: 'Manrope', sans-serif;
+  background: #000;
+  color: #FFF;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,h5,h6 { 
+  font-family: 'Montserrat', sans-serif; 
+  font-weight: 900; 
+  letter-spacing: -0.5px; 
+  line-height: 1.2;
+}
+
+/* ================= BARDAHL ПРЕМИУМ ХЕДЕР 2025 — 2 РЯДА ================= */
+
+/* Основной контейнер хедера */
+.bardahl-header {
+    background: #000;
+    border-bottom: 1px solid #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    padding: 10px 0;
+}
+
+.bardahl-header__container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ========== ВЕРХНИЙ РЯД: Логотип + Меню ========== */
+.bardahl-header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+/* Логотип */
+.bardahl-header__logo {
+    flex-shrink: 0;
+}
+
+.bardahl-header__logo img,
+.bardahl-header__logo .custom-logo {
+    height: 45px;
+    width: auto;
+    display: block;
+}
+
+/* Навигационное меню */
+.bardahl-header__nav {
+    display: none; /* Скрыто на мобильных */
+    flex: 1;
+    margin-left: -10px;
+}
+
+.bardahl-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-menu a {
+    color: #fff;
+    font-weight: 500;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.bardahl-menu a:hover,
+.bardahl-menu .current-menu-item > a {
+    color: #FFD500;
+}
+
+/* Подменю - выпадающее */
+.bardahl-menu li {
+    position: relative;
+}
+
+.bardahl-menu .menu-item-has-children > a::after {
+    content: '▼';
+    font-size: 9px;
+    margin-left: 6px;
+    transition: transform 0.3s ease;
+}
+
+.bardahl-menu .menu-item-has-children.active > a::after {
+    transform: rotate(180deg);
+}
+
+.bardahl-menu .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #1a1a1a;
+    list-style: none;
+    margin: 8px 0 0 0;
+    padding: 8px 0;
+    min-width: 200px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.bardahl-menu .menu-item-has-children:hover > .sub-menu,
+.bardahl-menu .menu-item-has-children.active > .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.bardahl-menu .sub-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-menu .sub-menu a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.bardahl-menu .sub-menu a:hover {
+    background: #2a2a2a;
+    color: #FFD500;
+}
+
+/* ========== НИЖНИЙ РЯД: Телефон + Иконки + Кнопка ========== */
+.bardahl-header__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Телефон */
+.bardahl-header__phone-wrapper {
+    display: none; /* Скрыто на мобильных */
+}
+
+.bardahl-header__phone {
+    color: #FFD500;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+
+.bardahl-header__phone:hover {
+    opacity: 0.8;
+}
+
+/* Иконки (избранное + корзина) */
+.bardahl-header__icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.bardahl-icon {
+    position: relative;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bardahl-icon:hover {
+    color: #FFD500;
+}
+
+.bardahl-icon svg {
+    display: block;
+}
+
+.bardahl-icon .count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #DC3545;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+/* Красная кнопка "Підібрати" */
+.bardahl-header__cta {
+    display: none; /* Скрыта на мобильных */
+    background: #DC3545;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.bardahl-header__cta:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(220, 53, 69, 0.5);
+}
+
+/* Гамбургер меню */
+.bardahl-header__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    width: 40px;
+    height: 40px;
+}
+
+.bardahl-header__toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #FFD500;
+    margin: 3px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.bardahl-header__toggle:hover span {
+    background: #fff;
+}
+
+.bardahl-header__toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.bardahl-header__toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.bardahl-header__toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-menu a {
+    color: #fff;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.bardahl-menu a:hover,
+.bardahl-menu .current-menu-item > a {
+    color: #FFD500;
+}
+
+/* Правая часть хедера */
+.bardahl-header__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Иконки (избранное + корзина) */
+.bardahl-header__icons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.bardahl-icon {
+    position: relative;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bardahl-icon:hover {
+    color: #FFD500;
+}
+
+.bardahl-icon svg {
+    display: block;
+}
+
+.bardahl-icon .count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #DC3545;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    line-height: 1;
+}
+
+/* Красная кнопка "Підібрати" */
+.bardahl-header__cta {
+    display: none; /* Скрыта на мобильных */
+    background: #DC3545;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.4);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.bardahl-header__cta:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(220, 53, 69, 0.5);
+}
+
+/* Гамбургер меню */
+.bardahl-header__toggle {
+    visibility: visible;
+    opacity: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    width: 44px;
+    height: 44px;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.bardahl-header__toggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #FFD500;
+    margin: 3px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.bardahl-header__toggle:hover span {
+    background: #fff;
+}
+
+.bardahl-header__toggle.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.bardahl-header__toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.bardahl-header__toggle.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Мобильное меню */
+.bardahl-mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.98);
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+    z-index: 99999;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.bardahl-mobile-menu.active {
+    transform: translateY(0);
+}
+
+.bardahl-mobile-menu__inner {
+    max-width: 480px;
+    width: 100%;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.bardahl-mobile-menu__list {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+}
+
+.bardahl-mobile-menu__list li {
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-mobile-menu__list a {
+    display: block;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 500;
+    padding: 12px 0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.bardahl-mobile-menu__list a:hover {
+    color: #FFD500;
+}
+
+.bardahl-mobile-menu__phone {
+    display: block;
+    color: #FFD500;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 30px 0;
+    text-decoration: none;
+}
+
+.bardahl-mobile-menu__cta {
+    display: inline-block;
+    background: #DC3545;
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.bardahl-mobile-menu__cta:hover {
+    background: #c82333;
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+
+/* Планшеты от 768px */
+@media (min-width: 768px) {
+    .bardahl-header {
+        padding: 12px 0;
+    }
+    
+    .bardahl-header__container {
+        padding: 0 20px;
+    }
+    
+    .bardahl-header__top {
+        margin-bottom: 10px;
+    }
+    
+    .bardahl-header__logo img,
+    .bardahl-header__logo .custom-logo {
+        height: 50px;
+    }
+    
+    .bardahl-header__bottom {
+        gap: 14px;
+    }
+    
+    .bardahl-header__icons {
+        gap: 12px;
+    }
+}
+
+/* Десктоп от 1024px - показываем меню и кнопку */
+@media (min-width: 1024px) {
+    .bardahl-header {
+        padding: 14px 0;
+    }
+    
+    .bardahl-header__top {
+        margin-bottom: 12px;
+    }
+    
+    .bardahl-header__logo img,
+    .bardahl-header__logo .custom-logo {
+        height: 55px;
+    }
+    
+    .bardahl-header__nav {
+        display: block;
+    }
+    
+    .bardahl-header__phone-wrapper {
+        display: block;
+    }
+    
+    .bardahl-header__cta {
+        display: inline-block;
+    }
+    
+    .bardahl-header__toggle {
+        display: none;
+    }
+    
+    .bardahl-header__bottom {
+        gap: 16px;
+    }
+    
+    .bardahl-menu {
+        gap: 28px;
+    }
+    
+    .bardahl-menu a {
+        font-size: 14px;
+    }
+}
+
+/* Большие экраны от 1280px - показываем телефон */
+@media (min-width: 1280px) {
+    .bardahl-header__container {
+        padding: 0 30px;
+    }
+    
+    .bardahl-header__top {
+        gap: 30px;
+    }
+    
+    .bardahl-header__logo img,
+    .bardahl-header__logo .custom-logo {
+        height: 60px;
+    }
+    
+    .bardahl-header__phone {
+        display: block;
+    }
+    
+    .bardahl-header__phone {
+        font-size: 14px;
+    }
+    
+    .bardahl-header__cta {
+        padding: 10px 24px;
+        font-size: 13px;
+    }
+    
+    .bardahl-header__bottom {
+        gap: 20px;
+    }
+    
+    .bardahl-menu {
+        gap: 35px;
+    }
+    
+    .bardahl-menu a {
+        font-size: 15px;
+    }
+}
+
+/* Очень большие экраны от 1440px */
+@media (min-width: 1440px) {
+    .bardahl-header {
+        padding: 16px 0;
+    }
+    
+    .bardahl-header__top {
+        gap: 40px;
+        margin-bottom: 14px;
+    }
+    
+    .bardahl-header__logo img,
+    .bardahl-header__logo .custom-logo {
+        height: 70px;
+    }
+    
+    .bardahl-header__phone {
+        font-size: 16px;
+    }
+    
+    .bardahl-header__cta {
+        padding: 12px 32px;
+        font-size: 14px;
+    }
+    
+    .bardahl-header__bottom {
+        gap: 24px;
+    }
+    
+    .bardahl-menu {
+        gap: 45px;
+    }
+    
+    .bardahl-menu a {
+        font-size: 16px;
+    }
+}

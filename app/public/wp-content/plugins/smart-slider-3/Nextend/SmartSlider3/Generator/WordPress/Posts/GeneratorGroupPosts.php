@@ -62,7 +62,9 @@ class GeneratorGroupPosts extends AbstractGeneratorGroup {
         if (count($post_meta) && is_array($post_meta) && !empty($post_meta)) {
             $excluded_metas = array(
                 'hc-editor-mode',
-                'techline-sidebar'
+                'techline-sidebar',
+                'amazonS3_cache',
+                '_tribe_modified_fields'
             );
 
             foreach ($excluded_metas as $excluded_meta) {
@@ -196,6 +198,17 @@ class GeneratorGroupPosts extends AbstractGeneratorGroup {
 
     public static function clearSizeName($size) {
         return preg_replace("/-/", "_", $size);
+    }
+
+    public static function arrayMerge($original_array, $added_array, $pre = 'meta_') {
+        foreach ($added_array as $name => $value) {
+            while (isset($original_array[$name])) {
+                $name = $pre . $name;
+            }
+            $original_array[$name] = $value;
+        }
+
+        return $original_array;
     }
 
     public static function removeShortcodes($variable) {

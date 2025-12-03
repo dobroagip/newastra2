@@ -1,0 +1,14 @@
+# MariaDB 11.1 CentOS repository list - created 2023-09-26 11:32 UTC
+# https://mariadb.org/download/
+[mariadb]
+name = MariaDB
+# rpm.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
+# baseurl = https://rpm.mariadb.org/11.1/centos/$releasever/$basearch
+#baseurl = https://rpm.mariadb.org/11.4/centos/$releasever/$basearch
+#baseurl = https://mirror.ihost.md/mariadb/yum/11.4/centos/$releasever/$basearch
+baseurl = https://archive.mariadb.org/mariadb-11.1/yum/rhel8-amd64
+# gpgkey = https://rpm.mariadb.org/RPM-GPG-KEY-MariaDB
+# gpgkey = https://rpm.mariadb.org/RPM-GPG-KEY-MariaDB
+#gpgkey = https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+gpgkey = https://mirror.ihost.md/mariadb/yum/RPM-GPG-KEY-MariaDB
+gpgcheck = 1

@@ -2,6 +2,10 @@
 
 namespace WPForms\Logger;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use WP_List_Table;
 
 if ( ! class_exists( 'WP_List_Table' ) ) {
@@ -92,7 +96,7 @@ class ListTable extends WP_List_Table {
 	 */
 	public function has_items() {
 
-		// We can't use the empty function because it doesn't work with Countable object.
+		// We can't use the empty function because it doesn't work with the Countable object.
 		return (bool) count( $this->items );
 	}
 
@@ -114,7 +118,7 @@ class ListTable extends WP_List_Table {
 			[
 				'total_items' => $total_items,
 				'per_page'    => $per_page,
-				'total_pages' => ceil( $total_items / $per_page ),
+				'total_pages' => (int) ceil( $total_items / $per_page ),
 			]
 		);
 	}
@@ -274,7 +278,7 @@ class ListTable extends WP_List_Table {
 	}
 
 	/**
-	 * Return the columns names for rendering.
+	 * Return the columns' names for rendering.
 	 *
 	 * @since 1.6.3
 	 *
@@ -304,7 +308,7 @@ class ListTable extends WP_List_Table {
 				<?php if ( $this->get_request_search_query() ) { ?>
 					<span class="subtitle">
 				<?php
-				echo sprintf( /* translators: %s: search query. */
+				printf( /* translators: %s - search query. */
 					esc_html__( 'Search results for "%s"', 'wpforms-lite' ),
 					esc_html( $this->get_request_search_query() )
 				);
@@ -381,25 +385,30 @@ class ListTable extends WP_List_Table {
 	 */
 	public function process_admin_ui() {
 
+		$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : '';
+
+		if ( ! wp_verify_nonce( $nonce, 'wpforms-table-' . $this->_args['plural'] ) ) {
+			return;
+		}
+
+		if ( empty( $_REQUEST['_wp_http_referer'] ) && empty( $_REQUEST['clear-all'] ) ) {
+			return;
+		}
+
+		if ( ! empty( $_REQUEST['clear-all'] ) ) {
+			$this->repository->clear_all();
+		}
+
 		$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		if ( ! empty( $_REQUEST['_wp_http_referer'] ) || ! empty( $_REQUEST['clear-all'] ) ) {
+		wp_safe_redirect(
+			remove_query_arg(
+				[ '_wp_http_referer', '_wpnonce', 'clear-all' ],
+				$uri
+			)
+		);
 
-			if ( ! empty( $_REQUEST['clear-all'] ) ) {
-				$this->repository->clear_all();
-			}
-
-			wp_safe_redirect(
-				remove_query_arg(
-					[ '_wp_http_referer', '_wpnonce', 'clear-all' ],
-					$uri
-				)
-			);
-
-			exit;
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		exit;
 	}
 
 	/**
@@ -466,7 +475,7 @@ class ListTable extends WP_List_Table {
 			<div class="wpforms-log-popup">
 				<div class="wpforms-log-popup-block">
 					<div class="wpforms-log-popup-label"><?php esc_html_e( 'Log Title', 'wpforms-lite' ); ?></div>
-					<div class="wpforms-log-popup-title">{{ data.title }}</div>
+					<div class="wpforms-log-popup-title">{{{ data.title }}}</div>
 				</div>
 				<div class="wpforms-log-popup-block">
 					<div class="wpforms-log-popup-label"><?php esc_html_e( 'Message', 'wpforms-lite' ); ?></div>
@@ -538,24 +547,16 @@ class ListTable extends WP_List_Table {
 
 		$this->prepare_column_headers();
 		$this->prepare_items();
+
+		$slug = $this->_args['plural'];
+
 		echo '<div class="wpforms-list-table wpforms-list-table--logs">';
-		echo '<form id="' . esc_attr( $this->_args['plural'] ) . '-filter" method="get">';
-		$this->header();
-		$this->display();
-		echo '</form>';
+			echo '<form id="' . esc_attr( $slug ) . '-filter" method="get">';
+				wp_nonce_field( 'wpforms-table-' . $slug );
+				$this->header();
+				$this->display();
+			echo '</form>';
 		echo '</div>';
-	}
-
-	/**
-	 * Check if the database table exist.
-	 *
-	 * @since 1.6.4
-	 *
-	 * @return bool
-	 */
-	public function table_exists() {
-
-		return $this->repository->table_exists();
 	}
 
 	/**

@@ -19,9 +19,11 @@ $cacsp_option_hide_unused_settings_row = get_cacsp_options( 'cacsp_option_hide_u
 $cacsp_option_grandma = get_cacsp_options( 'cacsp_option_grandma', false, '', true );
 $cacsp_option_show_refuse_button = get_cacsp_options( 'cacsp_option_show_refuse_button', false, '', true );
 $cacsp_option_settings_close_button = get_cacsp_options( 'cacsp_option_settings_close_button', false, '', true );
+$cacsp_option_settings_save_consent = get_cacsp_options( 'cacsp_option_settings_save_consent', false, '', true );
 $cacsp_option_forms = get_cacsp_options( 'cacsp_option_forms', false, '', true );
 $cacsp_option_worker = get_cacsp_options( 'cacsp_option_worker', false, '', true );
 $cacsp_option_blob = get_cacsp_options( 'cacsp_option_blob', false, '', true );
+$cacsp_option_data = get_cacsp_options( 'cacsp_option_data', false, '', true );
 $cacsp_option_disable_unsafe_inline = get_cacsp_options( 'cacsp_option_disable_unsafe_inline', false, '', true );
 $cacsp_option_disable_unsafe_eval = get_cacsp_options( 'cacsp_option_disable_unsafe_eval', false, '', true );
 $cacsp_option_disable_content_not_allowed_message = get_cacsp_options( 'cacsp_option_disable_content_not_allowed_message', false, '', true );
@@ -35,6 +37,9 @@ $cacsp_option_settings_expire = get_cacsp_options( 'cacsp_option_settings_expire
 $cacsp_option_settings_timeout = get_cacsp_options( 'cacsp_option_settings_timeout', true, '1000', true );
 $cacsp_option_settings_admin_email = get_cacsp_options( 'cacsp_option_settings_admin_email', false, '', true );
 $cacsp_option_wpengine_compatibility_mode = get_cacsp_options( 'cacsp_option_wpengine_compatibility_mode', false, '', true );
+$cacsp_option_google_consent_mode = get_cacsp_options( 'cacsp_option_google_consent_mode', false, '', true );
+$cacsp_option_bypass_ip = get_cacsp_options( 'cacsp_option_bypass_ip', false, '', true );
+$cacsp_option_bypass_ips = get_cacsp_options( 'cacsp_option_bypass_ips', false, '', true );
 ?>
 <h2><?php esc_html_e( 'Settings', 'cookies-and-content-security-policy' ); ?></h2>
 <table class="form-table">
@@ -121,6 +126,18 @@ $cacsp_option_wpengine_compatibility_mode = get_cacsp_options( 'cacsp_option_wpe
 					<input type="checkbox" name="cacsp_option_settings_close_button" id="cacsp_option_settings_close_button" value="1"<?php echo $checked; ?>> 
 						<?php esc_html_e( 'Show close button (&times;).', 'cookies-and-content-security-policy' ); ?>
 				</label>
+				<br>
+				<label for="cacsp_option_google_consent_mode">
+					<?php if ( $cacsp_option_google_consent_mode ) {
+						$checked = ' checked';
+					} else {
+						$checked = '';
+					} ?>
+					<input type="checkbox" name="cacsp_option_google_consent_mode" id="cacsp_option_google_consent_mode" value="1"<?php echo $checked; ?>> 
+						<?php esc_html_e( 'Enable Google Consent Mode v2', 'cookies-and-content-security-policy' ); ?>
+						<br>
+						<small><?php _e( 'If you enable Google Consent Mode v2, consent will be denied until the visitor accepts marketing cookies. If you do not enable Google Consent Mode v2, consent will always be denied.', 'cookies-and-content-security-policy' ); ?></small>
+				</label>
 			</fieldset>
 		</td>
 	</tr>
@@ -184,6 +201,18 @@ $cacsp_option_wpengine_compatibility_mode = get_cacsp_options( 'cacsp_option_wpe
 						<?php esc_html_e( 'Allow blob.', 'cookies-and-content-security-policy' ); ?>
 						<br>
 						<small><?php esc_html_e( 'Example: Some javascript libraries uses blob for images. Divi uses this for scripts in edit mode.', 'cookies-and-content-security-policy' ); ?></small>
+				</label>
+				<br>
+				<label for="cacsp_option_data">
+					<?php if ( $cacsp_option_data ) {
+						$checked = ' checked';
+					} else {
+						$checked = '';
+					} ?>
+					<input type="checkbox" name="cacsp_option_data" id="cacsp_option_data" value="1"<?php echo $checked; ?>> 
+						<?php esc_html_e( 'Allow data.', 'cookies-and-content-security-policy' ); ?>
+						<br>
+						<small><?php esc_html_e( 'Example: Sometimes data is used for loading images and scripts.', 'cookies-and-content-security-policy' ); ?></small>
 				</label>
 				<br>
 				<label for="cacsp_option_disable_unsafe_inline">
@@ -277,6 +306,18 @@ $cacsp_option_wpengine_compatibility_mode = get_cacsp_options( 'cacsp_option_wpe
 						<br>
 						<small><?php _e( 'Enabling this will use the <a href="https://wpengine.com/support/personalization-user-segmentation-page-cache/" target="_blank">User Cache Segmentation</a> to set the cookie, which will allow this plugin to work with WP Engine caching. <strong>Do not enable this setting if you are not on WP Engine.</strong>.', 'cookies-and-content-security-policy' ); ?></small>
 				</label>
+				<br>
+				<label for="cacsp_option_settings_save_consent">
+					<?php if ( $cacsp_option_settings_save_consent ) {
+						$checked = ' checked';
+					} else {
+						$checked = '';
+					} ?>
+					<input type="checkbox" name="cacsp_option_settings_save_consent" id="cacsp_option_settings_save_consent" value="1"<?php echo $checked; ?>> 
+						<?php esc_html_e( 'Save proof of consent', 'cookies-and-content-security-policy' ); ?>
+						<br>
+						<small><?php esc_html_e( 'The consent data is saved in the database table "your_prefix" + "cacsp_consent". By default, the prefix is "wp_", so in most cases the table is named "wp_cacsp_consent".', 'cookies-and-content-security-policy' ); ?></small>
+				</label>
 			</fieldset>
 		</td>
 	</tr>
@@ -340,8 +381,55 @@ $cacsp_option_wpengine_compatibility_mode = get_cacsp_options( 'cacsp_option_wpe
 			<?php esc_html_e( 'Just add ?cacsp_bypass=true to your url. All cookies will be accepted for the session. Great for when you run speedtest and so forth.', 'cookies-and-content-security-policy' ); ?>
 		</td>
 	</tr>
+	<tr>
+		<th>
+			<?php esc_html_e( 'Bypass by IP', 'cookies-and-content-security-policy' ); ?>
+		</th>
+		<td>
+			<label for="cacsp_option_bypass_ip">
+				<?php if ( $cacsp_option_bypass_ip ) {
+					$checked = ' checked';
+				} else {
+					$checked = '';
+				} ?>
+				<input type="checkbox" name="cacsp_option_bypass_ip" id="cacsp_option_bypass_ip" value="1"<?php echo $checked; ?>> 
+					<?php esc_html_e( 'Bypass by IP', 'cookies-and-content-security-policy' ); ?>
+					<br>
+					<small><?php esc_html_e( 'This will bypass the cookie modal and accept all cookies for the specified IPs.', 'cookies-and-content-security-policy' ); ?></small>
+			</label>
+		</td>
+	</tr>
+	<?php echo cacsp_settings_textarea_row( __('IPs to bypass', 'cookies-and-content-security-policy' ), 'cacsp_option_bypass_ips', $cacsp_option_bypass_ips, true, __('127.0.0.1<br>13.37.841.01', 'cookies-and-content-security-policy' ) ); ?>
 </table>
 
 <div class="submit">
 	<input type="submit" name="save_cacsp_settings_settings" value="<?php esc_html_e( 'Save Settings' , 'cookies-and-content-security-policy' ); ?>" class="button-primary" />
 </div>
+
+<script>
+	// Show/hide "Allow user to access site without saving settings"
+	if ( !jQuery('label[for="cacsp_option_banner"] input').is(":checked") ) {
+		jQuery('label[for="cacsp_option_allow_use_site"]').hide();
+		jQuery('label[for="cacsp_option_allow_use_site"]').next('br').hide();
+	}
+	jQuery('label[for="cacsp_option_banner"] input').change(function() {
+		if ( jQuery('label[for="cacsp_option_banner"] input').is(":checked") ) {
+			jQuery('label[for="cacsp_option_allow_use_site"]').show();
+			jQuery('label[for="cacsp_option_allow_use_site"]').next('br').show();
+		} else {
+			jQuery('label[for="cacsp_option_allow_use_site"]').hide();
+			jQuery('label[for="cacsp_option_allow_use_site"]').next('br').hide();
+		}
+	});
+	// Show/hide "IPs to bypass"
+	if ( !jQuery('label[for="cacsp_option_bypass_ip"] input').is(":checked") ) {
+		jQuery('label[for="cacsp_option_bypass_ip"] input').parent().parent().parent().next().hide();
+	}
+	jQuery('label[for="cacsp_option_bypass_ip"] input').change(function() {
+		if ( jQuery('label[for="cacsp_option_bypass_ip"] input').is(":checked") ) {
+			jQuery(this).parent().parent().parent().next().show();
+		} else {
+			jQuery(this).parent().parent().parent().next().hide();
+		}
+	});
+</script>

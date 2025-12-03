@@ -1,5 +1,14 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// phpcs:disable Generic.Commenting.DocComment.MissingShort
+/** @noinspection PhpIllegalPsrClassPathInspection */
+/** @noinspection AutoloadingIssuesInspection */
+// phpcs:enable Generic.Commenting.DocComment.MissingShort
+
 /**
  * Dropdown field.
  *
@@ -8,11 +17,11 @@
 class WPForms_Field_Select extends WPForms_Field {
 
 	/**
-	 * Choices JS version.
+	 * The 'Choices JS' version.
 	 *
 	 * @since 1.6.3
 	 */
-	const CHOICES_VERSION = '9.0.1';
+	public const CHOICES_VERSION = '10.2.0';
 
 	/**
 	 * Classic (old) style.
@@ -21,7 +30,7 @@ class WPForms_Field_Select extends WPForms_Field {
 	 *
 	 * @var string
 	 */
-	const STYLE_CLASSIC = 'classic';
+	public const STYLE_CLASSIC = 'classic';
 
 	/**
 	 * Modern style.
@@ -30,17 +39,18 @@ class WPForms_Field_Select extends WPForms_Field {
 	 *
 	 * @var string
 	 */
-	const STYLE_MODERN = 'modern';
+	public const STYLE_MODERN = 'modern';
 
 	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
 	 */
-	public function init() {
+	public function init() { // phpcs:ignore WPForms.PHP.HooksMethod.InvalidPlaceForAddingHooks
 
 		// Define field type information.
 		$this->name     = esc_html__( 'Dropdown', 'wpforms-lite' );
+		$this->keywords = esc_html__( 'choice', 'wpforms-lite' );
 		$this->type     = 'select';
 		$this->icon     = 'fa-caret-square-o-down';
 		$this->order    = 70;
@@ -60,6 +70,10 @@ class WPForms_Field_Select extends WPForms_Field {
 				'value'   => '',
 				'default' => '',
 			],
+		];
+
+		$this->default_settings = [
+			'choices' => $this->defaults,
 		];
 
 		// Define additional field properties.
@@ -92,7 +106,7 @@ class WPForms_Field_Select extends WPForms_Field {
 
 		// Define data.
 		$form_id  = absint( $form_data['id'] );
-		$field_id = absint( $field['id'] );
+		$field_id = wpforms_validate_field_id( $field['id'] );
 		$choices  = $field['choices'];
 		$dynamic  = wpforms_get_field_dynamic_choices( $field, $form_id, $form_data );
 
@@ -145,7 +159,7 @@ class WPForms_Field_Select extends WPForms_Field {
 			];
 		}
 
-		// Add class that changes the field size.
+		// Add a class that changes the field size.
 		if ( ! empty( $field['size'] ) ) {
 			$properties['input_container']['class'][] = 'wpforms-field-' . esc_attr( $field['size'] );
 		}
@@ -172,9 +186,9 @@ class WPForms_Field_Select extends WPForms_Field {
 	 * @since 1.0.0
 	 *
 	 * @param array $field Field settings.
-	 */
+	 *
+	 * @noinspection HtmlUnknownTarget*/
 	public function field_options( $field ) {
-
 		/*
 		 * Basic field options.
 		 */
@@ -193,6 +207,16 @@ class WPForms_Field_Select extends WPForms_Field {
 
 		// Choices.
 		$this->field_option( 'choices', $field );
+
+		// AI Feature.
+		$this->field_option(
+			'ai_modal_button',
+			$field,
+			[
+				'value' => esc_html__( 'Generate Choices', 'wpforms-lite' ),
+				'type'  => 'choices',
+			]
+		);
 
 		// Description.
 		$this->field_option( 'description', $field );
@@ -230,12 +254,13 @@ class WPForms_Field_Select extends WPForms_Field {
 				$field,
 				[
 					'slug'    => 'show_values',
-					'value'   => isset( $field['show_values'] ) ? $field['show_values'] : '0',
+					'value'   => $field['show_values'] ?? '0',
 					'desc'    => esc_html__( 'Show Values', 'wpforms-lite' ),
 					'tooltip' => esc_html__( 'Check this option to manually set form field values.', 'wpforms-lite' ),
 				],
 				false
 			);
+
 			$this->field_element(
 				'row',
 				$field,
@@ -364,7 +389,7 @@ class WPForms_Field_Select extends WPForms_Field {
 
 		if (
 			! empty( $field['style'] ) &&
-			self::STYLE_MODERN === $field['style']
+			$field['style'] === self::STYLE_MODERN
 		) {
 			$args['modern'] = true;
 			$args['class']  = 'choicesjs-select';
@@ -382,13 +407,15 @@ class WPForms_Field_Select extends WPForms_Field {
 	 *
 	 * @since 1.0.0
 	 * @since 1.5.0 Converted to a new format, where all the data are taken not from $deprecated, but field properties.
-	 * @since 1.6.1 Added a multiple select support.
+	 * @since 1.6.1 Added multiple select support.
 	 *
 	 * @param array $field      Field data and settings.
 	 * @param array $deprecated Deprecated array of field attributes.
 	 * @param array $form_data  Form data and settings.
+	 *
+	 * @noinspection HtmlUnknownAttribute
 	 */
-	public function field_display( $field, $deprecated, $form_data ) {
+	public function field_display( $field, $deprecated, $form_data ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
 
 		$container         = $field['properties']['input_container'];
 		$field_placeholder = ! empty( $field['placeholder'] ) ? $field['placeholder'] : '';
@@ -401,7 +428,7 @@ class WPForms_Field_Select extends WPForms_Field {
 			return;
 		}
 
-		// Display a warning message on Entry Edit page.
+		// Display a warning message on the Entry Edit page.
 		if ( ! $choices && is_admin() ) {
 			$this->display_empty_dynamic_choices_message( $field );
 
@@ -412,7 +439,7 @@ class WPForms_Field_Select extends WPForms_Field {
 			$container['attr']['required'] = 'required';
 		}
 
-		// If it's a multiple select.
+		// If it's multiple select.
 		if ( $is_multiple ) {
 			$container['attr']['multiple'] = 'multiple';
 
@@ -426,7 +453,7 @@ class WPForms_Field_Select extends WPForms_Field {
 		if ( $is_modern ) {
 			$container['class'][] = 'choicesjs-select';
 
-			// Add a size-class to data attribute - it is used when Choices.js is initialized.
+			// Add a size-class to the data attribute - it is used when Choices.js is initialized.
 			if ( ! empty( $field['size'] ) ) {
 				$container['data']['size-class'] = 'wpforms-field-row wpforms-field-' . sanitize_html_class( $field['size'] );
 			}
@@ -445,12 +472,6 @@ class WPForms_Field_Select extends WPForms_Field {
 			}
 		}
 
-		// Fake placeholder for Modern style.
-		if ( $is_modern && empty( $field_placeholder ) ) {
-			$first_choices     = reset( $choices );
-			$field_placeholder = $first_choices['label']['text'];
-		}
-
 		// Preselect default if no other choices were marked as default.
 		printf(
 			'<select %s>',
@@ -458,7 +479,7 @@ class WPForms_Field_Select extends WPForms_Field {
 		);
 
 		// Optional placeholder.
-		if ( ! empty( $field_placeholder ) ) {
+		if ( ! empty( $field_placeholder ) || $is_modern ) {
 			printf(
 				'<option value="" class="placeholder" disabled %s>%s</option>',
 				selected( false, $has_default || $is_multiple, false ),
@@ -468,12 +489,36 @@ class WPForms_Field_Select extends WPForms_Field {
 
 		// Build the select options.
 		foreach ( $choices as $key => $choice ) {
+			$label     = $this->get_choices_label( $choice['label']['text'] ?? '', $key, $field );
+			$value     = isset( $choice['attr']['value'] ) && ! wpforms_is_empty_string( $choice['attr']['value'] ) ? $choice['attr']['value'] : $label;
+			$data      = $choice['container']['data'] ?? [];
+			$data_html = '';
+
+			if ( ! empty( $data ) ) {
+				$data_html = wpforms_html_attributes( '', '', $data );
+			}
+
+			$selected      = $choice['attr']['selected'] ?? false;
+			$selected_html = $selected ? ' selected="selected"' : '';
+
+			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 			printf(
-				'<option value="%s" %s>%s</option>',
-				esc_attr( $choice['attr']['value'] ),
+				'<option value="%1$s" %2$s class="%3$s" %4$s %5$s>%6$s</option>',
+				esc_attr( $value ),
 				selected( true, ! empty( $choice['default'] ), false ),
-				esc_html( $choice['label']['text'] )
+				esc_attr( implode( ' ', $choice['container']['class'] ) ),
+				$data_html,
+				$selected_html,
+				wp_kses(
+					$label,
+					[
+						'span' => [
+							'class' => [],
+						],
+					]
+				)
 			);
+			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
 		echo '</select>';
@@ -485,14 +530,14 @@ class WPForms_Field_Select extends WPForms_Field {
 	 * @since 1.8.2
 	 *
 	 * @param int          $field_id     Field ID.
-	 * @param string|array $field_submit Submitted field value (selected option).
+	 * @param string|array $field_submit Submitted field value (raw data).
 	 * @param array        $form_data    Form data and settings.
 	 */
 	public function validate( $field_id, $field_submit, $form_data ) {
 
 		$field = $form_data['fields'][ $field_id ];
 
-		// Skip validation if field is dynamic and choices are empty.
+		// Skip validation if the field is dynamic and choices are empty.
 		if ( $this->is_dynamic_choices_empty( $field, $form_data ) ) {
 			return;
 		}
@@ -504,13 +549,13 @@ class WPForms_Field_Select extends WPForms_Field {
 	 * Format and sanitize field.
 	 *
 	 * @since 1.0.2
-	 * @since 1.6.1 Added a support for multiple values.
+	 * @since 1.6.1 Added support for multiple values.
 	 *
 	 * @param int          $field_id     Field ID.
 	 * @param string|array $field_submit Submitted field value (selected option).
 	 * @param array        $form_data    Form data and settings.
 	 */
-	public function format( $field_id, $field_submit, $form_data ) {
+	public function format( $field_id, $field_submit, $form_data ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh, Generic.Metrics.NestingLevel.MaxExceeded
 
 		$field    = $form_data['fields'][ $field_id ];
 		$dynamic  = ! empty( $field['dynamic_choices'] ) ? $field['dynamic_choices'] : false;
@@ -518,7 +563,7 @@ class WPForms_Field_Select extends WPForms_Field {
 		$name     = sanitize_text_field( $field['label'] );
 		$value    = [];
 
-		// Convert submitted field value to array.
+		// Convert the submitted field value to array.
 		if ( ! is_array( $field_submit ) ) {
 			$field_submit = [ $field_submit ];
 		}
@@ -529,11 +574,11 @@ class WPForms_Field_Select extends WPForms_Field {
 			'name'      => $name,
 			'value'     => '',
 			'value_raw' => $value_raw,
-			'id'        => absint( $field_id ),
+			'id'        => wpforms_validate_field_id( $field_id ),
 			'type'      => $this->type,
 		];
 
-		if ( 'post_type' === $dynamic && ! empty( $field['dynamic_post_type'] ) ) {
+		if ( $dynamic === 'post_type' && ! empty( $field['dynamic_post_type'] ) ) {
 
 			// Dynamic population is enabled using post type (like for a `Checkboxes` field).
 			$value_raw                 = implode( ',', array_map( 'absint', $field_submit ) );
@@ -546,14 +591,14 @@ class WPForms_Field_Select extends WPForms_Field {
 			foreach ( $field_submit as $id ) {
 				$post = get_post( $id );
 
-				if ( ! is_wp_error( $post ) && ! empty( $post ) && $data['dynamic_post_type'] === $post->post_type ) {
+				if ( ! empty( $post ) && ! is_wp_error( $post ) && $data['dynamic_post_type'] === $post->post_type ) {
 					$posts[] = esc_html( wpforms_get_post_title( $post ) );
 				}
 			}
 
 			$data['value'] = ! empty( $posts ) ? wpforms_sanitize_array_combine( $posts ) : '';
 
-		} elseif ( 'taxonomy' === $dynamic && ! empty( $field['dynamic_taxonomy'] ) ) {
+		} elseif ( $dynamic === 'taxonomy' && ! empty( $field['dynamic_taxonomy'] ) ) {
 
 			// Dynamic population is enabled using taxonomy (like for a `Checkboxes` field).
 			$value_raw                = implode( ',', array_map( 'absint', $field_submit ) );
@@ -566,7 +611,7 @@ class WPForms_Field_Select extends WPForms_Field {
 			foreach ( $field_submit as $id ) {
 				$term = get_term( $id, $field['dynamic_taxonomy'] );
 
-				if ( ! is_wp_error( $term ) && ! empty( $term ) ) {
+				if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
 					$terms[] = esc_html( wpforms_get_term_name( $term ) );
 				}
 			}
@@ -604,7 +649,7 @@ class WPForms_Field_Select extends WPForms_Field {
 		}
 
 		// Push field details to be saved.
-		wpforms()->process->fields[ $field_id ] = $data;
+		wpforms()->obj( 'process' )->fields[ $field_id ] = $data;
 	}
 
 	/**
@@ -626,7 +671,7 @@ class WPForms_Field_Select extends WPForms_Field {
 			}
 		}
 
-		if ( $has_modern_select || wpforms()->frontend->assets_global() ) {
+		if ( $has_modern_select || wpforms()->obj( 'frontend' )->assets_global() ) {
 			$min = wpforms_get_min_suffix();
 
 			wp_enqueue_style(
@@ -657,7 +702,7 @@ class WPForms_Field_Select extends WPForms_Field {
 			}
 		}
 
-		if ( $has_modern_select || wpforms()->frontend->assets_global() ) {
+		if ( $has_modern_select || wpforms()->obj( 'frontend' )->assets_global() ) {
 			$this->enqueue_choicesjs_once( $forms );
 		}
 	}
@@ -696,12 +741,10 @@ class WPForms_Field_Select extends WPForms_Field {
 		$is_field_style = false;
 
 		if ( empty( $form['fields'] ) ) {
-
-			return $is_field_style;
+			return false;
 		}
 
 		foreach ( (array) $form['fields'] as $field ) {
-
 			if (
 				! empty( $field['type'] ) &&
 				$field['type'] === $this->type &&
@@ -709,6 +752,7 @@ class WPForms_Field_Select extends WPForms_Field {
 				sanitize_key( $style ) === $field['style']
 			) {
 				$is_field_style = true;
+
 				break;
 			}
 		}
@@ -717,22 +761,27 @@ class WPForms_Field_Select extends WPForms_Field {
 	}
 
 	/**
-	 * Get field name for ajax error message.
+	 * Get a field name for an ajax error message.
 	 *
-	 * @since 1.6.3
+	 * @since        1.6.3
 	 *
-	 * @param string $name  Field name for error triggered.
-	 * @param array  $field Field settings.
-	 * @param array  $props List of properties.
-	 * @param string $error Error message.
+	 * @param string|mixed    $name  Field name for error triggered.
+	 * @param array           $field Field settings.
+	 * @param array           $props List of properties.
+	 * @param string|string[] $error Error message.
 	 *
 	 * @return string
+	 * @noinspection PhpMissingReturnTypeInspection
+	 * @noinspection ReturnTypeCanBeDeclaredInspection
 	 */
 	public function ajax_error_field_name( $name, $field, $props, $error ) {
 
-		if ( ! isset( $field['type'] ) || 'select' !== $field['type'] ) {
+		$name = (string) $name;
+
+		if ( ! isset( $field['type'] ) || $field['type'] !== 'select' ) {
 			return $name;
 		}
+
 		if ( ! empty( $field['multiple'] ) ) {
 			$input = isset( $props['inputs'] ) ? end( $props['inputs'] ) : [];
 

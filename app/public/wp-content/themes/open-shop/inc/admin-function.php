@@ -19,6 +19,22 @@ function open_shop_custom_logo(){
    <?php  }
 }
 endif;
+
+if(!function_exists('open_shop_get_category_list')){
+function open_shop_get_category_list($arr='',$all=true){
+    $cats = array();
+    foreach ( get_categories($arr) as $categories => $category ){
+       
+        $cats[$category->slug] = $category->name;
+     }
+     return $cats;
+  }
+}
+
+function open_shop_is_json( $string ){
+    return is_string( $string ) && is_array( json_decode( $string, true ) ) ? true : false;
+}
+
 /*********************/
 // Menu 
 /*********************/
@@ -104,16 +120,20 @@ if ( ! function_exists( 'open_shop_check_is_ie' ) ) :
 	 *
 	 * @return true | false boolean
 	 */
-	function open_shop_check_is_ie() {
+function open_shop_check_is_ie() {
 
-		$is_ie = false;
+                $is_ie = false;
 
-		$ua = htmlentities( $_SERVER['HTTP_USER_AGENT'], ENT_QUOTES, 'UTF-8' );
-		if ( strpos( $ua, 'Trident/7.0' ) !== false ) {
-			$is_ie = true;
-		}
+                $ua = '';
+                if ( isset( $_SERVER['HTTP_USER_AGENT'] ) ) {
+                        $ua = htmlentities( $_SERVER['HTTP_USER_AGENT'], ENT_QUOTES, 'UTF-8' );
+                }
 
-		return apply_filters( 'open_shop_check_is_ie', $is_ie );
+                if ( strpos( $ua, 'Trident/7.0' ) !== false ) {
+                        $is_ie = true;
+                }
+
+                return apply_filters( 'open_shop_check_is_ie', $is_ie );
 	}
 
 endif;
@@ -202,12 +222,13 @@ function open_shop_add_media_query( $dimension, $custom_css ){
       case 'desktop':
       $custom_css = '@media (min-width: 769px){' . $custom_css . '}';
       break;
-      break;
       case 'tablet':
       $custom_css = '@media (max-width: 768px){' . $custom_css . '}';
       break;
       case 'mobile':
       $custom_css = '@media (max-width: 550px){' . $custom_css . '}';
+      break;
+      default:
       break;
   }
 
@@ -319,17 +340,99 @@ endif;
 $open_shop_color_scheme = get_theme_mod( 'open_shop_color_scheme','opn-light' );
         if ( $open_shop_color_scheme == 'opn-dark' ){
 
-            	 $classes[] = 'open-shop-dark';
+                 $classes[] = 'open-shop-dark';
          }
          if ( $open_shop_color_scheme == 'opn-light' ){
 
-            	 $classes[] = 'open-shop-dark';
+                 $classes[] = 'open-shop-light';
          }
-         if( shortcode_exists( 'yith_wcwl_add_to_wishlist' ) ){
+        if( shortcode_exists( 'th_compare' ) || shortcode_exists( 'yith_wcwl_add_to_wishlist' ) ){
                  $classes[] = 'open-shop-wishlist-activate';
-         } 
+         }
 
 
 return $classes;
 }
 add_filter( 'body_class', 'open_shop_body_classes' );
+
+if ( !function_exists('open_shop_get_page_classes')) {
+function open_shop_get_page_classes() {
+    $classes = '';
+    global $post;
+
+    if (!is_404() && !is_search() && is_page()) {
+        $post_id = isset($post) ? $post->ID : get_the_ID();
+        $page_post_meta_sidebar = get_post_meta($post_id, 'open_shop_disable_page_sidebar', true);
+        if ($page_post_meta_sidebar === 'on') {
+            $classes = 'no-sidebar';
+        }
+    } elseif (is_single()) {
+        $post_id = isset($post) ? $post->ID : get_the_ID();
+        $page_post_meta_sidebar = get_post_meta($post_id, 'open_shop_disable_page_sidebar', true);
+        if ($page_post_meta_sidebar === 'on') {
+            $classes = 'no-sidebar';
+        }
+    } elseif (function_exists('open_shop_is_blog') && open_shop_is_blog()) {
+        $blog_page_id = get_option('page_for_posts');
+        $page_post_meta_sidebar = get_post_meta($blog_page_id, 'open_shop_disable_page_sidebar', true);
+        if ($page_post_meta_sidebar === 'on') {
+            $classes = 'no-sidebar';
+        }
+    } elseif (class_exists('WooCommerce') && is_shop()) {
+        $shop_page_id = get_option('woocommerce_shop_page_id');
+        $page_post_meta_sidebar = get_post_meta($shop_page_id, 'open_shop_disable_page_sidebar', true);
+        if ($page_post_meta_sidebar === 'on') {
+            $classes = 'no-sidebar';
+        }
+    } elseif (class_exists('WooCommerce') && is_product()) {
+        $post_id = isset($post) ? $post->ID : get_the_ID();
+        $page_post_meta_sidebar = get_post_meta($post_id, 'open_shop_disable_page_sidebar', true);
+        if ($page_post_meta_sidebar === 'on') {
+            $classes = 'no-sidebar';
+        }
+    }
+
+    return esc_attr($classes);
+}
+}
+
+if ( !function_exists('open_shop_full_header_markup') ) {
+function open_shop_full_header_markup() { ?>
+<header class="open-shop-header">
+    <a class="skip-link screen-reader-text" href="#content"><?php _e( 'Skip to content', 'open-shop' ); ?></a>
+    <?php do_action( 'open_shop_sticky_header' ); ?> 
+        <!-- sticky header -->
+    <?php if(get_theme_mod('open_shop_above_mobile_disable')==true){
+    if (wp_is_mobile()!== true):
+             do_action( 'open_shop_top_header' );  
+            endif;
+    }elseif(get_theme_mod('open_shop_above_mobile_disable',false)==false){
+       do_action( 'open_shop_top_header' );  
+    } ?> 
+    <!-- end top-header -->
+        <?php do_action( 'open_shop_main_header' ); ?> 
+    <!-- end main-header -->
+    <?php if ( class_exists( 'WooCommerce' ) ){ do_action( 'open_shop_below_header' );} ?> 
+    <!-- end below-header -->
+  </header> <!-- end header -->
+<?php }
+add_action('open_shop_header', 'open_shop_full_header_markup');
+}
+
+if ( !function_exists('open_shop_full_footer_markup') ) {
+function open_shop_full_footer_markup() { ?>
+   <footer class="open-shop-footer">
+         <?php 
+          // top-footer 
+          do_action( 'open_shop_top_footer' ); 
+          // widget-footer
+		  		do_action( 'open_shop_widget_footer' );
+		      // below-footer
+          do_action( 'open_shop_below_footer' );  
+        ?>
+     </footer> <!-- end footer -->
+    <?php }
+
+// Hook the custom footer function into 'zita_footer'
+add_action('open_shop_footer', 'open_shop_full_footer_markup');
+}

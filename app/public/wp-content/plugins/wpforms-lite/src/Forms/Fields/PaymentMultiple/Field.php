@@ -2,12 +2,14 @@
 
 namespace WPForms\Forms\Fields\PaymentMultiple;
 
+use WPForms_Field;
+
 /**
  * Radio payment field.
  *
  * @since 1.8.2
  */
-class Field extends \WPForms_Field {
+class Field extends WPForms_Field {
 
 	/**
 	 * Primary class constructor.
@@ -18,6 +20,7 @@ class Field extends \WPForms_Field {
 
 		// Define field type information.
 		$this->name     = esc_html__( 'Multiple Items', 'wpforms-lite' );
+		$this->keywords = esc_html__( 'product, store, ecommerce, pay, payment', 'wpforms-lite' );
 		$this->type     = 'payment-multiple';
 		$this->icon     = 'fa-list-ul';
 		$this->order    = 50;
@@ -49,6 +52,10 @@ class Field extends \WPForms_Field {
 			],
 		];
 
+		$this->default_settings = [
+			'choices' => $this->defaults,
+		];
+
 		$this->hooks();
 	}
 
@@ -61,49 +68,13 @@ class Field extends \WPForms_Field {
 
 		// Customize HTML field values.
 		add_filter( 'wpforms_html_field_value', [ $this, 'field_html_value' ], 10, 4 );
+		add_filter( "wpforms_{$this->type}_field_html_value_images", [ $this, 'field_html_value_images' ], 10, 3 );
 
 		// Define additional field properties.
 		add_filter( "wpforms_field_properties_{$this->type}", [ $this, 'field_properties' ], 5, 3 );
 
 		// This field requires fieldset+legend instead of the field label.
 		add_filter( "wpforms_frontend_modern_is_field_requires_fieldset_{$this->type}", '__return_true', PHP_INT_MAX, 2 );
-	}
-
-	/**
-	 * Return images, if any, for HTML supported values.
-	 *
-	 * @since 1.8.2
-	 *
-	 * @param string $value     Field value.
-	 * @param array  $field     Field settings.
-	 * @param array  $form_data Form data and settings.
-	 * @param string $context   Value display context.
-	 *
-	 * @return string
-	 */
-	public function field_html_value( $value, $field, $form_data = [], $context = '' ) {
-
-		// Only use HTML formatting for payment multiple fields, with image
-		// choices enabled, and exclude the entry table display. Lastly,
-		// provides a filter to disable fancy display.
-		if (
-			$context !== 'entry-table' &&
-			! empty( $field['type'] ) &&
-			$field['type'] === $this->type &&
-			! empty( $field['value'] ) &&
-			! empty( $field['image'] ) &&
-			$this->filter_field_html_value_images( $context )
-		) {
-			return sprintf(
-				'<span %s><img src="%s" %s></span>%s',
-				'style="max-width:200px;display:block;margin:0 0 5px 0;"',
-				esc_url( $field['image'] ),
-				'style="max-width:100%;display:block;margin:0;"',
-				$value
-			);
-		}
-
-		return $value;
 	}
 
 	/**
@@ -117,15 +88,15 @@ class Field extends \WPForms_Field {
 	 *
 	 * @return array
 	 */
-	public function field_properties( $properties, $field, $form_data ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.MaxExceeded
+	public function field_properties( $properties, $field, $form_data ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
 
 		// Define data.
 		$form_id  = absint( $form_data['id'] );
 		$field_id = absint( $field['id'] );
 		$choices  = $field['choices'];
 
-		// Remove primary input.
-		unset( $properties['inputs']['primary'] );
+		// Remove primary input, unset for attribute for label.
+		unset( $properties['inputs']['primary'], $properties['label']['attr']['for'] );
 
 		// Set input container (ul) properties.
 		$properties['input_container'] = [
@@ -163,9 +134,9 @@ class Field extends \WPForms_Field {
 					'amount' => wpforms_format_amount( wpforms_sanitize_amount( $choice['value'] ) ),
 				],
 				'id'         => "wpforms-{$form_id}-field_{$field_id}_{$key}",
-				'icon'       => isset( $choice['icon'] ) ? $choice['icon'] : '',
-				'icon_style' => isset( $choice['icon_style'] ) ? $choice['icon_style'] : '',
-				'image'      => isset( $choice['image'] ) ? $choice['image'] : '',
+				'icon'       => $choice['icon'] ?? '',
+				'icon_style' => $choice['icon_style'] ?? '',
+				'image'      => $choice['image'] ?? '',
 				'required'   => ! empty( $field['required'] ) ? 'required' : '',
 				'default'    => isset( $choice['default'] ),
 			];
@@ -190,7 +161,7 @@ class Field extends \WPForms_Field {
 				}
 			}
 		} elseif ( ! empty( $field['choices_icons'] ) ) {
-			$properties = wpforms()->get( 'icon_choices' )->field_properties( $properties, $field );
+			$properties = wpforms()->obj( 'icon_choices' )->field_properties( $properties, $field );
 		}
 
 		// Add selected class for choices with defaults.
@@ -217,7 +188,7 @@ class Field extends \WPForms_Field {
 	 */
 	protected function get_field_populated_single_property_value( $raw_value, $input, $properties, $field ) {
 		/*
-		 * When the form is submitted we get only values (prices) from the Fallback.
+		 * When the form is submitted, we get only values (prices) from the Fallback.
 		 * As payment-multiple (radio) field doesn't support 'show_values' option -
 		 * we should transform value into label to check against using general logic in parent method.
 		 */
@@ -289,7 +260,7 @@ class Field extends \WPForms_Field {
 			[
 				'slug'    => 'show_price_after_labels',
 				'value'   => isset( $field['show_price_after_labels'] ) ? '1' : '0',
-				'desc'    => esc_html__( 'Show price after item labels', 'wpforms-lite' ),
+				'desc'    => esc_html__( 'Show Price After Item Labels', 'wpforms-lite' ),
 				'tooltip' => esc_html__( 'Check this option to show price of the item after the label.', 'wpforms-lite' ),
 			],
 			false
@@ -304,7 +275,10 @@ class Field extends \WPForms_Field {
 		// Choices Images.
 		$this->field_option( 'choices_images', $field );
 
-		// Choices Images Style (theme).
+		// Hide Choices Images.
+		$this->field_option( 'choices_images_hide', $field );
+
+		// Choice Images Style (theme).
 		$this->field_option( 'choices_images_style', $field );
 
 		// Choices Icons.
@@ -393,8 +367,11 @@ class Field extends \WPForms_Field {
 	 * @param array $field      Field settings.
 	 * @param array $deprecated Deprecated array.
 	 * @param array $form_data  Form data and settings.
+	 *
+	 * @noinspection HtmlUnknownAttribute
+	 * @noinspection HtmlUnknownTarget
 	 */
-	public function field_display( $field, $deprecated, $form_data ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
+	public function field_display( $field, $deprecated, $form_data ) {
 
 		// Define data.
 		$container = $field['properties']['input_container'];
@@ -407,10 +384,12 @@ class Field extends \WPForms_Field {
 
 			foreach ( $choices as $key => $choice ) {
 
-				$label = isset( $choice['label']['text'] ) ? $choice['label']['text'] : '';
-				/* translators: %s - Choice item number. */
-				$label  = $label !== '' ? $label : sprintf( esc_html__( 'Item %s', 'wpforms-lite' ), $key );
-				$label .= ! empty( $field['show_price_after_labels'] ) && isset( $choice['data']['amount'] ) ? ' - ' . wpforms_format_amount( wpforms_sanitize_amount( $choice['data']['amount'] ), true ) : '';
+				$label = $choice['label']['text'] ?? '';
+
+				/* translators: %s - item number. */
+				$label = $label !== '' ? $label : sprintf( esc_html__( 'Item %s', 'wpforms-lite' ), $key );
+
+				$label .= ! empty( $field['show_price_after_labels'] ) && isset( $choice['data']['amount'] ) ? $this->get_price_after_label( $choice['data']['amount'] ) : '';
 
 				printf(
 					'<li %s>',
@@ -425,14 +404,18 @@ class Field extends \WPForms_Field {
 							wpforms_html_attributes( $choice['label']['id'], $choice['label']['class'], $choice['label']['data'], $choice['label']['attr'] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						);
 
+							echo '<span class="wpforms-image-choices-image">';
+
 							if ( ! empty( $choice['image'] ) ) {
 								printf(
-									'<span class="wpforms-image-choices-image"><img src="%s" alt="%s"%s></span>',
+									'<img src="%s" alt="%s"%s>',
 									esc_url( $choice['image'] ),
 									esc_attr( $choice['label']['text'] ),
 									! empty( $choice['label']['text'] ) ? ' title="' . esc_attr( $choice['label']['text'] ) . '"' : ''
 								);
 							}
+
+							echo '</span>';
 
 							if ( $field['choices_images_style'] === 'none' ) {
 								echo '<br>';
@@ -450,9 +433,8 @@ class Field extends \WPForms_Field {
 						echo '</label>';
 
 					} elseif ( empty( $field['dynamic_choices'] ) && ! empty( $field['choices_icons'] ) ) {
-
 						// Icon Choices.
-						wpforms()->get( 'icon_choices' )->field_display( $field, $choice, 'radio', $label );
+						wpforms()->obj( 'icon_choices' )->field_display( $field, $choice, 'radio', $label );
 
 					} else {
 
@@ -478,12 +460,12 @@ class Field extends \WPForms_Field {
 	}
 
 	/**
-	 * Validate field on form submit.
+	 * Validate field on submitting the form.
 	 *
 	 * @since 1.8.2
 	 *
 	 * @param int   $field_id     Field ID.
-	 * @param array $field_submit Submitted form data.
+	 * @param mixed $field_submit Submitted field value (raw data).
 	 * @param array $form_data    Form data and settings.
 	 */
 	public function validate( $field_id, $field_submit, $form_data ) {
@@ -491,12 +473,17 @@ class Field extends \WPForms_Field {
 		// Basic required check - If field is marked as required, check for entry data.
 		if ( ! empty( $form_data['fields'][ $field_id ]['required'] ) && empty( $field_submit ) ) {
 
-			wpforms()->get( 'process' )->errors[ $form_data['id'] ][ $field_id ] = wpforms_get_required_label();
+			wpforms()->obj( 'process' )->errors[ $form_data['id'] ][ $field_id ] = wpforms_get_required_label();
 		}
 
 		// Validate that the option selected is real.
-		if ( ! empty( $field_submit ) && empty( $form_data['fields'][ $field_id ]['choices'][ $field_submit ] ) ) {
-			wpforms()->get( 'process' )->errors[ $form_data['id'] ][ $field_id ] = esc_html__( 'Invalid payment option.', 'wpforms-lite' );
+		if (
+			is_string( $field_submit ) &&
+			! empty( $field_submit )
+			&& empty( $form_data['fields'][ $field_id ]['choices'][ $field_submit ] )
+		) {
+			wpforms()->obj( 'process' )->errors[ $form_data['id'] ][ $field_id ] =
+				esc_html__( 'Invalid payment option.', 'wpforms-lite' );
 		}
 	}
 
@@ -533,7 +520,7 @@ class Field extends \WPForms_Field {
 			}
 		}
 
-		wpforms()->get( 'process' )->fields[ $field_id ] = [
+		wpforms()->obj( 'process' )->fields[ $field_id ] = [
 			'name'         => $name,
 			'value'        => $value,
 			'value_choice' => $choice_label,
@@ -545,27 +532,5 @@ class Field extends \WPForms_Field {
 			'id'           => absint( $field_id ),
 			'type'         => sanitize_key( $this->type ),
 		];
-	}
-
-	/**
-	 * Return boolean determining if field HTML values uses images.
-	 *
-	 * @since 1.8.2
-	 *
-	 * @param string $context Context of the field.
-	 *
-	 * @return bool
-	 */
-	private function filter_field_html_value_images( $context ) {
-
-		/**
-		 * Filters whether to use HTML formatting for a field with image choices enabled.
-		 *
-		 * @since 1.5.1
-		 *
-		 * @param bool   $use_html Whether to use HTML formatting.
-		 * @param string $context  Value display context.
-		 */
-		return (bool) apply_filters( "wpforms_{$this->type}_field_html_value_images", true, $context ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
 	}
 }

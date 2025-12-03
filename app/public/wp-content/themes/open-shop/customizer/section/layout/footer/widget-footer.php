@@ -70,14 +70,14 @@ $wp_customize->add_control(
 /****************/
 //doc link
 /****************/
-// $wp_customize->add_setting('open_shop_ftr_wdgt_learn_more', array(
-//     'sanitize_callback' => 'open_shop_sanitize_text',
-//     ));
-// $wp_customize->add_control(new Open_Shop_Misc_Control( $wp_customize, 'open_shop_ftr_wdgt_learn_more',
-//             array(
-//         'section'    => 'open-shop-widget-footer',
-//         'type'      => 'doc-link',
-//         'url'       => 'https://themehunk.com/docs/open-shop/#widget-footer',
-//         'description' => esc_html__( 'To know more go with this', 'open-shop' ),
-//         'priority'   =>100,
-//     )));
+$wp_customize->add_setting('open_shop_ftr_wdgt_learn_more', array(
+    'sanitize_callback' => 'open_shop_sanitize_text',
+    ));
+$wp_customize->add_control(new Open_Shop_Misc_Control( $wp_customize, 'open_shop_ftr_wdgt_learn_more',
+            array(
+        'section'    => 'open-shop-widget-footer',
+        'type'      => 'doc-link',
+        'url'       => 'https://themehunk.com/docs/open-shop/#widget-footer',
+        'description' => esc_html__( 'To know more go with this', 'open-shop' ),
+        'priority'   =>100,
+    )));

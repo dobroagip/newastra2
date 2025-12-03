@@ -3,7 +3,8 @@
 * Plugin Name: Cookies and Content Security Policy
 * Plugin URI: https://plugins.followmedarling.se/cookies-and-content-security-policy/
 * Description: Block cookies and unwanted external content by setting Content Security Policy. A modal will be shown on the front end to let the visitor choose what kind of resources to accept.
-* Version: 2.17
+* Short Description: Be fully GDPR and CCPA compliant through Content Security Policy. Blocks cookies and unwanted external content.
+* Version: 2.33
 * Author: Jonk @ Follow me Darling
 * Author URI: https://plugins.followmedarling.se/
 * Domain Path: /languages
@@ -40,6 +41,7 @@ function cacsp_check_activated() {
 
 if ( !is_admin() && !get_cacsp_options( 'cacsp_option_only_csp' ) ) {
 	add_action( 'wp_enqueue_scripts', 'enqueue_cacsp_front', 10 );
+	add_action( 'login_enqueue_scripts', 'enqueue_cacsp_front', 10 );
 	function enqueue_cacsp_front() {
 		if ( cacsp_option_actived() ) {
 			if ( !get_cacsp_options( 'cacsp_option_own_style' ) ) {
@@ -72,12 +74,28 @@ if ( !is_admin() && !get_cacsp_options( 'cacsp_option_only_csp' ) ) {
 					cacsp_get_plugin_version(), 
 					true 
 				);
+				wp_localize_script( 
+					'cookies-and-content-security-policy', 
+					'cacsp_ajax_object', 
+					array( 
+						'ajax_url' => admin_url( 'admin-ajax.php' ),
+						'nonce' => wp_create_nonce( 'cacsp_insert' ),
+					) 
+				);
 				if ( !get_cacsp_options( 'cacsp_option_only_csp' ) && get_cacsp_options( 'cacsp_option_disable_content_not_allowed_message', false, '0' ) == "0" ) {
+					$blog_id = '';
+					if ( is_multisite() ) {
+						$cacsp_site_id = get_main_site_id();
+						$cacsp_option_use = get_blog_option( $cacsp_site_id, 'cacsp_option_use' );
+						if ( $cacsp_option_use == 'default' ) {
+							$blog_id = '-blog-id-' . get_current_blog_id();
+						}
+					}
 					wp_enqueue_script( 
 						'cookies-and-content-security-policy-error-message', 
-						plugins_url( 'js/cookies-and-content-security-policy-error-message.php', __FILE__ ),
+						wp_get_upload_dir()['baseurl'] . '/cookies-and-content-security-policy-error-message' . $blog_id . '.js',
 						array( 'jquery', 'cookies-and-content-security-policy' ), 
-						cacsp_get_plugin_version() . '&rnd=' . md5( uniqid( rand(), true) ), 
+						cacsp_get_plugin_version() . '&mod=' . cacsp_get_asset_last_modified_time( cacsp_get_error_message_js_dir() . '/cookies-and-content-security-policy-error-message' . $blog_id . '.js' ), 
 						true 
 					);
 				}
@@ -90,12 +108,15 @@ if ( !is_admin() && !get_cacsp_options( 'cacsp_option_only_csp' ) ) {
 					'cacspWpEngineCompatibilityMode' => get_cacsp_options( 'cacsp_option_wpengine_compatibility_mode', false, '' ),
 					'cacspTimeout' => get_cacsp_options( 'cacsp_option_settings_timeout', false, '1000' ),
 					'cacspOptionDisableContentNotAllowedMessage' => get_cacsp_options( 'cacsp_option_disable_content_not_allowed_message', false, '0' ),
+					'cacspOptionGoogleConsentMode' => get_cacsp_options( 'cacsp_option_google_consent_mode', false, '0' ),
+					'cacspOptionSaveConsent' => get_cacsp_options( 'cacsp_option_settings_save_consent', false, '0' ),
 				);
 				wp_localize_script('cookies-and-content-security-policy', 'cacspMessages', $array);
 			}
 		}
 	}
 	add_action('wp_head', 'cacsp_options_settings_colors', 12);
+	add_action('login_head', 'cacsp_options_settings_colors', 12);
 	function cacsp_options_settings_colors() {
 		if ( cacsp_option_actived() ) {
 			$cacsp_option_color_backdrop = get_cacsp_options( 'cacsp_option_color_backdrop' );
@@ -277,6 +298,7 @@ if ( !is_admin() && !get_cacsp_options( 'cacsp_option_only_csp' ) ) {
 }
 
 add_filter( 'body_class', 'body_class_cacsp_front' );
+add_filter( 'login_body_class', 'body_class_cacsp_front' );
 function body_class_cacsp_front( $classes ) {
 	global $post;
 	if ( isset( $post ) ) {
@@ -324,3 +346,5 @@ include_once( $cookies_and_cacsp_dir . 'inc/modal-cacsp.php' );
 include_once( $cookies_and_cacsp_dir . 'inc/plugin-compability.php' );
 
 include_once( $cookies_and_cacsp_dir . 'inc/network.php' );
+
+include_once( $cookies_and_cacsp_dir . 'inc/update.php' );

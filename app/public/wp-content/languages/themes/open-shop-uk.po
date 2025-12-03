@@ -1,0 +1,1866 @@
+# Translation of Themes - Open Shop in Ukrainian
+# This file is distributed under the same license as the Themes - Open Shop package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2024-12-09 11:42:08+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.0.1\n"
+"Language: uk_UA\n"
+"Project-Id-Version: Themes - Open Shop\n"
+
+#. Description of the theme
+#: style.css
+#, gp-priority: high
+msgid "Open shop is a fast and responsive shopping WordPress theme with deeply integration of Woocommerce plugin. Best suited for furniture, grocery, clothing, electronic, food, home appliances site, gadget store, jewellery shop, fashion shop and decorative stores , you can create any type of ecommerce website by using it. It is also RTL ready. It contains multiple widgets options and layouts, Some highlighted features are Advance product search, Multiple Hero slider layouts, Product carousel , Product carousel with tabbed category filter, Woo Category slider, Product list layout, Top header with three layouts, Ribbon section, Call to Action section, About Us widget, Blog post widget slider, Footer bottom with three layouts. Open shop is best theme for your next website, check it demos: https://themehunk.com/wp-themes/open-shop/"
+msgstr "Open shop — це швидка та адаптивна тема WordPress для покупок із глибокою інтеграцією плагіна Woocommerce. Найкраще підходить для магазинів меблів, продуктів, одягу, електроніки, продуктів харчування, побутової техніки, магазинів гаджетів, ювелірних магазинів, магазинів модного одягу та декоративних магазинів, за допомогою якого ви можете створити будь-який тип веб-сайту електронної комерції. Він також готовий до RTL. Він містить кілька варіантів віджетів і макетів. Деякі виділені функції: розширений пошук продукту, макети повзунка кількох героїв, карусель продуктів, карусель продуктів із фільтром категорій із вкладками, повзунок категорії Woo, макет списку продуктів, верхній колонтитул із трьома макетами, розділ стрічки, виклик до Розділ «Дія», віджет «Про нас», повзунок віджета для публікації блогу, нижній колонтитул із трьома макетами. Відкритий магазин – найкраща тема для вашого наступного веб-сайту, перегляньте її демо: https://themehunk.com/wp-themes/open-shop/"
+
+#. Theme Name of the theme
+#: style.css lib/th-option/free-pro.php:7 lib/th-option/th-option.php:14
+#, gp-priority: high
+msgid "Open Shop"
+msgstr "Open Shop"
+
+#: customizer/section/layout/header/main-header.php:210
+msgid "Sticky Header (Pro)"
+msgstr "Прикріплений хедер (Pro)"
+
+#: customizer/section/layout/header/main-header.php:62
+msgid "Choose Categories To Show"
+msgstr "Виберіть категорії для показу"
+
+#: customizer/section/layout/header/main-header.php:48
+msgid "Category Text"
+msgstr "Текст категорії"
+
+#: customizer/section/layout/header/above-header.php:68
+#: customizer/section/layout/header/above-header.php:153
+msgid "Social Media (Pro)"
+msgstr "Соцмережи (Pro)"
+
+#: customizer/section/layout/header/above-header.php:66
+#: customizer/section/layout/header/above-header.php:151
+msgid "Menu (Pro)"
+msgstr "Меню (Pro)"
+
+#: customizer/section/layout/header/above-header.php:64
+#: customizer/section/layout/header/above-header.php:149
+msgid "None (Pro)"
+msgstr "None (Pro)"
+
+#: customizer/section/layout/header/above-header.php:15
+msgid "Disable in mobile (Pro)"
+msgstr "Вимкнути в мобільному пристрої (Pro)"
+
+#: customizer/section/layout/blog/blog.php:54
+msgid "Read More Text (Pro)"
+msgstr "Текст Читати далі (Pro)"
+
+#: customizer/section/layout/blog/blog.php:34
+msgid "Excerpt Length (Pro)"
+msgstr "Довжина уривку (Pro)"
+
+#: customizer/section/layout/blog/blog.php:20
+msgid "No Content (Pro)"
+msgstr "Без вмісту (Pro)"
+
+#: customizer/section/layout/blog/blog.php:18
+msgid "Full Content (Pro)"
+msgstr "Повний вміст (Pro)"
+
+#: customizer/register-panels-and-sections.php:123
+msgid "Enable (Pro)"
+msgstr "Увімкнути (Pro)"
+
+#: lib/notification/notify.php:132
+msgid "Install"
+msgstr "Встановити"
+
+#: lib/notification/notify.php:95 lib/notification/notify.php:108
+#: lib/notification/notify.php:127 lib/notification/notify.php:129
+#: lib/notification/notify.php:132
+msgid "Go to Ready To Import website Templates "
+msgstr "Перейдіть до розділу - Готові до імпорту шаблони сайтів "
+
+#: lib/notification/notify.php:94 lib/notification/notify.php:106
+#: lib/notification/notify.php:123
+msgid "To take full advantage of all the features this theme has to offer, please install and activate the "
+msgstr "Щоб повною мірою скористатися всіма можливостями цієї теми, будь ласка, встановіть та активуйте "
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:78
+msgid "Thank You for installing  Open Shop Theme"
+msgstr "Дякуємо за встановлення теми Open Shop"
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:60
+msgid "Go to Starter Sites"
+msgstr "Перейти до стартових сайтів"
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:53
+#: lib/notification/customizer-notification/thsm-custom-section.php:56
+msgid "To take full advantage of all the features this theme has to offer, please install and activate the Hunk Companion"
+msgstr "Щоб повною мірою скористатися всіма можливостями цієї теми, будь ласка, встановіть і активуйте Hunk Companion"
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:47
+#: lib/notification/customizer-notification/thsm-custom-section.php:53
+#: lib/notification/notify.php:107 lib/notification/notify.php:129
+msgid "Activate"
+msgstr "Активувати"
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:47
+msgid "To take full advantage of all the features this theme has to offer, please install and activate the TH Shop Mania Pro"
+msgstr "Щоб повною мірою скористатися всіма можливостями цієї теми, будь ласка, встановіть і активуйте TH Shop Mania Pro"
+
+#: lib/th-option/sidebar.php:16
+msgid "View More Demo"
+msgstr "Переглянути більше демо"
+
+#: lib/th-option/sidebar.php:9
+msgid "Upgrade To Pro"
+msgstr "Оновитися до Pro"
+
+#: lib/th-option/need-help.php:16
+msgid " Click to Tweet"
+msgstr " Натисніть, щоб зробити твіт"
+
+#: lib/th-option/need-help.php:11
+msgid "Love using this theme? Spread the word and let the world know you’ve crafted an awesome website for your store! Share your experience and showcase your stunning online presence to inspire others."
+msgstr "Подобається використовувати цю тему? Розкажіть про це і нехай світ дізнається, що ви створили чудовий сайт для свого магазину! Поділіться своїм досвідом і продемонструйте свою приголомшливу онлайн-присутність, щоб надихнути інших."
+
+#: lib/th-option/need-help.php:10
+msgid "Share"
+msgstr "Поділитися"
+
+#: functions.php:129
+msgid "Vayu blocks For Gutenberg"
+msgstr "Vayu блоки для Gutenberg"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Великий"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Cередній"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Маленький"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra Large"
+msgstr "Дуже великий"
+
+#: lib/th-option/th-option.php:146
+msgid "View Details"
+msgstr "Переглянути подробиці"
+
+#: inc/woocommerce/woo-function.php:250
+msgid "Compare"
+msgstr "Порівняти"
+
+#: inc/header-function.php:618
+msgid "Add Cart"
+msgstr "Додати кошик"
+
+#: lib/th-option/sidebar.php:15
+msgid "Upgrading to Open Shop Premium you will unlock a dozen of unique features that will take your website to the next level. See in the  Comparison table for more details."
+msgstr "Оновившись до Open Store Premium, ви розблокуєте десяток унікальних функцій, які виведуть ваш веб-сайт на новий рівень. Додаткову інформацію дивіться в порівняльній таблиці."
+
+#: lib/th-option/sidebar.php:14
+msgid "Why Upgrade?"
+msgstr "Навіщо оновлювати?"
+
+#: lib/th-option/sidebar.php:8
+msgid "If you like the free version of this theme, you will LOVE the full version of Open Shop which includes numerous  Advanced features, Custom Sections, Section Ordering and more useful options to customize your website."
+msgstr "Якщо вам подобається безкоштовна версія цієї теми, ви закохаєтесь у повну версію Open Shop, яка включає численні розширені функції, користувацькі розділи, упорядкування розділів та інші корисні параметри для налаштування вашого веб-сайту."
+
+#: lib/th-option/sidebar.php:4
+msgid "Open Shop Premium Theme"
+msgstr "Тема Open Shop Premium"
+
+#: inc/footer-function.php:350
+msgid "Designed by"
+msgstr "Розроблено за участю"
+
+#: functions.php:140
+msgid "Th All In One Woo Cart"
+msgstr "Th All In One Woo Cart"
+
+#: customizer/pro-button/class-customize.php:87
+msgid "View Docs"
+msgstr "Переглянути документацію"
+
+#: customizer/pro-button/class-customize.php:86
+msgid "View Documentation"
+msgstr "Переглянути документацію"
+
+#: customizer/pro-button/class-customize.php:75
+msgid "Go Pro"
+msgstr "Перейти на Pro"
+
+#: customizer/pro-button/class-customize.php:74
+msgid "Unlock Pro Features"
+msgstr "Розблокувати функції Pro"
+
+#: functions.php:146
+msgid "Th Product Compare"
+msgstr "Th Product Compare"
+
+#: lib/th-option/welcome.php:72
+msgid "Footer Section"
+msgstr "Розділ підвалу"
+
+#: lib/th-option/welcome.php:34
+msgid "Go to Doc"
+msgstr "Перейти до документації"
+
+#: lib/th-option/welcome.php:11
+msgid "Now go to Settings > Reading > Your homepage displays > A static page (select below) and set that page as your homepage."
+msgstr "Тепер перейдіть до Налаштування > Читання > Відображення вашої домашньої сторінки > Статична сторінка (виберіть нижче) і встановіть цю сторінку як свою домашню сторінку."
+
+#: lib/th-option/welcome.php:10
+msgid "Go to Wp Dashboard > Pages > Add New > Create a Page using “Home Page Template” available in Page attribute."
+msgstr "Перейдіть до WP Майстерня > Сторінки > Додати нову > Створити сторінку за допомогою «Шаблону домашньої сторінки» доступного в атрибуті сторінки."
+
+#: lib/th-option/welcome.php:9
+msgid "To set up the HomePage in Open Shop theme, Just follow the below given Instructions."
+msgstr "Щоб налаштувати тему домашньої сторінки в Open Shop, просто дотримуйтесь наведених нижче інструкцій."
+
+#: lib/th-option/welcome.php:5
+msgid "We highly Recommend to install Hunk Companion plugin to get all customization options in Open Shop theme. Also install recommended plugins available in recommended tab."
+msgstr "Ми дуже рекомендуємо встановити плагін Hunk Companion, щоб отримати всі параметри налаштування в темі Open Shop . Також встановіть рекомендовані плагіни, доступні на вкладці \"Рекомендовані\"."
+
+#: lib/th-option/welcome.php:4
+msgid "1. Install Recommended Plugins"
+msgstr "1. Встановіть рекомендовані плагіни"
+
+#: lib/th-option/th-option.php:46
+msgid "Welcome To %1s Theme"
+msgstr "Ласкаво просимо до теми %1s"
+
+#: lib/th-option/tab-html.php:37
+msgid "Get Child Theme"
+msgstr "Отримати дочірню тему"
+
+#: lib/th-option/tab-html.php:36
+msgid "Demo Import"
+msgstr "Імпорт демо"
+
+#: lib/th-option/sidebar.php:31
+msgid "Have a question, we are happy to help! Get in touch with our support team."
+msgstr "Є питання, ми раді допомогти! Зв’яжіться з нашою командою підтримки."
+
+#: lib/th-option/get-child-theme.php:6
+msgid "That's why we recommended to use child theme to make your site  update proof."
+msgstr "Саме тому ми рекомендуємо використовувати дочірню тему, щоб зробити ваш сайт стійким до оновлень."
+
+#: lib/th-option/get-child-theme.php:5
+msgid "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization."
+msgstr "Дочірня тема успадковує стиль і функціональність батьківської теми, ви можете легко оновити батьківську тему, не втрачаючи її налаштування."
+
+#: lib/th-option/free-pro.php:269
+msgid "Pro Theme"
+msgstr "Тема Pro"
+
+#: lib/th-option/free-pro.php:205
+msgid "Single Product Carousel"
+msgstr "Карусель окремого товару"
+
+#: lib/th-option/child-notify.php:63 lib/th-option/get-child-theme.php:7
+msgid "Get Child Theme Now"
+msgstr "Отримайте дочірню тему зараз"
+
+#: lib/th-option/child-notify.php:62
+msgid "Child theme inherit the style and functionality of parent theme, you can easily update the parent theme without losing its Customization. That's why we highly recommend you to use Child theme to make your site update proof."
+msgstr "Дочірня тема успадковує стиль і функціональність батьківської теми, ви можете легко оновити батьківську тему, не втрачаючи її налаштування. Ось чому ми настійно рекомендуємо вам використовувати дочірню тему, щоб захистити ваш сайт від оновлення."
+
+#: functions.php:123
+msgid "Hunk Companion (Highly Recommended)"
+msgstr "Hunk Companion (настійно рекомендуємо)"
+
+#: lib/th-option/welcome.php:16
+msgid "Home Page Activated"
+msgstr "Домашня сторінка активована"
+
+#: lib/th-option/sidebar.php:7
+msgid "Pre-made premium templates"
+msgstr "Попередньо створені преміум-шаблони"
+
+#: lib/th-option/need-help.php:25
+msgid "Create Child Theme"
+msgstr "Створіть дочірню тему"
+
+#: lib/th-option/welcome.php:69
+msgid "Shop Page Options"
+msgstr "Параметри сторінки магазину"
+
+#: lib/th-option/welcome.php:66
+msgid "Header Options"
+msgstr "Параметри хедеру"
+
+#: lib/th-option/welcome.php:59
+msgid "Upload Logo"
+msgstr "Завантажити логотип"
+
+#: lib/th-option/welcome.php:55
+msgid "4. Customizer Links"
+msgstr "4. Налаштуйте посилання"
+
+#: lib/th-option/welcome.php:49
+msgid "Start Customize"
+msgstr "Почати налаштування"
+
+#: lib/th-option/welcome.php:47
+msgid "Open Shop theme support live customizer for home page set up. Everything visible at home page can be changed through customize panel"
+msgstr "Тема Open Shop підтримує налаштування домашньої сторінки в режимі реального часу. Все, що відображається на домашній сторінці, можна змінити за допомогою панелі налаштування"
+
+#: lib/th-option/welcome.php:46
+msgid "3. Customize Your Website"
+msgstr "3. Налаштуйте свій веб-сайт"
+
+#: lib/th-option/welcome.php:21
+msgid "Set Home Page"
+msgstr "Встановити домашню сторінку"
+
+#: lib/th-option/welcome.php:8
+msgid "2. Setup Home Page"
+msgstr "2. Налаштуйте домашню сторінку"
+
+#: lib/th-option/th-option.php:175
+msgid "Activated"
+msgstr "Активовано"
+
+#: lib/th-option/th-option.php:72
+msgid "Home Page"
+msgstr "Домашня сторінка"
+
+#: lib/th-option/tab-html.php:79
+msgid "Import Demo"
+msgstr "Імпорт демонстрації"
+
+#: lib/th-option/tab-html.php:78
+msgid "You need to Install required plugins like- Hunk Companion, WooCommerce and One click demo import plugin. After installing required plugins import button will activate."
+msgstr "Вам потрібно встановити необхідні плагіни, такі як Hunk Companion, WooCommerce та демонстраційний плагін імпорту в один клік. Після встановлення необхідних плагінів активується кнопка імпорту."
+
+#: lib/th-option/tab-html.php:76
+msgid "Click Here To Import Demo Content"
+msgstr "Натисніть щоб імпортувати демо вміст"
+
+#: lib/th-option/tab-html.php:39
+msgid "Help"
+msgstr "Допомога"
+
+#: lib/th-option/tab-html.php:38
+msgid "Free Vs Pro"
+msgstr "Free проти Pro"
+
+#: lib/th-option/tab-html.php:35
+msgid "Recommended Plugin"
+msgstr "Рекомендований плагін"
+
+#: lib/th-option/tab-html.php:30
+msgid "FREE THEME"
+msgstr "БЕЗКОШТОВНА ТЕМА"
+
+#: lib/th-option/sidebar.php:24
+msgid "Submit review"
+msgstr "Надіслати відгук"
+
+#: lib/th-option/sidebar.php:23
+msgid "We would love to hear your feedback."
+msgstr "Ми хотіли б почути ваш відгук."
+
+#: lib/th-option/sidebar.php:22
+msgid "Leave us a review"
+msgstr "Залишите нам відгук"
+
+#: lib/th-option/need-help.php:34
+msgid " Go to docs"
+msgstr " Перейти до документації"
+
+#: lib/th-option/need-help.php:32
+msgid "Documentation"
+msgstr "Документація"
+
+#: lib/th-option/need-help.php:22
+msgid "Before modifying theme core files. You should create child theme to make those changes update proof. Please follow this link to create child theme."
+msgstr "Перш ніж змінювати основні файли теми. Вам слід створити дочірню тему, щоб ці зміни були захищені від оновлення. Будь ласка, перейдіть за цим посиланням, щоб створити дочірню тему."
+
+#: lib/th-option/need-help.php:21
+msgid "Create a child theme"
+msgstr "Створіть дочірню тему"
+
+#: lib/th-option/need-help.php:5
+msgid "Need help ?"
+msgstr "Потрібна допомога ?"
+
+#: lib/th-option/need-help.php:3
+msgid "If you need any help you can contact to our support team"
+msgstr "Якщо вам потрібна допомога, ви можете звернутися до нашої служби підтримки"
+
+#: lib/th-option/need-help.php:2
+msgid "Contact Support"
+msgstr "Зв'язатися з підтримкою"
+
+#: lib/th-option/free-pro.php:273
+msgid "Get Open Shop Pro Now"
+msgstr "Отримайте Open Shop Pro зараз"
+
+#: lib/th-option/free-pro.php:272
+msgid "Access to all Pro features"
+msgstr "Доступ до всіх функцій Pro"
+
+#: lib/th-option/free-pro.php:259
+msgid "Single Product Slider Widget"
+msgstr "Віджет слайдера окремого товара"
+
+#: lib/th-option/free-pro.php:248
+msgid "Single Category Slider Widget"
+msgstr "Віджет слайдера окремої категорії"
+
+#: lib/th-option/free-pro.php:237
+msgid "Product Slider Widget"
+msgstr "Віджет слайдера товара"
+
+#: lib/th-option/free-pro.php:226
+msgid "Product List Slider Widget"
+msgstr "Віджет слайдера переліка товара"
+
+#: lib/th-option/free-pro.php:185 lib/th-option/free-pro.php:216
+msgid "Brand Section"
+msgstr "Розділ бренду"
+
+#: lib/th-option/free-pro.php:174
+msgid "Big Featured Product Section"
+msgstr "Великий розділ вибраних товарів"
+
+#: lib/th-option/free-pro.php:152
+msgid "Exclude Category"
+msgstr "Виключити категорію"
+
+#: lib/th-option/free-pro.php:138
+msgid "(Priority)"
+msgstr "(пріоритет)"
+
+#: lib/th-option/free-pro.php:131 lib/th-option/sidebar.php:30
+msgid "Support"
+msgstr "Підтримка"
+
+#: lib/th-option/free-pro.php:115
+msgid "Product List Carousel Section"
+msgstr "Розділ каруселі переліку товарів"
+
+#: lib/th-option/free-pro.php:107
+msgid "(Three Layouts)"
+msgstr "(три компонування)"
+
+#: lib/th-option/free-pro.php:104
+msgid "(One Layouts)"
+msgstr "(одне компонування)"
+
+#: lib/th-option/free-pro.php:100
+msgid "Woo Category Section"
+msgstr "Розділ категорії WooCommerce"
+
+#: lib/th-option/free-pro.php:87
+msgid "Tabbed Product Carousel Section"
+msgstr "Розділ каруселі товарів з вкладками"
+
+#: lib/th-option/free-pro.php:75
+msgid "Ribbon Section"
+msgstr "Розділ стрічки"
+
+#: lib/th-option/free-pro.php:68
+msgid "(Five Layouts)"
+msgstr "(п'ять компонуваннь)"
+
+#: lib/th-option/free-pro.php:67
+msgid "(Two Layouts)"
+msgstr "(два компонування)"
+
+#: lib/th-option/free-pro.php:64
+msgid "Top Slider Section"
+msgstr "Розділ верхнього слайдера"
+
+#: lib/th-option/free-pro.php:57
+msgid "(Advanced)"
+msgstr "(розширений)"
+
+#: lib/th-option/free-pro.php:56 lib/th-option/free-pro.php:135
+msgid "(Basic)"
+msgstr "(базовий)"
+
+#: lib/th-option/free-pro.php:53
+msgid "Full Color & Background Control"
+msgstr "Повний контроль кольорів і фону"
+
+#: lib/th-option/free-pro.php:40
+msgid "Footer Layout"
+msgstr "Компонування підвалу"
+
+#: lib/th-option/free-pro.php:29
+msgid "(Multiple Possibilities)"
+msgstr "(кілька можливостей)"
+
+#: lib/th-option/free-pro.php:28
+msgid "(One layout)"
+msgstr "(одне компонування)"
+
+#: lib/th-option/free-pro.php:14
+msgid "Section Hide Option"
+msgstr "Опція приховати розділ"
+
+#: lib/th-option/free-pro.php:8
+msgid "Open Shop Pro"
+msgstr "Open Shop Pro"
+
+#: lib/th-option/free-pro.php:6
+msgid "Features"
+msgstr "Функції"
+
+#: inc/header-function.php:578
+msgid "Please Install \"th advance product search\" Plugin"
+msgstr "Встановіть плагін \"Advance WordPress Search Plugin\""
+
+#: functions.php:134
+msgid "TH Advance Product Search"
+msgstr "TH Advance Product Search"
+
+#: functions.php:158
+msgid "TH Variation Swatches"
+msgstr "TH Variation Swatches"
+
+#: lib/th-option/need-help.php:33
+msgid "Our WordPress Theme is well documented, you can go with our documentation and learn to customize Open Shop."
+msgstr "Наша тема WordPress добре задокументована, ви можете скористатися нашою документацією та навчитися налаштовувати Open Shop."
+
+#: inc/woocommerce/woo-function.php:265
+msgid "Added"
+msgstr "Додано"
+
+#: inc/woocommerce/woo-function.php:265
+msgid "Already"
+msgstr "Вже"
+
+#: inc/woocommerce/woo-function.php:265
+msgid "wishlist"
+msgstr "перелік бажань"
+
+#: functions.php:186
+msgid "Megamenu plugin from Themehunk."
+msgstr "Плагін Megamenu від ThemeHunk."
+
+#: customizer/register-panels-and-sections.php:112
+msgid "RTL"
+msgstr "RTL (справа наліво)"
+
+#: inc/woocommerce/woo-function.php:22
+msgid "<span class=\"count-item\">%d <span class=\"item\">"
+msgid_plural "<span class=\"count-item\">%d <span class=\"item\">"
+msgstr[0] "<span class=\"count-item\">%d <span class=\"item\">"
+msgstr[1] "<span class=\"count-item\">%d <span class=\"item\">"
+msgstr[2] "<span class=\"count-item\">%d <span class=\"item\">"
+
+#: inc/woocommerce/woo-function.php:22 inc/woocommerce/woocommerce-ajax.php:26
+msgid "items"
+msgstr "елементи"
+
+#: inc/woocommerce/woo-function.php:22
+msgid "item"
+msgstr "елемент"
+
+#: inc/woocommerce/woocommerce-ajax.php:26
+msgid "<span class=\"count-item\">%d <span class=\"item\">item</span></span>"
+msgid_plural "<span class=\"count-item\">%d <span class=\"item\">"
+msgstr[0] "<span class=\"count-item\">%d <span class=\"item\">елемент</span></span>"
+msgstr[1] "<span class=\"count-item\">%d <span class=\"item\">елемента</span></span>"
+msgstr[2] "<span class=\"count-item\">%d <span class=\"item\">елементів</span></span>"
+
+#: customizer/section/woo/shop.php:15
+msgid "List"
+msgstr "Перелік"
+
+#: customizer/section/woo/shop.php:14
+msgid "Grid"
+msgstr "Сітка"
+
+#: customizer/section/woo/shop.php:10
+msgid "(Select layout to display products at shop page.)"
+msgstr "(виберіть компонування для відображення товарів на сторінці магазину)"
+
+#: customizer/section/woo/shop.php:9
+msgid "Display Product View"
+msgstr "Відображення перегляду товару"
+
+#: customizer/section/layout/social-icon/social-icon.php:130
+msgid "Skype URL"
+msgstr "URL Skype"
+
+#: functions.php:164
+msgid "WP Popup Builder – Popup Forms & Newsletter"
+msgstr "WP Popup Builder – Popup Forms & Newsletter"
+
+#: template-parts/content-none.php:44
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr "Схоже, ми не можемо знайти те, що ви шукали. Можливо, пошук може допомогти."
+
+#: template-parts/content-none.php:38
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgstr "Вибачте, але ніщо не відповідає вашим пошуковим термінам. Спробуйте ще раз із різними ключовими словами."
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:25
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr "Готові опублікувати свій перший запис? <a href=\"%1$s\">Почніть звідси</a>."
+
+#: template-parts/content-none.php:14
+msgid "Nothing Found"
+msgstr "Нічого не знайдено"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/content-page.php:29
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr "Редагувати <span class=\"screen-reader-text\">%s</span>"
+
+#: template-parts/content-page.php:17 template-parts/content-single.php:46
+msgid "Pages:"
+msgstr "Сторінки:"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/content-single.php:35
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr "Продовжити читання<span class=\"screen-reader-text\"> \"%s\"</span>"
+
+#: template-parts/author-bio.php:18
+msgid "Written by"
+msgstr "Автор"
+
+#: functions.php:307
+msgid "Footer Widget Area %d"
+msgstr "Область віджетів %d футеру"
+
+#: functions.php:297
+msgid "Footer Below Third Widget"
+msgstr "Підвал нижче третього віджета"
+
+#: functions.php:288
+msgid "Footer Below Second Widget"
+msgstr "Підвал нижче другого віджета"
+
+#: functions.php:279
+msgid "Footer Below First Widget"
+msgstr "Підвал нижче першого віджета"
+
+#: functions.php:270
+msgid "Footer Top Third Widget"
+msgstr "Верхній третій віджет підвалу"
+
+#: functions.php:261
+msgid "Footer Top Second Widget"
+msgstr "Верхній другий віджет підвалу"
+
+#: functions.php:254 functions.php:263 functions.php:272 functions.php:281
+#: functions.php:290 functions.php:299
+msgid "Add widgets here to appear in top footer."
+msgstr "Додайте віджети сюди, щоб вони відображалися у верхній частині підвалу."
+
+#: functions.php:252
+msgid "Footer Top First Widget"
+msgstr "Верхній перший віджет підвалу"
+
+#: functions.php:245
+msgid "Add widgets here to appear in main header."
+msgstr "Додайте віджети сюди, щоб вони з’явились у головному заголовку."
+
+#: functions.php:243
+msgid "Main Header Widget"
+msgstr "Віджет головного заголовка"
+
+#: functions.php:233
+msgid "Above Header Third Widget"
+msgstr "Третій віджет над хедером"
+
+#: functions.php:224
+msgid "Above Header Second Widget"
+msgstr "Над заголовком другий віджет"
+
+#: functions.php:217 functions.php:226 functions.php:235
+msgid "Add widgets here to appear in top header."
+msgstr "Додайте віджети сюди, щоб вони відображалися у верхньому заголовку."
+
+#: functions.php:215
+msgid "Above Header First Widget"
+msgstr "Над заголовком перший віджет"
+
+#: functions.php:208
+msgid "Add widgets here to appear in your primary sidebar."
+msgstr "Додайте віджети сюди, щоб вони відображалися на вашій основній бічній колонці."
+
+#: functions.php:206
+msgid "Primary Sidebar"
+msgstr "Основна бічна колонка"
+
+#: functions.php:152
+msgid "Lead Form Builder"
+msgstr "Lead Form Builder"
+
+#: functions.php:175
+msgid "Hunk Companion"
+msgstr "Hunk Companion"
+
+#. Template Name of the theme
+msgid "Homepage Template"
+msgstr "Шаблон домашньої сторінки"
+
+#: lib/breadcrumbs/breadcrumbs.php:792
+msgctxt "weekly archives date format"
+msgid "W"
+msgstr "W"
+
+#: lib/breadcrumbs/breadcrumbs.php:764 lib/breadcrumbs/breadcrumbs.php:1194
+msgctxt "daily archives date format"
+msgid "j"
+msgstr "j"
+
+#: lib/breadcrumbs/breadcrumbs.php:763 lib/breadcrumbs/breadcrumbs.php:819
+#: lib/breadcrumbs/breadcrumbs.php:1190
+msgctxt "monthly archives date format"
+msgid "F"
+msgstr "F"
+
+#: lib/breadcrumbs/breadcrumbs.php:762 lib/breadcrumbs/breadcrumbs.php:791
+#: lib/breadcrumbs/breadcrumbs.php:818 lib/breadcrumbs/breadcrumbs.php:845
+#: lib/breadcrumbs/breadcrumbs.php:1186
+msgctxt "yearly archives date format"
+msgid "Y"
+msgstr "Y"
+
+#: lib/breadcrumbs/breadcrumbs.php:746
+msgctxt "hour archives time format"
+msgid "g a"
+msgstr "H"
+
+#: lib/breadcrumbs/breadcrumbs.php:729
+msgctxt "minute archives time format"
+msgid "i"
+msgstr "i"
+
+#: lib/breadcrumbs/breadcrumbs.php:712
+msgctxt "minute and hour archives time format"
+msgid "g:i a"
+msgstr "H:i"
+
+#. Translators: Weekly archive title. %s is the week date format.
+#: lib/breadcrumbs/breadcrumbs.php:260
+msgid "Week %s"
+msgstr "Тиждень %s"
+
+#. Translators: Minute archive title. %s is the minute time format.
+#: lib/breadcrumbs/breadcrumbs.php:258
+msgid "Minute %s"
+msgstr "Хвилина %s"
+
+#. Translators: %s is the page number.
+#: lib/breadcrumbs/breadcrumbs.php:256
+msgid "Page %s"
+msgstr "Сторінка %s"
+
+#. Translators: %s is the search query. The HTML entities are opening and
+#. closing curly quotes.
+#: lib/breadcrumbs/breadcrumbs.php:254
+msgid "Search results for &#8220;%s&#8221;"
+msgstr "Результати пошуку для &#8220;%s&#8221;"
+
+#: lib/breadcrumbs/breadcrumbs.php:252
+msgid "Archives"
+msgstr "Архіви"
+
+#: lib/breadcrumbs/breadcrumbs.php:251
+msgid "404 Not Found"
+msgstr "Не знайдено 404"
+
+#: lib/breadcrumbs/breadcrumbs.php:250
+msgid "Home"
+msgstr "Домашня"
+
+#: lib/breadcrumbs/breadcrumbs.php:249
+msgctxt "breadcrumbs aria label"
+msgid "Breadcrumbs"
+msgstr "Навігаційні стежки"
+
+#: lib/breadcrumbs/breadcrumbs.php:248
+msgid "Browse:"
+msgstr "Оглядати:"
+
+#: lib/page-meta-box/open-page-meta-box.php:142
+msgid "Disable Sidebar"
+msgstr "Вимкнути бічну колонку"
+
+#: lib/page-meta-box/open-page-meta-box.php:133
+msgid "Dynamic Sidebar"
+msgstr "Динамічна бічна колонка"
+
+#: lib/notification/notify.php:93 lib/notification/notify.php:105
+#: lib/notification/notify.php:122
+msgid "Thank you for installing %1$s - Version %2$s"
+msgstr "Дякуємо за встановлення %1$s - Версію %2$s"
+
+#: lib/th-option/th-option.php:132
+msgid "Plugin Successfully Activated"
+msgstr "Плагін успішно активовано"
+
+#: lib/th-option/th-option.php:111
+msgid "No plugin specified"
+msgstr "Плагін не вказано"
+
+#: lib/th-option/th-option.php:202
+msgid "Activate Now"
+msgstr "Активувати зараз"
+
+#: lib/notification/customizer-notification/thsm-custom-section.php:56
+#: lib/th-option/th-option.php:180
+msgid "Install Now"
+msgstr "Встановити зараз"
+
+#: lib/th-option/sidebar.php:32
+msgid "Submit a Ticket"
+msgstr "Відправити запит"
+
+#: lib/th-option/tab-html.php:34
+msgid "Welcome"
+msgstr "Ласкаво просимо"
+
+#: lib/th-option/th-option.php:13
+msgid "Open Shop Options"
+msgstr "Параметри Open Shop"
+
+#: inc/woocommerce/woo-function.php:400
+msgid "No categories"
+msgstr "Без категорії"
+
+#: inc/woocommerce/woo-function.php:22
+msgid "View your shopping cart"
+msgstr "Переглянути свій кошик"
+
+#: inc/woocommerce/woo-core.php:440 inc/woocommerce/woo-core.php:444
+msgid "List View"
+msgstr "Перегляд списком"
+
+#: inc/woocommerce/woo-core.php:438 inc/woocommerce/woo-core.php:442
+msgid "Grid View"
+msgstr "У вигляді сітки"
+
+#: inc/woocommerce/woo-core.php:283
+msgid "Quick View"
+msgstr "Швидкий перегляд"
+
+#: inc/woocommerce/woo-core.php:209
+msgid "No more products to show."
+msgstr "Більше немає товарів для показу."
+
+#: inc/woocommerce/woo-core.php:96
+msgid "This sidebar will be used on Single Product page."
+msgstr "Ця бічна колонка буде використана на сторінці \"Окремий товар\"."
+
+#: inc/woocommerce/woo-core.php:94
+msgid "Product Sidebar"
+msgstr "Бічна колонка товару"
+
+#: inc/woocommerce/woo-core.php:87
+msgid "Add widgets here to appear in your WooCommerce Sidebar."
+msgstr "Додайте сюди віджети для показу в бічній колонці WooCommerce."
+
+#: inc/woocommerce/woo-core.php:85
+msgid "WooCommerce Sidebar"
+msgstr "Бічна колонка WooCommerce"
+
+#: inc/footer-function.php:352
+msgid "Themehunk WordPress Theme"
+msgstr "Тема Themehunk WordPress"
+
+#: inc/footer-function.php:351
+msgid "https://themehunk.com/"
+msgstr "https://themehunk.com/"
+
+#. translators: Copyright date format, see https://www.php.net/date
+#: inc/footer-function.php:345
+msgctxt "copyright date format"
+msgid "Y"
+msgstr "Y"
+
+#: inc/footer-function.php:244 inc/footer-function.php:277
+#: inc/footer-function.php:310
+msgid "Assign footer menu"
+msgstr "Призначити меню підвалу"
+
+#: inc/admin-function.php:261
+msgid "Search Results for: %s"
+msgstr "Результати пошуку для: %s"
+
+#: inc/admin-function.php:55
+msgid "Footer Menu"
+msgstr "Нижнє меню"
+
+#: inc/admin-function.php:54
+msgid "Sticky"
+msgstr "Прикріплений"
+
+#: inc/admin-function.php:53
+msgid "Main"
+msgstr "Основний"
+
+#: inc/admin-function.php:52
+msgid "Header Above Menu"
+msgstr "Хедер над меню"
+
+#: inc/blog-function.php:86
+msgid "Read More"
+msgstr "Читати далі"
+
+#: inc/header-function.php:354
+msgid "Email :"
+msgstr "Email :"
+
+#: inc/footer-function.php:67 inc/footer-function.php:77
+#: inc/footer-function.php:82 inc/footer-function.php:93
+#: inc/footer-function.php:98 inc/footer-function.php:103
+#: inc/footer-function.php:117 inc/footer-function.php:122
+#: inc/footer-function.php:127 inc/footer-function.php:136
+#: inc/footer-function.php:151 inc/footer-function.php:156
+#: inc/footer-function.php:161 inc/footer-function.php:175
+#: inc/footer-function.php:180 inc/footer-function.php:185
+#: inc/footer-function.php:197 inc/footer-function.php:202
+#: inc/footer-function.php:210 inc/footer-function.php:215
+#: inc/footer-function.php:251 inc/footer-function.php:284
+#: inc/footer-function.php:317 inc/header-function.php:98
+#: inc/header-function.php:148 inc/header-function.php:198
+msgid "Add Widget"
+msgstr "Додати віджет"
+
+#: inc/header-function.php:91 inc/header-function.php:140
+#: inc/header-function.php:190
+msgid "Assign Above header menu"
+msgstr "Призначити над заголовком меню"
+
+#: customizer/custom-customizer.php:528
+msgid "Doc"
+msgstr "Документація"
+
+#: customizer/extend-customizer/class-open-shop-wp-customize-section.php:52
+msgid "Customizing"
+msgstr "Персоналізація"
+
+#: customizer/extend-customizer/class-open-shop-wp-customize-section.php:50
+msgid "Customizing &#9656; %s"
+msgstr "Персоналізація &#9656; %s"
+
+#: customizer/section/woo/product.php:31
+msgid "Enable Quick View."
+msgstr "Увімкнути швидкий перегляд."
+
+#: customizer/section/woo/product.php:20
+msgid "Swap (Pro)"
+msgstr "Swap (Pro)"
+
+#: customizer/section/woo/product.php:19
+msgid "Zoom"
+msgstr "Збільшити"
+
+#: customizer/section/woo/product.php:14
+msgid "Product Image Hover Style"
+msgstr "Стиль зображення товару при наведенні"
+
+#: customizer/section/woo/single-product.php:99
+msgid "Display Related product"
+msgstr "Відображення супутніх товарів"
+
+#: customizer/section/woo/single-product.php:91
+msgid "Related Product"
+msgstr "Супутній товар"
+
+#: customizer/section/woo/cart.php:55
+#: customizer/section/woo/single-product.php:68
+#: customizer/section/woo/single-product.php:141
+msgid "Number Of Product To Show"
+msgstr "Кількість товару для показу"
+
+#: customizer/section/woo/cart.php:33
+#: customizer/section/woo/single-product.php:44
+#: customizer/section/woo/single-product.php:117
+msgid "Number Of Column To Show"
+msgstr "Кількість колонок для показу"
+
+#: customizer/section/woo/single-product.php:28
+msgid "Display up sell product"
+msgstr "Відображати товар додаткових продаж"
+
+#: customizer/section/woo/single-product.php:20
+msgid "Up Sell Product"
+msgstr "Товари додаткових продаж"
+
+#: customizer/section/woo/checkout.php:38
+msgid "To know more go with this <a target=\"_blank\" href=\"%s\">Doc</a> !"
+msgstr "Щоб дізнатися більше, перейдіть за цим <a target=\"_blank\" href=\"%s\">Документом</a>!"
+
+#: customizer/section/woo/checkout.php:22
+msgid "Enable Distraction Free Checkout."
+msgstr "Увімкніть оформлення замовлення без відволікання."
+
+#: customizer/section/layout/header/set-identity.php:75
+msgid "Logo Width"
+msgstr "Ширина логотипу"
+
+#: customizer/section/layout/header/set-identity.php:55
+msgid "Display Tagline"
+msgstr "Відображати  ключову фразу"
+
+#: customizer/section/layout/header/set-identity.php:40
+msgid "Display Site Title"
+msgstr "Відображати назву сайту"
+
+#: customizer/section/layout/header/set-identity.php:27
+msgid "Retina Logo"
+msgstr "Логотип Retina"
+
+#: customizer/section/layout/header/main-header.php:247
+msgid "Check to disable cart icon in mobile device (Pro)"
+msgstr "Позначте, щоб вимкнути іконку кошика на мобільному пристрої (Pro)"
+
+#: customizer/section/layout/header/main-header.php:235
+msgid "Check to disable account icon in mobile device (Pro)"
+msgstr "Позначте, щоб вимкнути значок облікового запису на мобільному пристрої (Pro)"
+
+#: customizer/section/layout/header/main-header.php:223
+msgid "Check to disable Wishlist icon in mobile device (Pro)"
+msgstr "Позначте, щоб вимкнути іконку списку бажань на мобільному пристрої (Pro)"
+
+#: customizer/section/layout/header/main-header.php:192
+msgid "Mobile Menu"
+msgstr "Мобільне меню"
+
+#: customizer/section/layout/header/main-header.php:163
+msgid "Email"
+msgstr "Email"
+
+#: customizer/section/layout/header/main-header.php:157
+#: inc/header-function.php:354
+msgid "Info@gmail.com"
+msgstr "Info@gmail.com"
+
+#: customizer/section/layout/header/main-header.php:152
+msgid "Call To Number"
+msgstr "Зателефонувати на номер"
+
+#: customizer/section/layout/header/main-header.php:146
+#: inc/header-function.php:353
+msgid "+1800090098"
+msgstr "+1800090098"
+
+#: customizer/section/layout/header/main-header.php:140
+msgid "Call To Text"
+msgstr "Текст дзвінка"
+
+#: customizer/section/layout/header/main-header.php:134
+#: inc/header-function.php:353
+msgid "Call To"
+msgstr "Зателефонувати"
+
+#: customizer/section/layout/header/main-header.php:126
+msgid "Button Link"
+msgstr "Посилання кнопки"
+
+#: customizer/section/layout/header/main-header.php:120
+msgid "#"
+msgstr "№"
+
+#: customizer/section/layout/header/main-header.php:108
+#: customizer/section/layout/header/main-header.php:114
+#: inc/header-function.php:345
+msgid "Button Text"
+msgstr "Текст кнопки"
+
+#: customizer/section/layout/header/above-header.php:67
+#: customizer/section/layout/header/above-header.php:152
+#: customizer/section/layout/header/main-header.php:101
+msgid "Widget (Pro)"
+msgstr "Віджет (Pro)"
+
+#: customizer/section/layout/header/main-header.php:100
+msgid "Button (Pro)"
+msgstr "Кнопка (Pro)"
+
+#: customizer/section/layout/header/main-header.php:99
+msgid "Call-To"
+msgstr "Зателефонувати"
+
+#: customizer/section/layout/header/main-header.php:83
+#: customizer/section/layout/header/main-header.php:198
+msgid "Right"
+msgstr "Праворуч"
+
+#: customizer/section/layout/header/main-header.php:82
+#: customizer/section/layout/header/main-header.php:197
+msgid "center"
+msgstr "по центру"
+
+#: customizer/section/layout/header/main-header.php:81
+#: customizer/section/layout/header/main-header.php:196
+msgid "Left"
+msgstr "Ліворуч"
+
+#: customizer/section/layout/header/main-header.php:77
+msgid "Menu Alignment"
+msgstr "Вирівнювання меню"
+
+#: customizer/section/layout/header/main-header.php:19
+#: lib/th-option/free-pro.php:25
+msgid "Header Layout"
+msgstr "Компонування хедера"
+
+#: customizer/section/layout/header/loader.php:39
+msgid "(You can also use GIF image.)"
+msgstr "(Ви можете використовувати GIF зображення)"
+
+#: customizer/section/layout/header/loader.php:38
+msgid "Pre Loader Image"
+msgstr "Зображення анімації завантаження"
+
+#: customizer/section/layout/header/loader.php:23
+msgid "Background Color"
+msgstr "Колір фону"
+
+#: customizer/section/layout/header/loader.php:8
+msgid "Enable Loader"
+msgstr "Увімкнути анімацію завантаження"
+
+#: customizer/section/layout/footer/above-footer.php:331
+#: customizer/section/layout/header/above-header.php:341
+msgid "Bottom Border"
+msgstr "Нижня межа"
+
+#: customizer/section/layout/footer/above-footer.php:354
+#: customizer/section/layout/footer/bottom-footer - Copy.php:355
+#: customizer/section/layout/header/above-header.php:364
+msgid "Border Color"
+msgstr "Колір межі"
+
+#: customizer/section/layout/footer/bottom-footer - Copy.php:332
+msgid "Top Border"
+msgstr "Верхня межа"
+
+#: customizer/section/layout/footer/above-footer.php:305
+#: customizer/section/layout/footer/bottom-footer - Copy.php:306
+#: customizer/section/layout/header/above-header.php:319
+msgid "Height"
+msgstr "Висота"
+
+#: customizer/section/layout/footer/above-footer.php:216
+#: customizer/section/layout/footer/bottom-footer - Copy.php:216
+#: customizer/section/layout/header/above-header.php:230
+msgid "Column 3"
+msgstr "Колонка 3"
+
+#: customizer/section/layout/footer/above-footer.php:60
+#: customizer/section/layout/footer/above-footer.php:146
+#: customizer/section/layout/footer/above-footer.php:229
+#: customizer/section/layout/footer/bottom-footer - Copy.php:146
+#: customizer/section/layout/footer/bottom-footer - Copy.php:230
+#: customizer/section/layout/header/above-header.php:74
+#: customizer/section/layout/header/above-header.php:159
+#: customizer/section/layout/header/above-header.php:245
+#: inc/footer-function.php:236 inc/footer-function.php:270
+#: inc/footer-function.php:303 inc/header-function.php:68
+#: inc/header-function.php:117 inc/header-function.php:167
+msgid "Add your content here"
+msgstr "Додайте сюди свій вміст"
+
+#: customizer/section/layout/footer/above-footer.php:133
+#: customizer/section/layout/footer/bottom-footer - Copy.php:132
+#: customizer/section/layout/header/above-header.php:145
+msgid "Column 2"
+msgstr "Колонка 2"
+
+#: customizer/section/layout/footer/above-footer.php:117
+#: customizer/section/layout/footer/above-footer.php:202
+#: customizer/section/layout/footer/above-footer.php:251
+#: customizer/section/layout/footer/bottom-footer - Copy.php:116
+#: customizer/section/layout/footer/bottom-footer - Copy.php:202
+#: customizer/section/layout/footer/bottom-footer - Copy.php:252
+#: customizer/section/layout/header/above-header.php:131
+#: customizer/section/layout/header/above-header.php:216
+#: customizer/section/layout/header/above-header.php:268
+msgid "Go To Social Media"
+msgstr "Перейдіть до соцмереж"
+
+#: customizer/section/layout/footer/above-footer.php:100
+#: customizer/section/layout/footer/above-footer.php:185
+#: customizer/section/layout/footer/above-footer.php:285
+#: customizer/section/layout/footer/bottom-footer - Copy.php:99
+#: customizer/section/layout/footer/bottom-footer - Copy.php:185
+#: customizer/section/layout/footer/bottom-footer - Copy.php:286
+#: customizer/section/layout/header/above-header.php:114
+#: customizer/section/layout/header/above-header.php:182
+#: customizer/section/layout/header/above-header.php:285
+msgid "Go To Menu"
+msgstr "Перейдіть до меню"
+
+#: customizer/section/layout/footer/above-footer.php:83
+#: customizer/section/layout/footer/above-footer.php:168
+#: customizer/section/layout/footer/above-footer.php:268
+#: customizer/section/layout/footer/bottom-footer - Copy.php:82
+#: customizer/section/layout/footer/bottom-footer - Copy.php:168
+#: customizer/section/layout/footer/bottom-footer - Copy.php:269
+#: customizer/section/layout/footer/widget-footer.php:64
+#: customizer/section/layout/header/above-header.php:97
+#: customizer/section/layout/header/above-header.php:199
+#: customizer/section/layout/header/above-header.php:301
+#: customizer/section/layout/header/main-header.php:178
+msgid "Go To Widget"
+msgstr "Перейдіть до віджета"
+
+#: customizer/section/layout/footer/above-footer.php:55
+#: customizer/section/layout/footer/above-footer.php:141
+#: customizer/section/layout/footer/above-footer.php:224
+#: customizer/section/layout/footer/bottom-footer - Copy.php:54
+#: customizer/section/layout/footer/bottom-footer - Copy.php:141
+#: customizer/section/layout/footer/bottom-footer - Copy.php:225
+#: customizer/section/layout/header/above-header.php:238
+msgid "Social Media"
+msgstr "Соціальні мережі"
+
+#: customizer/section/layout/footer/above-footer.php:54
+#: customizer/section/layout/footer/above-footer.php:140
+#: customizer/section/layout/footer/above-footer.php:223
+#: customizer/section/layout/footer/bottom-footer - Copy.php:53
+#: customizer/section/layout/footer/bottom-footer - Copy.php:140
+#: customizer/section/layout/footer/bottom-footer - Copy.php:224
+#: customizer/section/layout/header/above-header.php:237
+msgid "Widget"
+msgstr "Віджет"
+
+#: customizer/section/layout/footer/above-footer.php:53
+#: customizer/section/layout/footer/above-footer.php:139
+#: customizer/section/layout/footer/above-footer.php:222
+#: customizer/section/layout/footer/bottom-footer - Copy.php:52
+#: customizer/section/layout/footer/bottom-footer - Copy.php:138
+#: customizer/section/layout/footer/bottom-footer - Copy.php:222
+#: customizer/section/layout/header/above-header.php:236
+msgid "Menu"
+msgstr "Меню"
+
+#: customizer/section/layout/footer/above-footer.php:52
+#: customizer/section/layout/footer/above-footer.php:67
+#: customizer/section/layout/footer/above-footer.php:138
+#: customizer/section/layout/footer/above-footer.php:152
+#: customizer/section/layout/footer/above-footer.php:221
+#: customizer/section/layout/footer/above-footer.php:235
+#: customizer/section/layout/footer/bottom-footer - Copy.php:51
+#: customizer/section/layout/footer/bottom-footer - Copy.php:66
+#: customizer/section/layout/footer/bottom-footer - Copy.php:137
+#: customizer/section/layout/footer/bottom-footer - Copy.php:152
+#: customizer/section/layout/footer/bottom-footer - Copy.php:221
+#: customizer/section/layout/footer/bottom-footer - Copy.php:236
+#: customizer/section/layout/header/above-header.php:65
+#: customizer/section/layout/header/above-header.php:81
+#: customizer/section/layout/header/above-header.php:150
+#: customizer/section/layout/header/above-header.php:166
+#: customizer/section/layout/header/above-header.php:235
+#: customizer/section/layout/header/above-header.php:252
+msgid "Text"
+msgstr "Текст"
+
+#: customizer/section/layout/footer/above-footer.php:51
+#: customizer/section/layout/footer/above-footer.php:137
+#: customizer/section/layout/footer/above-footer.php:220
+#: customizer/section/layout/footer/bottom-footer - Copy.php:50
+#: customizer/section/layout/footer/bottom-footer - Copy.php:136
+#: customizer/section/layout/footer/bottom-footer - Copy.php:220
+#: customizer/section/layout/header/above-header.php:234
+#: customizer/section/layout/header/main-header.php:98
+#: customizer/section/woo/product.php:18
+msgid "None"
+msgstr "Немає"
+
+#: customizer/section/layout/footer/above-footer.php:47
+#: customizer/section/layout/footer/bottom-footer - Copy.php:46
+#: customizer/section/layout/header/above-header.php:60
+#: customizer/section/layout/header/main-header.php:94
+msgid "Column 1"
+msgstr "Колонка 1"
+
+#: customizer/section/layout/social-icon/social-icon.php:117
+msgid "Dribble URL"
+msgstr "URL Dribble"
+
+#: customizer/section/layout/social-icon/social-icon.php:105
+msgid "Stumbleupon URL"
+msgstr "URL StumbleUpon"
+
+#: customizer/section/layout/social-icon/social-icon.php:93
+msgid "Youtube URL"
+msgstr "URL YouTube"
+
+#: customizer/section/layout/social-icon/social-icon.php:81
+msgid "Tumblr URL"
+msgstr "URL Tumblr"
+
+#: customizer/section/layout/social-icon/social-icon.php:69
+msgid "Instagram URL"
+msgstr "URL Instagram"
+
+#: customizer/section/layout/social-icon/social-icon.php:57
+msgid "Twitter URL"
+msgstr "URL Twitter"
+
+#: customizer/section/layout/social-icon/social-icon.php:44
+msgid "Pinterest URL"
+msgstr "URL Pinterest"
+
+#: customizer/section/layout/social-icon/social-icon.php:32
+msgid "LinkedIn URL"
+msgstr "URL Linkedin"
+
+#: customizer/section/layout/social-icon/social-icon.php:19
+msgid "Facebook URL"
+msgstr "URL Facebook"
+
+#: customizer/section/layout/social-icon/social-icon.php:8
+msgid "Show Original Color"
+msgstr "Показати оригінальний колір"
+
+#: customizer/section/layout/blog/blog.php:76
+#: customizer/section/woo/shop.php:35
+msgid "Infinite Scroll (Pro)"
+msgstr "Нескінченна прокрутка (Pro)"
+
+#: customizer/section/layout/blog/blog.php:75
+#: customizer/section/woo/shop.php:34
+msgid "Load More (Pro)"
+msgstr "Завантажити ще (Pro)"
+
+#: customizer/section/layout/blog/blog.php:74
+#: customizer/section/woo/shop.php:33
+msgid "Numbered"
+msgstr "Пронумеровані"
+
+#: customizer/section/layout/blog/blog.php:70
+#: customizer/section/woo/shop.php:29
+msgid "Post Pagination"
+msgstr "Пагінація запису"
+
+#: customizer/section/layout/blog/blog.php:19
+msgid "Excerpt Content"
+msgstr "Вміст уривка"
+
+#: customizer/section/layout/blog/blog.php:14
+msgid "Blog Post Content"
+msgstr "Вміст запису блогу"
+
+#: customizer/section/color/global-color.php:94
+msgid "Title Color"
+msgstr "Колір назви"
+
+#: customizer/section/color/global-color.php:79
+msgid "Text Color"
+msgstr "Колір тексту"
+
+#: customizer/section/color/global-color.php:63
+msgid "Link Hover Color"
+msgstr "Колір посилання при наведенні"
+
+#: customizer/section/color/global-color.php:48
+msgid "Link Color"
+msgstr "Колір посилання"
+
+#: customizer/section/color/global-color.php:33
+msgid "Theme Color"
+msgstr "Колір теми"
+
+#: customizer/section/color/global-color.php:18
+msgid "Dark"
+msgstr "Темний"
+
+#: customizer/section/color/global-color.php:17
+msgid "Light"
+msgstr "Світлий"
+
+#: customizer/section/color/global-color.php:13
+msgid "Color Scheme"
+msgstr "Колірна схема"
+
+#: customizer/background/class-open-shop-background-image-control.php:300
+msgid "Scroll"
+msgstr "Прокручувати"
+
+#: customizer/background/class-open-shop-background-image-control.php:299
+msgid "Fixed"
+msgstr "Фіксований"
+
+#: customizer/background/class-open-shop-background-image-control.php:296
+msgid "Center Bottom"
+msgstr "По центру знизу"
+
+#: customizer/background/class-open-shop-background-image-control.php:295
+msgid "Center Center"
+msgstr "По центру в центрі"
+
+#: customizer/background/class-open-shop-background-image-control.php:294
+msgid "Center Top"
+msgstr "По центру зверху"
+
+#: customizer/background/class-open-shop-background-image-control.php:293
+msgid "Right Bottom"
+msgstr "Праворуч знизу"
+
+#: customizer/background/class-open-shop-background-image-control.php:292
+msgid "Right Center"
+msgstr "Праворуч по центру"
+
+#: customizer/background/class-open-shop-background-image-control.php:291
+msgid "Right Top"
+msgstr "Праворуч зверху"
+
+#: customizer/background/class-open-shop-background-image-control.php:290
+msgid "Left Bottom"
+msgstr "Ліворуч знизу"
+
+#: customizer/background/class-open-shop-background-image-control.php:289
+msgid "Left Center"
+msgstr "Ліворуч по центру"
+
+#: customizer/background/class-open-shop-background-image-control.php:288
+msgid "Left Top"
+msgstr "Ліворуч зверху"
+
+#: customizer/background/class-open-shop-background-image-control.php:285
+msgid "Contain"
+msgstr "Містить"
+
+#: customizer/background/class-open-shop-background-image-control.php:284
+msgid "Cover"
+msgstr "Обкладинка"
+
+#: customizer/background/class-open-shop-background-image-control.php:280
+msgid "Tile Vertically"
+msgstr "Плитка вертикально"
+
+#: customizer/background/class-open-shop-background-image-control.php:279
+msgid "Tile Horizontally"
+msgstr "Плитка горизонтально"
+
+#: customizer/background/class-open-shop-background-image-control.php:278
+msgid "Tile"
+msgstr "Плитка"
+
+#: customizer/background/class-open-shop-background-image-control.php:277
+msgid "No Repeat"
+msgstr "Не повторювати"
+
+#: customizer/background/class-open-shop-background-image-control.php:260
+msgid "Background Attachment"
+msgstr "Вкладення фону"
+
+#: customizer/background/class-open-shop-background-image-control.php:259
+msgid "Background Position"
+msgstr "Розміщення фону"
+
+#: customizer/background/class-open-shop-background-image-control.php:258
+msgid "Background Size"
+msgstr "Розмір фону"
+
+#: customizer/background/class-open-shop-background-image-control.php:257
+msgid "Background Repeat"
+msgstr "Повторення фону"
+
+#: customizer/background/class-open-shop-background-image-control.php:242
+msgid "Choose Image"
+msgstr "Виберіть зображення"
+
+#: customizer/background/class-open-shop-background-image-control.php:240
+msgid "No image selected"
+msgstr "Зображення не вибране"
+
+#: customizer/background/class-open-shop-background-image-control.php:239
+#: customizer/background/class-open-shop-background-image-control.php:283
+msgid "Default"
+msgstr "За замовчуванням"
+
+#: customizer/background/class-open-shop-background-image-control.php:238
+msgid "Remove"
+msgstr "Видалити"
+
+#: customizer/background/class-open-shop-background-image-control.php:237
+msgid "Change Image"
+msgstr "Змінити зображення"
+
+#: customizer/background/class-open-shop-background-image-control.php:236
+#: customizer/background/class-open-shop-background-image-control.php:241
+msgid "Select Image"
+msgstr "Виберіть зображення"
+
+#: customizer/register-panels-and-sections.php:693
+msgid "About Us"
+msgstr "Про нас"
+
+#: customizer/register-panels-and-sections.php:686
+msgid "Contact Us"
+msgstr "Зв'яжіться з нами"
+
+#: customizer/register-panels-and-sections.php:679
+msgid "Faq"
+msgstr "FAQ"
+
+#: customizer/register-panels-and-sections.php:675
+msgid "Inner Page Template "
+msgstr "Шаблон внутрішньої сторінки "
+
+#: customizer/register-panels-and-sections.php:665
+msgid "Content"
+msgstr "Вміст"
+
+#: customizer/register-panels-and-sections.php:658
+msgid "Title"
+msgstr "Заголовок"
+
+#: customizer/register-panels-and-sections.php:652
+msgid "Base Typography"
+msgstr "Базова типографіка"
+
+#: customizer/register-panels-and-sections.php:649
+msgid "Typography"
+msgstr "Типографіка"
+
+#: customizer/register-panels-and-sections.php:638
+msgid "Shop Page"
+msgstr "Сторінка магазину"
+
+#: customizer/register-panels-and-sections.php:631
+msgid "Cart Page"
+msgstr "Сторінка кошика"
+
+#: customizer/register-panels-and-sections.php:617
+msgid "Product Style"
+msgstr "Стиль товару"
+
+#: customizer/register-panels-and-sections.php:608
+msgid "Content Color"
+msgstr "Колір вмісту"
+
+#: customizer/register-panels-and-sections.php:596
+msgid "Custom Section Four"
+msgstr "Власний 4-й розділ"
+
+#: customizer/register-panels-and-sections.php:587
+msgid "Custom Section Three"
+msgstr "Власний 3-й розділ"
+
+#: customizer/register-panels-and-sections.php:579
+msgid "Custom Section Two"
+msgstr "Власний 2-й розділ"
+
+#: customizer/register-panels-and-sections.php:571
+msgid "Custom Section One"
+msgstr "Власний 1-й розділ"
+
+#: customizer/register-panels-and-sections.php:474
+msgid "Frontpage"
+msgstr "Домашня сторінка"
+
+#: customizer/register-panels-and-sections.php:463
+#: customizer/register-panels-and-sections.php:624
+msgid "Single Product"
+msgstr "Окремий товар"
+
+#: customizer/register-panels-and-sections.php:455
+msgid "Sale Badge"
+msgstr "Бейдж розпродажу"
+
+#: customizer/register-panels-and-sections.php:446
+msgid "Product"
+msgstr "Товар"
+
+#: customizer/register-panels-and-sections.php:439 lib/th-option/welcome.php:61
+msgid "Woocommerce"
+msgstr "WooCommerce"
+
+#: customizer/register-panels-and-sections.php:428
+msgid "Bottom Footer"
+msgstr "Нижній підвал"
+
+#: customizer/register-panels-and-sections.php:420
+msgid "Footer Widget"
+msgstr "Віджет підвалу"
+
+#: customizer/register-panels-and-sections.php:386
+msgid "Shop Icon"
+msgstr "Іконка магазину"
+
+#: customizer/register-panels-and-sections.php:370
+#: customizer/section/layout/header/main-header.php:42
+msgid "Category"
+msgstr "Категорія"
+
+#: customizer/register-panels-and-sections.php:361
+msgid "Main Menu"
+msgstr "Головне меню"
+
+#: customizer/register-panels-and-sections.php:344
+#: lib/th-option/free-pro.php:163
+msgid "Off Canvas Sidebar"
+msgstr "Бічна колонка Off Canvas"
+
+#: customizer/register-panels-and-sections.php:336
+msgid "Mobile"
+msgstr "Мобільний"
+
+#: customizer/register-panels-and-sections.php:327
+msgid "Sticky Header"
+msgstr "Прикріплений хедер"
+
+#: customizer/register-panels-and-sections.php:299 lib/th-option/welcome.php:60
+msgid "Global Colors"
+msgstr "Глобальні кольори"
+
+#: customizer/register-panels-and-sections.php:295
+msgid "Total Color & BG Options"
+msgstr "Загальні параметри кольору та фону"
+
+#: customizer/register-panels-and-sections.php:285
+msgid "Section Ordering"
+msgstr "Упорядкування розділів"
+
+#: customizer/register-panels-and-sections.php:277
+msgid "Fourth Custom Section"
+msgstr "4-й власний розділ"
+
+#: customizer/register-panels-and-sections.php:270
+msgid "Third Custom Section"
+msgstr "3-й власний розділ"
+
+#: customizer/register-panels-and-sections.php:263
+msgid "Second Custom Section"
+msgstr "2-й власний розділ"
+
+#: customizer/register-panels-and-sections.php:256
+msgid "First Custom Section"
+msgstr "1-й власний розділ"
+
+#: customizer/register-panels-and-sections.php:247
+#: customizer/register-panels-and-sections.php:545
+msgid "Brand"
+msgstr "Бренд"
+
+#: customizer/register-panels-and-sections.php:240
+#: customizer/register-panels-and-sections.php:529
+msgid "Banner"
+msgstr "Банер"
+
+#: customizer/register-panels-and-sections.php:232
+#: customizer/register-panels-and-sections.php:521
+msgid "Tabbed Product List Carousel"
+msgstr "Карусель переліку товарів з вкладками"
+
+#: customizer/register-panels-and-sections.php:226
+#: customizer/register-panels-and-sections.php:561
+msgid "Big Featured Product"
+msgstr "Великий вибраний товар"
+
+#: customizer/register-panels-and-sections.php:219
+#: customizer/register-panels-and-sections.php:513
+msgid "Product List Carousel"
+msgstr "Карусель переліку товарів"
+
+#: customizer/register-panels-and-sections.php:212
+#: customizer/register-panels-and-sections.php:537
+msgid "Ribbon"
+msgstr "Стрічка"
+
+#: customizer/register-panels-and-sections.php:204
+#: customizer/register-panels-and-sections.php:497
+msgid "Product Carousel"
+msgstr "Карусель товару"
+
+#: customizer/register-panels-and-sections.php:197
+#: customizer/register-panels-and-sections.php:489
+msgid "Woo Category"
+msgstr "Категорія WooCommerce"
+
+#: customizer/register-panels-and-sections.php:190
+#: customizer/register-panels-and-sections.php:505
+msgid "Tabbed Product Carousel"
+msgstr "Карусель товарів з вкладками"
+
+#: customizer/register-panels-and-sections.php:183
+#: customizer/register-panels-and-sections.php:553
+msgid "Highlight"
+msgstr "Виділення"
+
+#: customizer/register-panels-and-sections.php:177
+#: customizer/register-panels-and-sections.php:481
+msgid "Top Slider"
+msgstr "Верхній слайдер"
+
+#: customizer/register-panels-and-sections.php:173
+msgid "Frontpage Sections"
+msgstr "Розділи домашньої сторінки"
+
+#: customizer/register-panels-and-sections.php:164
+msgid "Social Icon"
+msgstr "Іконка соцмережі"
+
+#: customizer/register-panels-and-sections.php:157
+msgid "Preloader"
+msgstr "Анімація завантаження"
+
+#: customizer/register-panels-and-sections.php:146
+msgid "Below Footer"
+msgstr "Нижче підвалу"
+
+#: customizer/register-panels-and-sections.php:138
+msgid "Widget Footer"
+msgstr "Віджет підвалу"
+
+#: customizer/register-panels-and-sections.php:130
+#: customizer/register-panels-and-sections.php:412
+msgid "Above Footer"
+msgstr "Вище підвалу"
+
+#: customizer/register-panels-and-sections.php:104
+msgid "Enable"
+msgstr "Увімкнути"
+
+#: customizer/register-panels-and-sections.php:94
+msgid "Move To Top"
+msgstr "Перейти до верху"
+
+#: customizer/register-panels-and-sections.php:87
+#: customizer/register-panels-and-sections.php:396
+msgid "Sidebar"
+msgstr "Бічна колонка"
+
+#: customizer/register-panels-and-sections.php:80
+#: customizer/register-panels-and-sections.php:405
+msgid "Footer"
+msgstr "Підвал"
+
+#: customizer/register-panels-and-sections.php:73 inc/admin-function.php:268
+msgid "Blog"
+msgstr "Блог"
+
+#: customizer/register-panels-and-sections.php:64
+#: customizer/register-panels-and-sections.php:319
+msgid "Main Header"
+msgstr "Головний хедер"
+
+#: customizer/register-panels-and-sections.php:56
+#: customizer/register-panels-and-sections.php:311
+msgid "Above Header"
+msgstr "Вище хедера"
+
+#: customizer/register-panels-and-sections.php:48
+#: customizer/register-panels-and-sections.php:305
+#: customizer/register-panels-and-sections.php:352
+msgid "Header"
+msgstr "Хедер"
+
+#: customizer/register-panels-and-sections.php:43
+#: customizer/section/layout/footer/above-footer.php:17
+#: customizer/section/layout/footer/bottom-footer - Copy.php:16
+#: customizer/section/layout/footer/widget-footer.php:16
+#: customizer/section/layout/header/above-header.php:32
+msgid "Layout"
+msgstr "Компонування"
+
+#: customizer/register-panels-and-sections.php:32
+msgid "Background"
+msgstr "Фон"
+
+#: customizer/register-panels-and-sections.php:25
+#: customizer/section/color/global-color.php:126
+#: customizer/section/layout/blog/blog.php:91
+#: customizer/section/layout/footer/above-footer.php:371
+#: customizer/section/layout/footer/bottom-footer - Copy.php:373
+#: customizer/section/layout/footer/widget-footer.php:81
+#: customizer/section/layout/header/above-header.php:380
+#: customizer/section/layout/header/loader.php:55
+#: customizer/section/layout/header/main-header.php:265
+#: customizer/section/layout/header/set-identity.php:99
+#: customizer/section/layout/social-icon/social-icon.php:147
+#: customizer/section/woo/cart.php:80 customizer/section/woo/product.php:47
+#: customizer/section/woo/shop.php:50
+#: customizer/section/woo/single-product.php:165
+msgid "To know more go with this"
+msgstr "Щоб дізнатися більше, перейдіть сюди"
+
+#: customizer/register-panels-and-sections.php:10
+msgid "WordPress Default"
+msgstr "Початковий WordPress"
+
+#: customizer/register-panels-and-sections.php:378
+#: customizer/section/layout/footer/bottom-footer - Copy.php:139
+#: customizer/section/layout/footer/bottom-footer - Copy.php:223
+#: searchform.php:13
+msgid "Search"
+msgstr "Пошук"
+
+#: searchform.php:12
+msgid "search.."
+msgstr "пошук..."
+
+#: header.php:63
+msgid "Skip to content"
+msgstr "Перейти до вмісту"
+
+#: 404.php:26
+msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr "За даною адресою нічого не знайдено. Спробуйте скористатися пошуком?"
+
+#: 404.php:22
+msgid "Oops! That page can&rsquo;t be found."
+msgstr "Отакої! Цю сторінку не знайдено."
+
+#: 404.php:21
+msgid "404"
+msgstr "404"
+
+#: comments.php:63
+msgid "Comments are closed."
+msgstr "Коментування закрито."
+
+#. translators: 1: comment count number, 2: title.
+#: comments.php:40
+msgctxt "comments title"
+msgid "%1$s thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] "%1$s коментар до &ldquo;%2$s&rdquo;"
+msgstr[1] "%1$s коментарі до &ldquo;%2$s&rdquo;"
+msgstr[2] "%1$s коментарів до &ldquo;%2$s&rdquo;"
+
+#. translators: 1: title.
+#: comments.php:34
+msgid "One thought on &ldquo;%1$s&rdquo;"
+msgstr "Один коментар до &ldquo;%1$s&rdquo;"
+
+#. Author URI of the theme
+#: style.css
+#, gp-priority: low
+msgid "https://www.themehunk.com"
+msgstr "https://www.themehunk.com"
+
+#. Author of the theme
+#: style.css lib/th-option/th-option.php:44
+#, gp-priority: low
+msgid "ThemeHunk"
+msgstr "ThemeHunk"
+
+#. Theme URI of the theme
+#: style.css
+#, gp-priority: low
+msgid "https://themehunk.com/product/open-shop-ecommerce-theme/"
+msgstr "https://themehunk.com/product/open-shop-ecommerce-theme/"

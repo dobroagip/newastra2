@@ -4,7 +4,7 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 
 	class TH_Advancde_Product_Search_Set {
 
-        private $setting_name = 'th_advance_product_search';
+		private $setting_name = 'th_advance_product_search';
 		private $setting_reset_name = 'reset';
 		private $theme_feature_name = 'th-advance-product-search';
 		private $slug;
@@ -13,9 +13,10 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 		private $fields = array();
 		private $reserved_key = '';
 		private $reserved_fields = array();
-		
-             public function __construct() {
-             $this->settings_name   = apply_filters( 'thaps_settings_name', $this->setting_name );
+		private $settings_name;
+	
+		public function __construct() {
+			$this->settings_name = apply_filters('thaps_settings_name', $this->setting_name);
              $this->fields          = apply_filters( 'thaps_settings', $this->fields );
              $this->reserved_key    = sprintf( '%s_reserved', $this->settings_name );
 		     $this->reserved_fields = apply_filters( 'thaps_reserved_fields', array() );
@@ -27,6 +28,9 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 
              add_action('wp_ajax_thaps_form_setting', array($this, 'thaps_form_setting'));
 			 add_action( 'wp_ajax_nopriv_thaps_form_setting', array($this, 'thaps_form_setting'));
+
+			 add_action('wp_ajax_thaps_reset_settings', array($this, 'thaps_reset_settings'));
+			 add_action( 'wp_ajax_nopriv_thaps_reset_settings', array($this, 'thaps_reset_settings'));
 
             }
         
@@ -96,7 +100,7 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 					?>
 					<p class="submit thaps-button-wrapper">
 						
-						 <a onclick="return confirm('<?php esc_attr_e( 'Are you sure to reset current settings?', 'th-advance-product-search' ) ?>')" class="reset" href="<?php echo esc_url($this->reset_url()); ?>"><?php esc_html_e( 'Reset all', 'th-advance-product-search' ); ?>
+						 <a class="reset" href="#"><?php esc_html_e( 'Reset all', 'th-advance-product-search' ); ?>
 						</a>
 						 <button  disabled id="submit" class="button button-primary" value="<?php esc_html_e( 'Save Changes', 'th-advance-product-search' ) ?>"><span class="dashicons dashicons-image-rotate spin"></span><span><?php esc_html_e( 'Save Changes', 'th-advance-product-search' ) ?></span>
 						 </button>
@@ -513,7 +517,7 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 			?>
              <div class="th-upgrade-pro">
              	<h4><?php esc_html_e('Upgrade to Premium Version Of Advance WordPress Search','th-advance-product-search'); ?></h4>
-             	<a href="<?php echo esc_url('https://themehunk.com/plugins/'); ?>" class="button-upgrade"><i class="dashicons dashicons-lock"></i><?php esc_html_e('Upgrade Pro','th-advance-product-search'); ?></a>
+             	<a href="<?php echo esc_url('https://themehunk.com/advance-product-search/'); ?>" class="button-upgrade" target="_blank"><i class="dashicons dashicons-lock"></i><?php esc_html_e('Upgrade Pro','th-advance-product-search'); ?></a>
              </div>
 			
 
@@ -529,7 +533,7 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 
 			<div class="th-upgrade-pro">
              	<h4><?php esc_html_e('Upgrade to Premium Version Of Advance WordPress Search','th-advance-product-search'); ?></h4>
-             	<a href="<?php echo esc_url('https://themehunk.com/plugins/'); ?>" class="button-upgrade"><i class="dashicons dashicons-lock"></i><?php esc_html_e('Upgrade Pro','th-advance-product-search'); ?></a>
+             	<a href="<?php echo esc_url('https://themehunk.com/advance-product-search/'); ?>" class="button-upgrade"><i class="dashicons dashicons-lock"></i><?php esc_html_e('Upgrade Pro','th-advance-product-search'); ?></a>
              </div>
 
         <?php endif; }
@@ -648,14 +652,6 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 
 		public function settings_init() {
 
-			if ( $this->is_reset_all() ) {
-
-				 $this->delete_settings();
-				 wp_redirect($this->settings_url());
-
-			}
-
-		 
 		  register_setting( $this->settings_name, $this->settings_name, array( $this, 'sanitize_callback' ) );
 
 			foreach ( $this->fields as $tab_key => $tab ) {
@@ -700,16 +696,6 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 
 		}
 
-		public function reset_url() {
-
-			return add_query_arg( 
-				array( 'page' => 'th-advance-product-search', 
-					   'reset' => 'reset' , 
-					   'delete_wpnonce' => wp_create_nonce('delete_nonce')
-					),
-				    admin_url( 'admin.php' ) );
-
-		}
 
 		public function settings_url(){
 
@@ -735,26 +721,19 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 		}
 
 
-        public function is_reset_all() {
-			return isset( $_GET['page'] ) && ( $_GET['page'] == 'th-advance-product-search' ) && isset( $_GET[ $this->setting_reset_name ] );
-		}  
+		public function thaps_reset_settings() {
 
-        public function delete_settings() {
+			if ( ! current_user_can( 'administrator' ) ) {
+  
+				wp_die( - 1, 403 );
+				
+			} 
 
-        	if ( ! current_user_can( 'administrator' ) ) {
-
-            wp_die( - 1, 403 );
-
-            }
-
-            if (isset($_GET['delete_wpnonce']) || wp_verify_nonce($_REQUEST['delete_wpnonce'], 'delete_nonce' ) ) {
-
+			check_ajax_referer('thaps_plugin_nonce','nonce');
+			
 			do_action( sprintf( 'delete_%s_settings', $this->settings_name ), $this );
 
-			// license_key should not updated
-
 			return delete_option( $this->settings_name );
-		}
 
 		}
 
@@ -817,6 +796,7 @@ if ( ! class_exists( 'TH_Advancde_Product_Search_Set' ) ):
 						'add_media'     => esc_html__( 'Add Media', 'th-advance-product-search' ),
 						'ajaxurl'       => esc_url( admin_url( 'admin-ajax.php', 'relative' ) ),
 						'nonce'         => wp_create_nonce( 'thaps_plugin_nonce' ),
+						'reset_text'    => esc_html__( 'Are you sure to reset current settings?', 'th-advance-product-search' ),
 					)
 				);
 			}

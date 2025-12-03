@@ -5,31 +5,19 @@
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '276b46433888d2c3257873affdec3f4db87824e5',
+        'reference' => '5f16463a897fc89abbd55bb73ea5c0d6a81529e7',
         'name' => 'yoast/wordpress-seo',
         'dev' => false,
     ),
     'versions' => array(
         'composer/installers' => array(
-            'pretty_version' => 'v1.12.0',
-            'version' => '1.12.0.0',
+            'pretty_version' => 'v2.3.0',
+            'version' => '2.3.0.0',
             'type' => 'composer-plugin',
             'install_path' => __DIR__ . '/./installers',
             'aliases' => array(),
-            'reference' => 'd20a64ed3c94748397ff5973488761b22f6d3f19',
+            'reference' => '12fb2dfe5e16183de69e784a7b84046c43d97e8e',
             'dev_requirement' => false,
-        ),
-        'roundcube/plugin-installer' => array(
-            'dev_requirement' => false,
-            'replaced' => array(
-                0 => '*',
-            ),
-        ),
-        'shama/baton' => array(
-            'dev_requirement' => false,
-            'replaced' => array(
-                0 => '*',
-            ),
         ),
         'yoast/wordpress-seo' => array(
             'pretty_version' => 'dev-main',
@@ -37,7 +25,7 @@
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '276b46433888d2c3257873affdec3f4db87824e5',
+            'reference' => '5f16463a897fc89abbd55bb73ea5c0d6a81529e7',
             'dev_requirement' => false,
         ),
     ),

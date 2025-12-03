@@ -1,10 +1,11 @@
 <?php
 
-namespace WPForms\Migrations;
+// phpcs:disable Generic.Commenting.DocComment.MissingShort
+/** @noinspection PhpIllegalPsrClassPathInspection */
+/** @noinspection AutoloadingIssuesInspection */
+// phpcs:enable Generic.Commenting.DocComment.MissingShort
 
-use WPForms\Tasks\Meta;
-use WPForms\Db\Payments\Payment;
-use WPForms\Db\Payments\Meta as PaymentMeta;
+namespace WPForms\Migrations;
 
 /**
  * Class Migrations handles Lite plugin upgrade routines.
@@ -18,21 +19,21 @@ class Migrations extends Base {
 	 *
 	 * @since 1.5.9
 	 */
-	const MIGRATED_OPTION_NAME = 'wpforms_versions_lite';
+	public const MIGRATED_OPTION_NAME = 'wpforms_versions_lite';
 
 	/**
 	 * Name of the core plugin used in log messages.
 	 *
 	 * @since 1.7.5
 	 */
-	const PLUGIN_NAME = 'WPForms';
+	protected const PLUGIN_NAME = 'WPForms';
 
 	/**
 	 * Upgrade classes.
 	 *
 	 * @since 1.7.5
 	 */
-	const UPGRADE_CLASSES = [
+	public const UPGRADE_CLASSES = [
 		'Upgrade159',
 		'Upgrade1672',
 		'Upgrade168',
@@ -40,17 +41,12 @@ class Migrations extends Base {
 		'Upgrade1751',
 		'Upgrade177',
 		'Upgrade182',
-	];
-
-	/**
-	 * Custom table handler classes.
-	 *
-	 * @since 1.7.6
-	 * @since 1.8.2 Registered payment tables.
-	 */
-	const CUSTOM_TABLE_HANDLER_CLASSES = [
-		Meta::class,
-		Payment::class,
-		PaymentMeta::class,
+		'Upgrade183',
+		'Upgrade184',
+		'Upgrade186',
+		'Upgrade187',
+		'Upgrade1_9_1',
+		'Upgrade1_9_2',
+		'Upgrade1_9_7',
 	];
 }

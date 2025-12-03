@@ -1,13 +1,16 @@
 === Cookies and Content Security Policy ===
 Contributors: jonkastonka
 Donate link: https://www.paypal.com/donate/?hosted_button_id=86UYSXNUA2LHY
-Tags: cookie, cookies, cookie bar, cookie compliance, third-party cookies, gdpr, ccpa, csp, content security policy, modal, security, translatable
+Tags: cookies, cookie bar, gdpr, ccpa, content security policy
+Short Description: Be fully GDPR and CCPA compliant through Content Security Policy. Blocks cookies and unwanted external content.
 Requires at least: 5.0
-Tested up to: 6.2
-Requires PHP: 7.0
-Stable tag: 2.17
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 2.33
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+Be fully GDPR and CCPA compliant through Content Security Policy. Blocks cookies and unwanted external content.
 
 == Description ==
 
@@ -48,7 +51,7 @@ Yes, if you set it up right.
  
 After install, open a console (see screenshot 13) and see what is blocked by Content Security Policy. Then just go to WP Admin > Settings > Cookies and Content Security Policy > Domains and add the domains you want to allow. Or you can take a look at WP Admin > Settings > Cookies and Content Security Policy > Quickstart, and see if the resource you want to use is there.
 
-= How do I manually domains to allow? =
+= How do I manually add domains to allow? =
  
 After install, open a console (see screenshot 13) and see what is blocked by Content Security Policy. If you get the error message:  `Refused to load the script 'https://domain.com/some-script.js' because it violates the following Content Security Policy directive: "script-src [...]` in the console, you should add `https://domain.com/` to Script, since `https://domain.com/` is the domain of the URL that caused the error, and `script-src` is the directive. If it is Always allow, Statistics, Experience or Marketing is up to you.
 
@@ -66,7 +69,7 @@ Review the settings of you cache plugin.
 
 Examples: 
 
-* `Litespeed cache`, go to WP Admin > LiteSpeed Cache > Cache > Excludes, scroll down to "Do Not Cache Cookies" and enter `cookies_and_content_security_policy` and save your changes.
+* `Litespeed cache`, go to WP Admin > LiteSpeed Cache > Advanced, scroll down to "Vary Cookies" and enter `cookies_and_content_security_policy` and save your changes.
 * `Hummingbird`, go to WP Admin > Hummingbird > Caching, scroll down to "Exclusions" and in "Cookies" enter `cookies_and_content_security_policy` and save your changes.
 * `WP Fastest Cache`, go to WP Admin > WP Fastest Cache > Exclude, scroll down to "Exclude Cookies" and click "Add New Rule" and enter `cookies_and_content_security_policy` and save.
 
@@ -74,7 +77,6 @@ Examples:
 
 In English
 
-* https://eldvarm.com/
 * https://crcom.se/
 * https://abliva.com/ - Transladed strings in Polylang, works in the same way with WPML
 * https://www.ascelia.com/ - Transladed strings in Polylang, works in the same way with WPML
@@ -135,6 +137,8 @@ Yes, but you also get them unminified and the css also comes as SASS so you can 
 
 Yes, just add the querystring ?cacsp_bypass=true to your url, when running speedtest in Gmetrix for instance. It will set a session cookie that accepts all Domains you've set.
 
+You can also bypass all visitors by IP address(es) to avoid consent for testing tools or your office.
+
 = Does it work with page builders? =
 
 Yes! Not all are tested, but all tested works!
@@ -146,12 +150,19 @@ These have been tested:
 * WPBakery Page Builder
 * Elementor
 
-= I'm using a custom path in my WordPress setup and now the plugin doesn't work. What do I do? =
+= Does it work with Multisite? =
 
-This happens if you are using for example Bedrock by Roots.
+Defenetly! Just go to Network Admin > Settings > Cookies and Content Security Policy and choose how you want it to work. 
 
-Go to the plugins folder, and in the folder *cookies-and-content-security-policy*, rename the file *cookies-and-content-security-policy-vars-sample.php* to *cookies-and-content-security-policy-vars.php* and save it to your plugins root folder (/plugins/). After that, change this line:
-*$wp_load_path = '/your/custom/path/to/wp-load.php';* so that the path reflects your server path to wp-load.php. The value can also be relative, like *../../../../wp/wp-load.php*.
+You can choose if all settings should be individual for each site, all settings should be fetched from your main site, or if all settings except texts should be fetched from your main site. 
+
+= Does it support Google Consent Mode v2? =
+
+Yes, it does! You can activate it in Settings > Cookies and Content Security Policy > Settings > Advanced settings > Enable Google Consent Mode v2
+
+= Does it save the consent data? =
+
+Yes, if you go to Settings and check "Save proof of consent". The consent data is saved in the database table "your_prefix" + "cacsp_consent". By default, the prefix is "wp_", so in most cases the table is named "wp_cacsp_consent".
 
 == Screenshots ==
  
@@ -182,6 +193,88 @@ Go to the plugins folder, and in the folder *cookies-and-content-security-policy
 13. Look in console to see what is blocked. In this case you'd probably like to add https://platform.twitter.com/ to Experience > Script. Or just use Quickstart and choose Twitter.
  
 == Changelog ==
+
+= 2.33 =
+
+* Better handling of referrers for Google Analytics
+* Grandma and Cookie images are now in webp, and thereby faster to load
+* Updated quickstart for Instagram
+
+= 2.32 =
+
+* Updated and added translation files
+* Undefined variable fix
+
+= 2.31 =
+
+* Added posibility to allow data:. Found under Settings > Advanced settings. NOTE: This was always allowed for images earlier, so if you are using that, make sure to make this setting.
+
+= 2.30 =
+
+* Google Analytics referrer fix
+* Security fix for saving consent data
+
+= 2.29 =
+
+* New default color for the Accept button for better contrast accessability
+* New default color for the Deny button for better contrast accessability
+* Ensure dynamic Ajax URL for consent saving
+* Cookie modal and Content Security Policy on login page for added security
+
+= 2.28 =
+
+* Add consent file for admin
+
+= 2.27 =
+
+* FAQ updates
+* Bug fix for always allowed domain
+
+= 2.26 =
+
+* Option to save consent to database (beta)
+* Moved setting for Google Consent mode to Basic settings
+* Update uninstall for options
+* Better referrer for Google Analytics
+
+= 2.25 =
+
+* Tested up to 6.5.2
+* Better Google Consent Mode v2. Thanks to @ycdevs for the help!
+
+= 2.24 =
+
+* New setting for bypassing by IP accepting all cookies, great for testing tools
+* Better timing of http headers
+* Better Google Consent Mode v2
+
+= 2.23 =
+
+* Spelling fixes
+* Bug fix for "content not allowed" message not appearing
+
+= 2.22 =
+
+* Bug fix for Google Consent Mode v2
+
+= 2.21 =
+
+* CSS fix for overlay
+* Support for Google Consent Mode v2
+
+= 2.20 =
+
+* Vars file removed from SVN, since it's not used anymore
+* Removed log from js
+* Updated FAQ
+
+= 2.19 =
+
+* Update check
+
+= 2.18 =
+
+* Move error message from php to js for better speed. 
 
 = 2.17 =
 

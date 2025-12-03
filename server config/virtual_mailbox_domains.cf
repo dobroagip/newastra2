@@ -1,0 +1,5 @@
+hosts = 127.0.0.1:3306
+user = vin0r1
+password = .OY_Enp.kB7d[uhv
+dbname = postfix
+query = SELECT domain FROM domain WHERE domain='%s' AND backupmx = '0' AND active = '1'

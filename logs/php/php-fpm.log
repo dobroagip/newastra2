@@ -57,3 +57,262 @@
 [16-Aug-2023 23:21:56] NOTICE: exiting, bye-bye!
 [17-Aug-2023 10:28:37] NOTICE: fpm is running, pid 7820
 [17-Aug-2023 10:28:37] NOTICE: ready to handle connections
+[19-Aug-2023 00:12:12] NOTICE: Terminating ...
+[19-Aug-2023 00:12:12] NOTICE: Terminating ...
+[19-Aug-2023 00:12:12] NOTICE: exiting, bye-bye!
+[19-Aug-2023 15:40:20] NOTICE: fpm is running, pid 1031
+[19-Aug-2023 15:40:20] NOTICE: ready to handle connections
+[22-Aug-2023 11:47:21] NOTICE: fpm is running, pid 4417
+[22-Aug-2023 11:47:21] NOTICE: ready to handle connections
+[22-Aug-2023 19:56:50] NOTICE: Terminating ...
+[22-Aug-2023 19:56:50] NOTICE: Terminating ...
+[22-Aug-2023 19:56:50] NOTICE: exiting, bye-bye!
+[22-Aug-2023 20:42:39] NOTICE: fpm is running, pid 1726
+[22-Aug-2023 20:42:39] NOTICE: ready to handle connections
+[28-Aug-2023 09:08:13] NOTICE: Terminating ...
+[28-Aug-2023 09:08:13] NOTICE: Terminating ...
+[28-Aug-2023 09:08:13] NOTICE: exiting, bye-bye!
+[28-Aug-2023 09:09:27] NOTICE: fpm is running, pid 26593
+[28-Aug-2023 09:09:27] NOTICE: ready to handle connections
+[28-Aug-2023 09:26:32] NOTICE: Terminating ...
+[28-Aug-2023 09:26:32] NOTICE: Terminating ...
+[28-Aug-2023 09:26:32] NOTICE: exiting, bye-bye!
+[28-Aug-2023 09:31:28] NOTICE: fpm is running, pid 27024
+[28-Aug-2023 09:31:28] NOTICE: ready to handle connections
+[02-Sep-2023 12:13:06] NOTICE: Terminating ...
+[02-Sep-2023 12:13:06] NOTICE: Terminating ...
+[02-Sep-2023 12:13:06] NOTICE: exiting, bye-bye!
+[02-Sep-2023 12:14:02] NOTICE: fpm is running, pid 55632
+[02-Sep-2023 12:14:02] NOTICE: ready to handle connections
+[02-Sep-2023 12:16:35] NOTICE: Terminating ...
+[02-Sep-2023 12:16:35] NOTICE: Terminating ...
+[02-Sep-2023 12:16:35] NOTICE: exiting, bye-bye!
+[02-Sep-2023 12:18:00] NOTICE: fpm is running, pid 56209
+[02-Sep-2023 12:18:00] NOTICE: ready to handle connections
+[02-Sep-2023 12:25:42] NOTICE: Terminating ...
+[02-Sep-2023 12:25:42] NOTICE: Terminating ...
+[02-Sep-2023 12:25:42] NOTICE: exiting, bye-bye!
+[02-Sep-2023 13:20:30] NOTICE: fpm is running, pid 956
+[02-Sep-2023 13:20:30] NOTICE: ready to handle connections
+[03-Sep-2023 18:42:09] NOTICE: Terminating ...
+[03-Sep-2023 18:42:09] NOTICE: Terminating ...
+[03-Sep-2023 18:42:09] NOTICE: exiting, bye-bye!
+[03-Sep-2023 22:28:49] NOTICE: fpm is running, pid 3643
+[03-Sep-2023 22:28:49] NOTICE: ready to handle connections
+[08-Sep-2023 10:49:10] NOTICE: Terminating ...
+[08-Sep-2023 10:49:10] NOTICE: Terminating ...
+[08-Sep-2023 10:49:10] NOTICE: exiting, bye-bye!
+[08-Sep-2023 10:54:58] NOTICE: fpm is running, pid 47582
+[08-Sep-2023 10:54:58] NOTICE: ready to handle connections
+[08-Sep-2023 10:55:02] WARNING: [pool www] child 47602 exited on signal 11 (SIGSEGV) after 3.378514 seconds from start
+[08-Sep-2023 10:55:02] NOTICE: [pool www] child 47625 started
+[10-Sep-2023 13:47:42] NOTICE: Terminating ...
+[10-Sep-2023 13:47:42] NOTICE: Terminating ...
+[10-Sep-2023 13:47:42] NOTICE: exiting, bye-bye!
+[10-Sep-2023 13:48:00] NOTICE: fpm is running, pid 63026
+[10-Sep-2023 13:48:00] NOTICE: ready to handle connections
+[11-Sep-2023 19:05:38] NOTICE: Terminating ...
+[11-Sep-2023 19:05:38] NOTICE: Terminating ...
+[11-Sep-2023 19:05:38] NOTICE: exiting, bye-bye!
+[23-Sep-2023 23:13:05] NOTICE: fpm is running, pid 84616
+[23-Sep-2023 23:13:05] NOTICE: ready to handle connections
+[23-Sep-2023 23:46:32] NOTICE: Terminating ...
+[23-Sep-2023 23:46:32] NOTICE: Terminating ...
+[23-Sep-2023 23:46:32] NOTICE: exiting, bye-bye!
+[24-Sep-2023 23:39:30] NOTICE: fpm is running, pid 94418
+[24-Sep-2023 23:39:30] NOTICE: ready to handle connections
+[24-Sep-2023 23:39:31] NOTICE: Terminating ...
+[24-Sep-2023 23:39:31] NOTICE: Terminating ...
+[24-Sep-2023 23:39:31] NOTICE: exiting, bye-bye!
+[24-Sep-2023 23:39:33] NOTICE: fpm is running, pid 94455
+[24-Sep-2023 23:39:33] NOTICE: ready to handle connections
+[26-Sep-2023 09:56:02] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 09:56:02] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 09:56:02] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 09:59:28] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 09:59:28] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 09:59:28] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 09:59:28] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 09:59:28] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 09:59:28] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 09:59:32] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 09:59:32] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 09:59:32] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 09:59:49] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 09:59:49] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 09:59:49] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 09:59:49] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 09:59:49] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 09:59:49] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:00:56] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:00:56] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:00:56] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:01:21] WARNING: [pool www] child 94459 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:01:21] WARNING: [pool www] child 94459 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:01:21] WARNING: [pool www] child 94459 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:01:21] WARNING: [pool www] child 94459 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:01:21] WARNING: [pool www] child 94459 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:01:21] WARNING: [pool www] child 94459 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:01:24] WARNING: [pool www] child 94459 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:01:24] WARNING: [pool www] child 94459 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:01:24] WARNING: [pool www] child 94459 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:01:33] WARNING: [pool www] child 94459 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:01:33] WARNING: [pool www] child 94459 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:01:33] WARNING: [pool www] child 94459 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:01:33] WARNING: [pool www] child 94459 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:01:33] WARNING: [pool www] child 94459 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:01:33] WARNING: [pool www] child 94459 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:02:59] WARNING: [pool www] child 94459 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:02:59] WARNING: [pool www] child 94459 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:02:59] WARNING: [pool www] child 94459 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:03:20] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:03:20] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:03:20] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:03:20] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:03:20] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:03:20] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:03:21] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:03:21] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:03:21] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:03:33] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:03:33] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:03:33] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[26-Sep-2023 10:03:33] WARNING: [pool www] child 94458 said into stderr: "sh: --help: command not found"
+[26-Sep-2023 10:03:33] WARNING: [pool www] child 94458 said into stderr: "sh: mysqldump: command not found"
+[26-Sep-2023 10:03:33] WARNING: [pool www] child 94458 said into stderr: "sh: /usr/local/bin/mysqldump: No such file or directory"
+[27-Sep-2023 16:51:08] NOTICE: Terminating ...
+[27-Sep-2023 16:51:08] NOTICE: Terminating ...
+[27-Sep-2023 16:51:08] NOTICE: exiting, bye-bye!
+[28-Sep-2023 10:41:49] NOTICE: fpm is running, pid 27880
+[28-Sep-2023 10:41:49] NOTICE: ready to handle connections
+[28-Sep-2023 11:12:45] NOTICE: Terminating ...
+[28-Sep-2023 11:12:45] NOTICE: Terminating ...
+[28-Sep-2023 11:12:45] NOTICE: exiting, bye-bye!
+[28-Sep-2023 11:15:00] NOTICE: fpm is running, pid 28394
+[28-Sep-2023 11:15:00] NOTICE: ready to handle connections
+[06-Oct-2023 13:48:52] NOTICE: Terminating ...
+[06-Oct-2023 13:48:52] NOTICE: Terminating ...
+[06-Oct-2023 13:48:52] NOTICE: exiting, bye-bye!
+[06-Oct-2023 18:49:14] NOTICE: fpm is running, pid 3862
+[06-Oct-2023 18:49:14] NOTICE: ready to handle connections
+[12-Oct-2023 20:55:17] NOTICE: Terminating ...
+[12-Oct-2023 20:55:17] NOTICE: Terminating ...
+[12-Oct-2023 20:55:17] NOTICE: exiting, bye-bye!
+[15-Oct-2023 12:22:25] NOTICE: fpm is running, pid 78027
+[15-Oct-2023 12:22:25] NOTICE: ready to handle connections
+[17-Oct-2023 08:55:39] NOTICE: Terminating ...
+[17-Oct-2023 08:55:39] NOTICE: Terminating ...
+[17-Oct-2023 08:55:39] NOTICE: exiting, bye-bye!
+[22-Oct-2023 15:32:23] NOTICE: fpm is running, pid 27924
+[22-Oct-2023 15:32:23] NOTICE: ready to handle connections
+[01-Nov-2023 12:16:33] NOTICE: Terminating ...
+[01-Nov-2023 12:16:33] NOTICE: Terminating ...
+[01-Nov-2023 12:16:33] NOTICE: exiting, bye-bye!
+[01-Nov-2023 21:36:38] NOTICE: fpm is running, pid 95065
+[01-Nov-2023 21:36:38] NOTICE: ready to handle connections
+[02-Nov-2023 08:56:09] NOTICE: Terminating ...
+[02-Nov-2023 08:56:09] NOTICE: Terminating ...
+[02-Nov-2023 08:56:09] NOTICE: exiting, bye-bye!
+[31-Jan-2024 15:07:55] NOTICE: fpm is running, pid 8286
+[31-Jan-2024 15:07:55] NOTICE: ready to handle connections
+[31-Jan-2024 21:56:55] NOTICE: Terminating ...
+[31-Jan-2024 21:56:55] NOTICE: Terminating ...
+[31-Jan-2024 21:56:55] NOTICE: exiting, bye-bye!
+[12-Feb-2024 11:06:37] NOTICE: fpm is running, pid 29654
+[12-Feb-2024 11:06:37] NOTICE: ready to handle connections
+[21-Feb-2024 10:27:24] NOTICE: fpm is running, pid 2129
+[21-Feb-2024 10:27:24] NOTICE: ready to handle connections
+[26-Feb-2024 17:18:20] NOTICE: Terminating ...
+[26-Feb-2024 17:18:20] NOTICE: Terminating ...
+[26-Feb-2024 17:18:20] NOTICE: exiting, bye-bye!
+[15-Mar-2024 19:12:42] NOTICE: fpm is running, pid 23333
+[15-Mar-2024 19:12:42] NOTICE: ready to handle connections
+[15-Mar-2024 20:29:38] NOTICE: Terminating ...
+[15-Mar-2024 20:29:38] NOTICE: Terminating ...
+[15-Mar-2024 20:29:38] NOTICE: exiting, bye-bye!
+[15-Mar-2024 20:30:27] NOTICE: fpm is running, pid 24457
+[15-Mar-2024 20:30:27] NOTICE: ready to handle connections
+[18-Mar-2024 17:12:04] NOTICE: fpm is running, pid 22256
+[18-Mar-2024 17:12:04] NOTICE: ready to handle connections
+[18-Mar-2024 19:36:03] NOTICE: fpm is running, pid 2898
+[18-Mar-2024 19:36:03] NOTICE: ready to handle connections
+[11-Apr-2024 21:28:26] NOTICE: fpm is running, pid 8272
+[11-Apr-2024 21:28:26] NOTICE: ready to handle connections
+[22-Apr-2024 12:03:18] NOTICE: Terminating ...
+[22-Apr-2024 12:03:18] NOTICE: Terminating ...
+[22-Apr-2024 12:03:18] NOTICE: exiting, bye-bye!
+[03-Jun-2024 12:56:40] NOTICE: fpm is running, pid 79691
+[03-Jun-2024 12:56:40] NOTICE: ready to handle connections
+[05-Jun-2024 21:51:36] NOTICE: Terminating ...
+[05-Jun-2024 21:51:36] NOTICE: Terminating ...
+[05-Jun-2024 21:51:36] NOTICE: exiting, bye-bye!
+[21-Oct-2024 16:26:59] NOTICE: fpm is running, pid 29933
+[21-Oct-2024 16:26:59] NOTICE: ready to handle connections
+[19-Jan-2025 14:44:57] NOTICE: fpm is running, pid 44064
+[19-Jan-2025 14:44:57] NOTICE: ready to handle connections
+[20-Jan-2025 12:03:57] NOTICE: Terminating ...
+[20-Jan-2025 12:03:57] NOTICE: Terminating ...
+[20-Jan-2025 12:03:57] NOTICE: exiting, bye-bye!
+[17-Feb-2025 17:38:57] NOTICE: fpm is running, pid 53967
+[17-Feb-2025 17:38:57] NOTICE: ready to handle connections
+[28-Feb-2025 11:39:37] NOTICE: fpm is running, pid 49721
+[28-Feb-2025 11:39:37] NOTICE: ready to handle connections
+[28-Feb-2025 23:00:49] NOTICE: Terminating ...
+[28-Feb-2025 23:00:49] NOTICE: Terminating ...
+[28-Feb-2025 23:00:49] NOTICE: exiting, bye-bye!
+[22-Mar-2025 20:17:14] NOTICE: fpm is running, pid 86727
+[22-Mar-2025 20:17:14] NOTICE: ready to handle connections
+[07-Jul-2025 12:11:46] NOTICE: fpm is running, pid 57142
+[07-Jul-2025 12:11:46] NOTICE: ready to handle connections
+[07-Jul-2025 23:15:48] NOTICE: Terminating ...
+[07-Jul-2025 23:15:48] NOTICE: Terminating ...
+[07-Jul-2025 23:15:48] NOTICE: exiting, bye-bye!
+[09-Jul-2025 17:12:46] NOTICE: fpm is running, pid 13085
+[09-Jul-2025 17:12:46] NOTICE: ready to handle connections
+[10-Jul-2025 09:39:23] NOTICE: Terminating ...
+[10-Jul-2025 09:39:23] NOTICE: Terminating ...
+[10-Jul-2025 09:39:23] NOTICE: exiting, bye-bye!
+[17-Jul-2025 00:29:17] NOTICE: fpm is running, pid 77875
+[17-Jul-2025 00:29:17] NOTICE: ready to handle connections
+[17-Jul-2025 14:17:52] NOTICE: Terminating ...
+[17-Jul-2025 14:17:52] NOTICE: Terminating ...
+[17-Jul-2025 14:17:52] NOTICE: exiting, bye-bye!
+[18-Jul-2025 01:31:07] NOTICE: fpm is running, pid 89953
+[18-Jul-2025 01:31:07] NOTICE: ready to handle connections
+[21-Jul-2025 00:17:16] NOTICE: fpm is running, pid 32193
+[21-Jul-2025 00:17:16] NOTICE: ready to handle connections
+[26-Jul-2025 15:04:05] NOTICE: fpm is running, pid 4458
+[26-Jul-2025 15:04:05] NOTICE: ready to handle connections
+[15-Oct-2025 14:37:23] NOTICE: fpm is running, pid 25679
+[15-Oct-2025 14:37:23] NOTICE: ready to handle connections
+[15-Oct-2025 23:21:37] NOTICE: Terminating ...
+[15-Oct-2025 23:21:37] NOTICE: exiting, bye-bye!
+[27-Nov-2025 12:56:47] NOTICE: fpm is running, pid 9562
+[27-Nov-2025 12:56:47] NOTICE: ready to handle connections
+[27-Nov-2025 14:46:41] NOTICE: Terminating ...
+[27-Nov-2025 14:46:41] NOTICE: Terminating ...
+[27-Nov-2025 14:46:42] NOTICE: exiting, bye-bye!
+[27-Nov-2025 14:52:13] NOTICE: fpm is running, pid 15195
+[27-Nov-2025 14:52:13] NOTICE: ready to handle connections
+[28-Nov-2025 16:24:14] NOTICE: fpm is running, pid 21327
+[28-Nov-2025 16:24:14] NOTICE: ready to handle connections
+[28-Nov-2025 20:16:41] NOTICE: Terminating ...
+[28-Nov-2025 20:16:41] NOTICE: Terminating ...
+[28-Nov-2025 20:16:41] NOTICE: exiting, bye-bye!
+[28-Nov-2025 21:34:44] NOTICE: fpm is running, pid 31948
+[28-Nov-2025 21:34:44] NOTICE: ready to handle connections
+[29-Nov-2025 10:41:28] NOTICE: Terminating ...
+[29-Nov-2025 10:41:28] NOTICE: Terminating ...
+[29-Nov-2025 10:41:28] NOTICE: exiting, bye-bye!
+[30-Nov-2025 11:35:33] NOTICE: fpm is running, pid 7032
+[30-Nov-2025 11:35:33] NOTICE: ready to handle connections
+[01-Dec-2025 09:26:36] NOTICE: Terminating ...
+[01-Dec-2025 09:26:36] NOTICE: Terminating ...
+[01-Dec-2025 09:26:36] NOTICE: exiting, bye-bye!
+[02-Dec-2025 14:25:23] NOTICE: fpm is running, pid 65333
+[02-Dec-2025 14:25:23] NOTICE: ready to handle connections
+[02-Dec-2025 21:05:35] NOTICE: Terminating ...
+[02-Dec-2025 21:05:35] NOTICE: Terminating ...
+[02-Dec-2025 21:05:35] NOTICE: exiting, bye-bye!
+[03-Dec-2025 10:40:33] NOTICE: fpm is running, pid 75030
+[03-Dec-2025 10:40:33] NOTICE: ready to handle connections

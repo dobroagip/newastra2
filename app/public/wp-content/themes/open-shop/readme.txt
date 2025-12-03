@@ -1,16 +1,16 @@
 == Theme: Open Shop ==
 Contributors: ThemeHunk
 Tags: wide-blocks, block-patterns, block-styles, editor-style, e-commerce, blog, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, custom-background, custom-colors, custom-header, custom-logo, custom-menu, add_editor_style, featured-image-header, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready
-Requires at least: WordPress 4.7
+Requires at least: WordPress 5.0
 Requires PHP: 5.6
-Tested up to: 6.1
-Stable tag: 1.4.8
+Tested up to: 6.8
+Stable tag: 1.6.8
 License: GPLv3 or later
 License URL: https://www.gnu.org/licenses/gpl-3.0.en.html
 
 
 == Description ==
-Open shop is a fast and responsive shopping WordPress theme with deeply integration of Woocommerce plugin. Best suited for furniture, grocery, clothing, electronic, food, home appliances site, gadget store, jewellery shop, fashion shop and decorative stores , you can create any type of ecommerce website by using it. It is also RTL ready. It contains multiple widgets options and layouts, Some highlighted features are Advance product search, Multiple Hero slider layouts, Product carousel , Product carousel with tabbed category filter, Woo Category slider, Product list layout, Top header with three layouts, Ribbon section, Call to Action section, About Us widget, Blog post widget slider, Footer bottom with three layouts. Open shop is best theme for your next website, check it demos: https://themehunk.com/wp-themes/open-shop/
+Open shop is a fast and responsive shopping WordPress theme with deeply integration of Woocommerce plugin. Best suited for furniture, grocery, clothing, electronic, food, home appliances site, gadget store, jewellery shop, fashion shop and decorative stores , you can create any type of ecommerce website by using it. It is also RTL ready. It contains multiple widgets options and layouts, Some highlighted features are Advance product search, Multiple Hero slider layouts, Product carousel , Product carousel with tabbed category filter, Woo Category slider, Product list layout, Top header with three layouts, Ribbon section, Call to Action section, About Us widget, Blog post widget slider, Footer bottom with three layouts. Open shop is best theme for your next website, check it demos: https://wpthemes.themehunk.com/open-shop
 For more information about Theme https://www.themehunk.com
 
 == Frequently Asked Questions ==
@@ -22,6 +22,89 @@ Yes our theme supports builder
 Yes, this theme is tested with latest version of WordPress, you can use it for your site.
 
 == Changelog ==
+
+= Version 1.6.8 =
+* Update: Category menu hover issue resolved.
+
+= Version 1.6.7 =
+* Update: Theme preview style improved.
+
+= Version 1.6.6 =
+* Update: get_template_part removed by require_once.
+* Update: Category scroll issue resolved.
+
+= Version: 1.6.5 =
+1. Child theme Fatal error issue fixed 
+
+= Version: 1.6.4 =
+1. TH COMPARE INETEGRATED.
+2. Style Improved
+3. Tested with latest PHP 8.3 / 8.4.
+4. Tested with wordpress 6.8.
+5. No open code present (__load_text_domain error)
+6. TH Wishlist added in Option Panel.
+7. Hooks added at after & before of haeder and footer also class added in these tags.
+8. Product layouts style issue resolved.
+9. Update: Header implementation through hooks using do_action( 'open_shop_header' );
+10. Update: Footer implementation through hooks using do_action( 'open_shop_footer' );
+11. Update: Absolute path in th-icon issue resolved.
+12. Update: Style improved related products in single page.
+13. Update: List view in shop page style improved.
+
+= 1.6.3 =
+* Update: Woocommerce checkout page .woocommerce-checkout .thunk-content-wrap {
+    display: -webkit-flex;
+} removed now overflow:hidden added to work with both old and new checkout page.
+
+= 1.6.2 =
+* Update: * Update: Customizer widget redirect issue resolved.
+
+= 1.6.1 =
+* Update: Tested with WordPress 6.8.1 & style updated.
+
+= 1.6.0 =
+* Update: _load_textdomain_just_in_time was called incorrectly issue resolved.
+* Update: Tested with WordPress 6.8.
+
+= 1.5.9 =
+* Update: Recommended plugins updated.
+
+= 1.5.8 =
+* Fix: Style improved.
+
+= 1.5.7 =
+* Fix: Homepage disable sidebar issue resolved.
+
+= 1.5.6 =
+* New: Theme limitation edition added.
+* New: Header categories to include added.
+
+= 1.5.5 =
+* Fix : open_shop_is_json issue resolved.
+* Update: Banner display conditional added.
+
+= 1.5.4 =
+* New: Plugin activation added in admin area and customizer.
+
+= 1.5.3 =
+* Update: New Theme.json version 3 added.
+* Update: Elementor full width category and page layout issue resolved.
+
+= 1.5.2 =
+* Update: compatible with wordpress 6.6 .
+
+= 1.5.1 =
+* Update: New import feature added.
+* Update : New Demo added.
+* Update : X share button improve.
+* Update : Dashbord button text and style change.
+* Remove : Extra plugin install removed.
+
+= 1.5.0 =
+* Theme tested with WordPress 6.3
+
+= 1.4.9 =
+* Editor.css Added.
 
 = 1.4.8 =
 * Style improved & block support added.
@@ -222,13 +305,9 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 Initial release
 
 == Upgrade Notice ==
-= 1.4.8 =
-* Style improved & block support added.
-* Th Icon added in category page.
-* Blank Template added.
-* Move To Top style improved.
-* Tags Added.
-* Menu Style improved.
+
+= Version 1.6.8 =
+* Update: Category menu hover issue resolved.
 
 == Resources ==
  

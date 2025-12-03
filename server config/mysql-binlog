@@ -1,0 +1,12 @@
+/var/lib/mysql/binlog.* {
+    daily
+    rotate 7
+    missingok
+    notifempty
+    compress
+    create 660 mysql mysql
+    sharedscripts
+    postrotate
+        mysql -e "FLUSH BINARY LOGS;"
+    endscript
+}

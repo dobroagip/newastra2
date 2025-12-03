@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2023-06-09 14:38+0200\n"
+"POT-Creation-Date: 2025-10-16 10:07+0200\n"
 "PO-Revision-Date: 2020-03-10 19:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -25,10 +25,43 @@ msgstr ""
 msgid "Unable to contact with the licensing server, please try again later!"
 msgstr ""
 
+msgid "The uploaded file exceeds the upload_max_filesize directive in php.ini."
+msgstr ""
+
+msgid "The uploaded file exceeds the MAX_FILE_SIZE directive specified in the HTML form."
+msgstr ""
+
+msgid "The uploaded file was only partially uploaded."
+msgstr ""
+
+msgid "No file was uploaded."
+msgstr ""
+
+msgid "The temporary folder is missing from the server."
+msgstr ""
+
+msgid "Failed to write file to disk."
+msgstr ""
+
+msgid "A PHP extension stopped the file uploading."
+msgstr ""
+
+msgid "Unknown error code: "
+msgstr ""
+
+msgid "File uploading was stopped by the server!"
+msgstr ""
+
 msgid "You are not allowed to upload!"
 msgstr ""
 
+msgid "You are not allowed to upload this filetype!"
+msgstr ""
+
 msgid "Folder is missing!"
+msgstr ""
+
+msgid "You are not allowed to upload a file with different extension ("
 msgstr ""
 
 msgid "Menu item"
@@ -2003,6 +2036,9 @@ msgstr ""
 msgid "Hide when variable empty"
 msgstr ""
 
+msgid "Hide when variable not empty"
+msgstr ""
+
 msgid "Text scale"
 msgstr ""
 
@@ -2082,6 +2118,9 @@ msgid "Description"
 msgstr ""
 
 msgid "Thumbnail alt"
+msgstr ""
+
+msgid "Thumbnail title"
 msgstr ""
 
 msgid "Custom lightbox image"
@@ -2557,10 +2596,10 @@ msgstr ""
 msgid "Preview in new window"
 msgstr ""
 
-msgid "Lightbox videos in new tab on Mobile"
+msgid "Lightbox videos in new tab on Mobile/Tablet"
 msgstr ""
 
-msgid "Opens the lightbox videos in the YouTube app to avoid the mobile disabling the video."
+msgid "Opens lightbox videos in their app to avoid the mobile or tablet disabling the video."
 msgstr ""
 
 msgid "YouTube and Vimeo privacy enhanced mode"
@@ -3498,7 +3537,16 @@ msgstr ""
 msgid "Hides the profile image of the author, but only if video owner allows it. "
 msgstr ""
 
+msgid "Iframe title"
+msgstr ""
+
 msgid "Play button"
+msgstr ""
+
+msgid "Cover alt tag"
+msgstr ""
+
+msgid "Play alt tag"
 msgstr ""
 
 msgid "Play"
@@ -4182,6 +4230,12 @@ msgstr ""
 msgid "Bar full size"
 msgstr ""
 
+msgid "Choose slide to display."
+msgstr ""
+
+msgid "ARIA label for the container element of bullets."
+msgstr ""
+
 msgid "Shows on hover"
 msgstr ""
 
@@ -4453,15 +4507,6 @@ msgstr ""
 msgid "No options given"
 msgstr ""
 
-msgid "The secret is empty. Please insert that value too!"
-msgstr ""
-
-msgid "The App ID is empty. Please insert that value too!"
-msgstr ""
-
-msgid "The Facebook generator will get deprecated soon, so you shouldn't use it anymore!"
-msgstr ""
-
 #, php-format
 msgid "%1$s allows HTTPS Redirect URIs only! You must move your site to HTTPS in order to use this generator!"
 msgstr ""
@@ -4473,73 +4518,19 @@ msgstr ""
 msgid "%2$s Check the documentation %3$s to learn how to configure your %1$s app."
 msgstr ""
 
-msgctxt "Facebook app permission"
-msgid "pages read engagement"
-msgstr ""
-
-msgid "Pages read engagement permission"
-msgstr ""
-
-msgid "You need \"pages_read_engagement\" permission if you want to access datas of Facebook pages, where you are an administrator. For other pages you still need to turn this option on, but request access to \"Page Public Content Access\" within your App."
-msgstr ""
-
-msgctxt "Facebook app permission"
-msgid "user photos"
-msgstr ""
-
-msgid "User photos permission"
-msgstr ""
-
-msgid "You need \"user_photos\" permission to access photos of users, except your own user."
-msgstr ""
-
 msgid "Token"
 msgstr ""
 
 msgid "Callback url"
 msgstr ""
 
-msgid "The token expired. Please request new token! "
+msgid "The key and secret is not valid!"
 msgstr ""
 
 msgid "Request token"
 msgstr ""
 
-msgid "Facebook photos or posts on your page"
-msgstr ""
-
-msgid "Photos by album"
-msgstr ""
-
-msgid "Posts by page"
-msgstr ""
-
-msgid "User or page"
-msgstr ""
-
 msgid "Album"
-msgstr ""
-
-msgctxt "Facebook generator type"
-msgid "Facebook posts"
-msgstr ""
-
-msgid "Page"
-msgstr ""
-
-msgid "Feed"
-msgstr ""
-
-msgid "Remove special characters"
-msgstr ""
-
-msgid "Exclude Types"
-msgstr ""
-
-msgid "Separate the types by a comma. E.g.: share,album"
-msgstr ""
-
-msgid "The key and secret is not valid!"
 msgstr ""
 
 msgid "There are no photos in this album!"
@@ -4621,6 +4612,12 @@ msgstr ""
 msgid "Wrong path. This is the default upload/media folder path, so try to navigate from here:"
 msgstr ""
 
+msgid "The secret is empty. Please insert that value too!"
+msgstr ""
+
+msgid "The App ID is empty. Please insert that value too!"
+msgstr ""
+
 msgid "The App ID and the Secret is empty!"
 msgstr ""
 
@@ -4628,6 +4625,12 @@ msgid "The token will expire at:"
 msgstr ""
 
 msgid "Access token was not returned.Please check the credentials!"
+msgstr ""
+
+msgid "State does not match!"
+msgstr ""
+
+msgid "The token expired. Please request new token! "
 msgstr ""
 
 msgid "The token expired. Please request new token!"
@@ -4642,6 +4645,9 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
+msgid "State or code parameter is empty!"
+msgstr ""
+
 msgid "Album loading method"
 msgstr ""
 
@@ -4649,9 +4655,6 @@ msgid "Load first images only"
 msgstr ""
 
 msgid "Load album images separately"
-msgstr ""
-
-msgid "Load Album images as record data"
 msgstr ""
 
 msgid "JSON from url"
@@ -4693,9 +4696,6 @@ msgid "CSV from url"
 msgstr ""
 
 msgid "CSV from input"
-msgstr ""
-
-msgid "View tweet"
 msgstr ""
 
 msgid "Comments"
@@ -5011,10 +5011,22 @@ msgstr ""
 msgid "All day event"
 msgstr ""
 
+msgid "default"
+msgstr ""
+
 msgid "Fallback language"
 msgstr ""
 
+msgid "Products without images"
+msgstr ""
+
 msgid "Show parent products only"
+msgstr ""
+
+msgid "Translate date"
+msgstr ""
+
+msgid "Special"
 msgstr ""
 
 #, php-format
@@ -5210,9 +5222,6 @@ msgid "Reveal"
 msgstr ""
 
 msgid "Bounce"
-msgstr ""
-
-msgid "Special"
 msgstr ""
 
 msgid "Left fade"
@@ -5773,9 +5782,6 @@ msgstr ""
 msgid "You can disable the scroll on the iframe content."
 msgstr ""
 
-msgid "Iframe title"
-msgstr ""
-
 msgid "Image area"
 msgstr ""
 
@@ -5855,6 +5861,9 @@ msgid "MP4 video"
 msgstr ""
 
 msgid "Preload"
+msgstr ""
+
+msgid "Poster alt tag"
 msgstr ""
 
 msgid "Joomla module"

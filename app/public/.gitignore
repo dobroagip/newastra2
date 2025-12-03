@@ -1,0 +1,75 @@
+# ═════════════════════════════════════
+# BARDAHL UA — .gitignore 2025
+# ═════════════════════════════════════
+
+# WordPress core — никогда не коммитим
+/wp-admin/
+/wp-includes/
+/wp-content/index.php
+/wp-content/themes/twenty*/
+/index.php
+/license.txt
+/readme.html
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-config-sample.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+/xmlrpc.php
+
+# Конфиги с паролями и солью
+/wp-config.php
+/.env
+/.env.local
+
+# Кэши и логи
+*.log
+/wp-content/debug.log
+/wp-content/cache/
+/wp-content/uploads/cache/
+/wp-content/upgrade/
+/wp-content/backup*/
+/wp-content/backups/
+
+# Загрузки (фото, видео, документы)
+/wp-content/uploads/
+/!wp-content/uploads/.gitkeep     ← эту строку оставь, если хочешь сохранить пустую папку
+
+# Плагины и темы (коммитим ТОЛЬКО свою дочернюю тему!)
+/wp-content/plugins/*
+!/wp-content/plugins/your-custom-plugin-if-any/
+/wp-content/themes/*
+!/wp-content/themes/kadence-child-bardahl/
+
+# Node / Composer / Vendor
+/node_modules/
+/vendor/
+/package-lock.json
+/yarn.lock
+
+# Локальные файлы ОС
+.DS_Store
+Thumbs.db
+.desktop.ini
+
+# Редакторы
+.idea/
+.vscode/
+*.swp
+*.bak
+*.tmp
+
+# Бэкапы плагинов
+/wp-content/ai1wm-backups/
+/wp-content/updraft/
+
+# Бэкапы баз
+*.sql
+*.sql.gz

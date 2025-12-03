@@ -113,6 +113,9 @@ function cacsp_options() {
 				<?php if ( !$show_only_text ) { ?>
 					<a href="?page=cacsp_settings&tab=colors" class="nav-tab <?php echo $active_tab == 'colors' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Colors', 'cookies-and-content-security-policy' ); ?></a>
 				<?php } ?>
+				<?php if ( !$show_only_text && get_cacsp_options( 'cacsp_option_settings_save_consent', false, '0' ) == 1 ) { ?>
+					<a href="?page=cacsp_settings&tab=consent" class="nav-tab <?php echo $active_tab == 'consent' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Consent', 'cookies-and-content-security-policy' ); ?></a>
+				<?php } ?>
 				<?php if ( !$show_only_text ) { ?>
 					<a href="?page=cacsp_settings&tab=support" class="nav-tab <?php echo $active_tab == 'support' ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Support', 'cookies-and-content-security-policy' ); ?></a>
 				<?php } ?>
@@ -130,6 +133,8 @@ function cacsp_options() {
 				include_once( 'settings-cacsp-tab-settings.php' );
 			} elseif ( $active_tab == 'colors' ) {
 				include_once( 'settings-cacsp-tab-colors.php' );
+			} elseif ( $active_tab == 'consent' ) {
+				include_once( 'settings-cacsp-tab-consent.php' );
 			} elseif ( $active_tab == 'support' ) {
 				include_once( 'settings-cacsp-tab-support.php' );
 			}

@@ -5,7 +5,6 @@ max-width:550px;
     position: relative;
     line-height: 100%;
     display: block;
-    min-width: 230px;
     width: 100%;
     text-align: left;
     margin: 0 auto;
@@ -84,6 +83,7 @@ width:65px;
 
 .thaps-autocomplete-suggestion .thaps-img img{
 border-radius:3px;
+max-width: 100%;
 }
 
 .thaps-autocomplete-suggestion .thaps-price{
@@ -191,11 +191,33 @@ left:0.5rem
 .submit-no-active .thaps-from-wrap .th-icon{
       color: #111;  
 }
-.submit-no-active .thaps-search-autocomplete,.bar_style .thaps-search-autocomplete,.icon_style .thaps-search-autocomplete{
+.submit-no-active .thaps-search-autocomplete,
+.bar_style .thaps-search-autocomplete,.icon_style .thaps-search-autocomplete{
 padding: 0.3rem 0.3rem 0.3rem 2.8rem;
 }
-.submit-no-active .thaps-from-wrap, .bar_style .thaps-from-wrap,.icon_style .thaps-from-wrap{
+.submit-no-active .thaps-from-wrap, .bar_style .thaps-from-wrap,
+.icon_style .thaps-from-wrap{
     align-items: center;
+}
+
+.thaps-search-box.bar_style #thaps-search-button{
+width:35px;
+height:35px;
+line-height:35px;
+background:none;
+cursor:pointer;
+}
+
+.thaps-search-box.bar_style #thaps-search-button .th-icon{
+color:#111;
+}
+
+.thaps-search-box.bar_style .thaps-search-autocomplete{
+padding:0.3rem;
+}
+
+#thaps-search-button:focus{
+outline:none;
 }
 .thaps-suggestion-more{
 background:#eee;
@@ -249,7 +271,7 @@ display:flex;
     position: absolute;
     left: 0;
     top: calc(100% + 8px);
-    min-width: 500px;
+    min-width:270px;
     z-index: 1;
 }
 .icon_style.thaps-box-open .thaps-search-form{
@@ -270,7 +292,7 @@ display:flex;
     width: 15px;
     height: 15px;
     background: #fff;
-        border-left: 1px solid #ddd;
+    border-left: 1px solid #ddd;
     border-top: 1px solid #ddd;
     -webkit-transform: rotate(
 45deg

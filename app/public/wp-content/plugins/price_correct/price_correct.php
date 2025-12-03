@@ -202,16 +202,38 @@ function axio_change_breadcrumb_home_text( $defaults ) {
    $defaults['home'] = 'Головна';
    return $defaults;
 }
-
-/**add artikul */
-// add_action( 'woocommerce_after_cart_item_name', 'truemisha_artikul_in_cart', 25 );
+//**text variable goods */
+add_filter( 'woocommerce_product_add_to_cart_text', 'sb_variable_button_text', 25 );
  
-// function truemisha_artikul_in_cart( $cart_item ) {
+function sb_variable_button_text( $text ) {
  
-// 	$sku = $cart_item['data']->get_sku();
+	global $product;
+	if ( $product->is_type( 'variable' ) ) { // если вариативный товар
+		$text = $product->is_purchasable() ? 'Виберіть пакування...' : 'Подробнее';
+	}
+	return $text;
  
-// 	if( $sku ) { // если заполнен, то выводим
-// 		echo '<p><small>Арт.: ' . $sku . '</small></p>';
-// 	}
+}
+//**sort by stock */
+add_filter( 'woocommerce_get_catalog_ordering_args', 'sb_sort_by_stock', 25 );
  
-// }
+function sb_sort_by_stock( $args ) {
+ 
+	$args[ 'meta_key' ] = '_stock_status';
+	$args[ 'orderby' ] = 'meta_value';
+	$args[ 'order' ] = 'ASC';
+ 
+	return $args;
+ 
+}
+/*
+ * Добавление опции сортировки
+ */
+add_filter( 'woocommerce_default_catalog_orderby_options', 'sb_new_orderby_option', 25 );
+add_filter( 'woocommerce_catalog_orderby', 'sb_new_orderby_option', 25 );
+ 
+function sb_new_orderby_option( $sortby ) {
+	$sortby[ 'vnalichii' ] = 'Спочатку товари в наявності';
+	return $sortby;
+}
+ 

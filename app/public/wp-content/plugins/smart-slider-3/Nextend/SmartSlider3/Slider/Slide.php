@@ -4,7 +4,7 @@
 namespace Nextend\SmartSlider3\Slider;
 
 
-use JRoute;
+use Joomla\CMS\Router\Route;
 use Nextend\Framework\Cast;
 use Nextend\Framework\Data\Data;
 use Nextend\Framework\FastImageSize\FastImageSize;
@@ -241,6 +241,9 @@ class Slide extends AbstractRenderableOwner {
         $this->attributes['data-slide-duration']  = Cast::floatToString(max(0, $this->parameters->get('slide-duration', 0)) / 1000);
         $this->attributes['data-id']              = $this->id;
         $this->attributes['data-slide-public-id'] = $this->publicID;
+        if (!isset($this->attributes['data-first'])) {
+            $this->attributes['aria-hidden'] = 'true';
+        }
 
         $this->classes .= ' n2-ss-slide-' . $this->id;
 
@@ -283,7 +286,7 @@ class Slide extends AbstractRenderableOwner {
 
             $ariaLabel = $this->parameters->get('aria-label');
             if (!empty($ariaLabel)) {
-                $this->linkAttributes['aria-label'] = $ariaLabel;
+                $this->linkAttributes['aria-label'] = $this->fill($ariaLabel);
             }
 
             if (!isset($this->linkAttributes['onclick']) && !isset($this->linkAttributes['data-n2-lightbox'])) {
@@ -378,6 +381,11 @@ class Slide extends AbstractRenderableOwner {
                     'style'   => '',
                     'class'   => 'n2-ss-slide-thumbnail'
                 ));
+
+                $title = esc_attr($this->getThumbnailTitleDynamic());
+                if ($title) {
+                    $attributes['title'] = $title;
+                }
 
                 $this->html .= Html::image($this->sliderObject->features->optimize->optimizeThumbnail($thumbnail), esc_attr($this->getThumbnailAltDynamic()), $attributes);
             }
@@ -686,6 +694,10 @@ class Slide extends AbstractRenderableOwner {
         return $alt;
     }
 
+    public function getThumbnailTitleDynamic() {
+        return $this->fill($this->parameters->get('thumbnailTitle'));
+    }
+
     public function getLightboxImage() {
         $image = $this->fill($this->parameters->get('ligthboxImage'));
         if (empty($image)) {
@@ -876,11 +888,8 @@ class Slide extends AbstractRenderableOwner {
         }
 
         $attributes['src']     = ResourceTranslator::toUrl($src);
-        $originalThumbnailSize = FastImageSize::getSize($src);
-        if ($originalThumbnailSize) {
-            $attributes['width']  = $originalThumbnailSize['width'];
-            $attributes['height'] = $originalThumbnailSize['height'];
-        }
+        $attributes['width']   = $width;
+        $attributes['height']  = $height;
         $attributes['loading'] = 'lazy';
 
         $attributes = Html::addExcludeLazyLoadAttributes($attributes);
@@ -892,13 +901,10 @@ class Slide extends AbstractRenderableOwner {
             $optimizeThumbnail = $this->sliderObject->params->get('optimize-thumbnail-scale', 0);
 
             if ($optimizeThumbnail) {
-                $optimizedThumbnailUrl  = $this->sliderObject->features->optimize->optimizeThumbnail($attributes['src']);
-                $attributes['src']      = $optimizedThumbnailUrl;
-                $optimizedThumbnailSize = FastImageSize::getSize(ResourceTranslator::urlToResource($optimizedThumbnailUrl));
-                if ($optimizedThumbnailSize) {
-                    $attributes['width']  = $optimizedThumbnailSize['width'];
-                    $attributes['height'] = $optimizedThumbnailSize['height'];
-                }
+                $optimizedThumbnailUrl = $this->sliderObject->features->optimize->optimizeThumbnail($attributes['src']);
+                $attributes['src']     = $optimizedThumbnailUrl;
+                $attributes['width']   = $width;
+                $attributes['height']  = $height;
             }
 
         }

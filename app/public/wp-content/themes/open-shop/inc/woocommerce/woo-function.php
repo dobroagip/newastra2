@@ -28,11 +28,9 @@ if ( ! function_exists( 'open_shop_cart_total_item' ) ){
 if(!function_exists('open_shop_whishlist_check')){
 
 function open_shop_whishlist_check($pid){
-      if( class_exists( 'YITH_WCWL' ) ){
+      if( class_exists( 'THWL_Wishlist' ) ){
         echo open_shop_whish_list($pid);
-        }elseif( class_exists( 'WPCleverWoosw' )){
-        echo open_shop_wpc_whish_list($pid);          
-    }
+        }
 
      if( class_exists( 'th_product_compare' ) || class_exists('Tpcp_product_compare') ){
         echo open_shop_add_to_compare_fltr($pid);
@@ -201,15 +199,11 @@ remove_action('woocommerce_init','th_compare_add_action_shop_list');
 //To disable th compare Pro button 
 remove_action('woocommerce_init', 'tpcp_add_action_shop_list');
 
-//To integrate with a theme, please use bellow filters to hide the default buttons. hide default wishlist button on product archive page
-add_filter( 'woosw_button_position_archive', function() {
-    return '0';
-} );
+// To disable Wishlist button for loop button at shop page
+remove_action( 'wp', 'thwl_hook_wishlist_loop_button_position');
 
-//hide default compare button on product archive page
-add_filter( 'filter_wooscp_button_archive', function() {
-    return '0';
-} );
+// To disable Wishlist button for loop button at single page
+// remove_action( 'wp', 'thwl_hook_wishlist_single_button_position');
 
 /***************/
 // single page
@@ -243,27 +237,43 @@ add_action( 'woocommerce_after_single_product_summary', 'open_shop_single_summar
 /**********************/
 
 function open_shop_add_to_compare_fltr($pid){ 
-  if(class_exists('th_product_compare') || class_exists('Tpcp_product_compare')){
-    global $product;
-    $pid = $product->get_id();
-    echo'<div class="thunk-compare"><span class="compare-list"><div class="woocommerce product compare-button">
-          <a class="th-product-compare-btn compare" data-th-product-id="'.esc_attr($pid).'">'.__('Compare','open-shop').'</a>
-          </div></span></div>';
-
-           }
+  global $product;
+  $pid = $product->get_id();
+  if( shortcode_exists('th_compare')){ ?>
+   
+      <?php echo do_shortcode('[th_compare pid="' . esc_attr($pid) . '"]'); ?>
+    
+          <?php  }
     }
 
 
 
 
 /**********************/
-/** YITH wishlist **/
+/** THWL_Wishlist **/
 /**********************/
 function open_shop_whish_list($pid){
-          if( class_exists( 'YITH_WCWL' ) ){
+       global $product;
+   $pid = $product->get_id();  
+        if ( shortcode_exists( 'thwl_add_to_wishlist' ) ) { ?>
+            <div class="thunk-wishlist"><span class="thunk-wishlist-inner">
+              <?php echo do_shortcode('[thwl_add_to_wishlist 
+                product_id="' . esc_attr($pid) . '" 
+                add_icon="th-icon th-icon-heart1" 
+                add_text="Wishlist"
+                add_browse_icon="th-icon th-icon-favorite"
+                browse_text="Added"
+                theme_style="yes"
+                custom_class="th-wishlist-integrated"
+              ]'); ?>
+              </span></div>
+      <?php  }
+      elseif( shortcode_exists( 'yith_wcwl_add_to_wishlist' ) ){?>
+        <div class="thunk-wishlist"><span class="thunk-wishlist-inner"><?php echo do_shortcode('[yith_wcwl_add_to_wishlist  product_id='.esc_attr($pid).' icon="th-icon th-icon-favorite" label='.__('wishlist','open-shop').'
+         already_in_wishslist_text='.__('Already','open-shop').' browse_wishlist_text='.__('Added','open-shop').']' );?></span></div>
+      <?php  }
 
-        echo '<div class="thunk-wishlist"><span class="thunk-wishlist-inner">'.do_shortcode('[yith_wcwl_add_to_wishlist product_id='.$pid.' icon="fa fa-heart" label='.__('wishlist','open-shop').' already_in_wishslist_text='.__('Already','open-shop').' browse_wishlist_text='.__('Added','open-shop').']' ).'</span></div>';
-    }
+
  }         
 
 
@@ -277,19 +287,15 @@ function open_shop_wpc_add_to_compare_fltr($pid){
          }
      }
 
-/**********************/
-/** WPC WOOSW wishlist **/
-/**********************/
-
-function open_shop_wpc_whish_list($pid){
-    if( class_exists( 'WPCleverWoosw' ) ){
-      echo '<div class="thunk-wishlist"><span class="thunk-wishlist-inner">'.do_shortcode('[woosw id='.$pid.']').'</span></div>';
-     }
- }
-
 
 function open_shop_whishlist_url(){
-$wishlist_page_id =  get_option( 'yith_wcwl_wishlist_page_id' );
+  $wishlist_page_id = '';
+  if (class_exists( 'THWL_Wishlist' )) {
+    $wishlist_page_id =  get_option( 'thwl_page_id' );
+  }
+  elseif( class_exists( 'YITH_WCWL' ) ){
+    $wishlist_page_id =  get_option( 'yith_wcwl_wishlist_page_id' );
+  }
 $wishlist_permalink = get_the_permalink( $wishlist_page_id );
 return $wishlist_permalink ;
 }
@@ -297,10 +303,10 @@ return $wishlist_permalink ;
 /** My Account Menu **/
 function open_shop_account(){
  if ( is_user_logged_in() ) {
-  $return = '<a class="account" href="'.esc_url(get_permalink( get_option('woocommerce_myaccount_page_id') )).'"><i class="th-icon th-icon-user" aria-hidden="true"></i></a>';
+  $return = '<a class="account" href="'.esc_url(get_permalink( get_option('woocommerce_myaccount_page_id') )).'" title="Account"><i class="th-icon th-icon-user" aria-hidden="true"></i><span class="account-text tooltip">Account</span></a>';
   } 
  else {
-  $return = '<span><a href="'.esc_url(get_permalink( get_option('woocommerce_myaccount_page_id') )).'"><i class="th-icon th-icon-user" aria-hidden="true"></i></a></span>';
+  $return = '<span><a href="'.esc_url(get_permalink( get_option('woocommerce_myaccount_page_id') )).'" title="Account"><i class="th-icon th-icon-user" aria-hidden="true"></i><span class="account-text tooltip">Account</span></a></span>';
 }
  echo $return;
 }
@@ -327,8 +333,59 @@ function open_shop_not_a_shop_page() {
 //***********************/
 // product category list
 //************************/
-function open_shop_product_list_categories( $args = '' ){
+// function open_shop_product_list_categories( $args = '' ){
+//     $defaults = array(
+//         'child_of'            => 0,
+//         'current_category'    => 0,
+//         'depth'               => 5,
+//         'echo'                => 0,
+//         'exclude'             => '',
+//         'exclude_tree'        => '',
+//         'feed'                => '',
+//         'feed_image'          => '',
+//         'feed_type'           => '',
+//         'hide_empty'          => 1,
+//         'hide_title_if_empty' => false,
+//         'hierarchical'        => true,
+//         'order'               => 'ASC',
+//         'orderby'             => 'menu_order',
+//         'separator'           => '<br />',
+//         'show_count'          => 0,
+//         'show_option_all'     => '',
+//         'show_option_none'    => __( 'No categories','open-shop' ),
+//         'style'               => 'list',
+//         'taxonomy'            => 'product_cat',
+//         'title_li'            => '',
+//         'use_desc_for_title'  => 0,
+//     );
+//  $html = wp_list_categories($defaults);
+//         echo '<ul class="product-cat-list thunk-product-cat-list" data-menu-style="vertical">'.$html.'</ul>';
+//   }
+
+function open_shop_product_list_categories( $args = '' ) {
+    // Get the list of category slugs from the theme mod
+    $include_slugs = get_theme_mod('open_shop_header_category_list');
+
+    // Initialize an empty array to store category IDs
+    $include_ids = array();
+
+    // Check if the slugs array is not empty
+    if ( ! empty( $include_slugs ) && is_array( $include_slugs ) ) {
+        // Loop through each slug and get the corresponding category ID
+        foreach ( $include_slugs as $slug ) {
+            $term = get_term_by( 'slug', $slug, 'product_cat' );
+            if ( $term && ! is_wp_error( $term ) ) {
+                $include_ids[] = $term->term_id;
+            }
+        }
+    }
+
+    // Convert the array of IDs to a comma-separated list
+    $include_ids = implode( ',', $include_ids );
+
+    // Set up the default arguments for wp_list_categories
     $defaults = array(
+        'include'             => $include_ids,  // Use the IDs we've just generated
         'child_of'            => 0,
         'current_category'    => 0,
         'depth'               => 5,
@@ -346,15 +403,23 @@ function open_shop_product_list_categories( $args = '' ){
         'separator'           => '<br />',
         'show_count'          => 0,
         'show_option_all'     => '',
-        'show_option_none'    => __( 'No categories','open-shop' ),
+        'show_option_none'    => __( 'No categories', 'open-shop' ),
         'style'               => 'list',
         'taxonomy'            => 'product_cat',
         'title_li'            => '',
         'use_desc_for_title'  => 0,
     );
- $html = wp_list_categories($defaults);
-        echo '<ul class="product-cat-list thunk-product-cat-list" data-menu-style="vertical">'.$html.'</ul>';
-  }
+
+    // Merge any additional arguments passed to the function
+    $args = wp_parse_args( $args, $defaults );
+
+    // Get the categories list
+    $html = wp_list_categories( $args );
+
+    // Output the categories list
+    echo '<ul class="product-cat-list thunk-product-cat-list" data-menu-style="vertical">' . $html . '</ul>';
+}
+
 
 
 /*****************************/

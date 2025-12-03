@@ -15,15 +15,15 @@ use Nextend\SmartSlider3\Application\Model\ModelLicense;
 
 class SmartSlider3Info {
 
-    public static $version = '3.5.1.17';
+    public static $version = '3.5.1.31';
 
     public static $channel = 'stable';
 
-    public static $revision = '84052299f26fb055b609c15db750e1462248c65a';
+    public static $revision = '667fb12b2a6126940443bfed88be95536d7f971b';
 
-    public static $revisionShort = '84052299';
+    public static $revisionShort = '667fb12b';
 
-    public static $branch = 'release-3.5.1.17';
+    public static $branch = 'release-3.5.1.31';
 
     public static $completeVersion;
 
