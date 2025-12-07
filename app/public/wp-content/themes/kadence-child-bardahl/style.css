@@ -18,22 +18,56 @@
   --bardahl-black: #000000;
   --bardahl-dark: #1A1A1A;
   --bardahl-red: #DC3545;
-}
+ 
 
 /* === БАЗОВАЯ ТИПОГРАФИКА === */
 body {
   font-family: 'Manrope', sans-serif;
+ font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.5;
   background: #000;
   color: #FFF;
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
 }
-h1,h2,h3,h4,h5,h6 { 
+
+h1, h2, h3, h4, h5, h6 { 
   font-family: 'Montserrat', sans-serif; 
   font-weight: 900; 
   letter-spacing: -0.5px; 
+  /* line-height: 1.2; */
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 52px);
   line-height: 1.2;
 }
 
+h2 {
+  font-size: clamp(22px, 4vw, 40px);
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: clamp(18px, 3vw, 28px);
+  line-height: 1.4;
+}
+
+p, li, span, a {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  font-size: clamp(13px, 1.2vw, 16px)
+}
+ /* Минимальные размеры шрифта для безопасности */
+  --min-font-size: 14px;
+  --min-heading-size: 16px;
+}
 /* ================= BARDAHL ПРЕМИУМ ХЕДЕР 2025 — 2 РЯДА ================= */
 
 /* Основной контейнер хедера */
@@ -168,6 +202,60 @@ h1,h2,h3,h4,h5,h6 {
     color: #FFD500;
 }
 
+/* Переключатель языков */
+.bardahl-header__lang {
+    display: none; /* Скрыто на мобильных */
+    margin-left: 20px;
+}
+
+.bardahl-header__lang ul {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.bardahl-header__lang li {
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-header__lang a {
+    display: inline-block;
+    padding: 6px 12px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.bardahl-header__lang a:hover {
+    background: rgba(255, 213, 0, 0.2);
+    color: #FFD500;
+    border-color: #FFD500;
+}
+
+.bardahl-header__lang .current-lang a,
+.bardahl-header__lang li.current-lang a {
+    background: #FFD500;
+    color: #000;
+    border-color: #FFD500;
+}
+
+.bardahl-header__lang .current-lang a:hover,
+.bardahl-header__lang li.current-lang a:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
 /* ========== НИЖНИЙ РЯД: Телефон + Иконки + Кнопка ========== */
 .bardahl-header__bottom {
     display: flex;
@@ -237,6 +325,32 @@ h1,h2,h3,h4,h5,h6 {
     line-height: 1;
 }
 
+/* Социальные сети */
+.bardahl-header__social {
+    display: none; /* Скрыто на мобильных */
+    gap: 12px;
+    align-items: center;
+}
+
+.bardahl-social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bardahl-social-icon:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+.bardahl-social-icon svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
 /* Красная кнопка "Підібрати" */
 .bardahl-header__cta {
     display: none; /* Скрыта на мобильных */
@@ -258,138 +372,12 @@ h1,h2,h3,h4,h5,h6 {
     box-shadow: 0 10px 20px rgba(220, 53, 69, 0.5);
 }
 
-/* Гамбургер меню */
-.bardahl-header__toggle {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 6px;
-    width: 40px;
-    height: 40px;
-}
-
-.bardahl-header__toggle span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: #FFD500;
-    margin: 3px 0;
-    border-radius: 2px;
-    transition: all 0.3s ease;
-}
-
-.bardahl-header__toggle:hover span {
-    background: #fff;
-}
-
-.bardahl-header__toggle.active span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-}
-
-.bardahl-header__toggle.active span:nth-child(2) {
-    opacity: 0;
-}
-
-.bardahl-header__toggle.active span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-}
-    margin: 0;
-    padding: 0;
-}
-
-.bardahl-menu li {
-    margin: 0;
-    padding: 0;
-}
-
-.bardahl-menu a {
-    color: #fff;
-    font-weight: 500;
-    font-size: 14px;
-    text-decoration: none;
-    transition: color 0.3s ease;
-    white-space: nowrap;
-}
-
-.bardahl-menu a:hover,
-.bardahl-menu .current-menu-item > a {
-    color: #FFD500;
-}
-
 /* Правая часть хедера */
 .bardahl-header__right {
     display: flex;
     align-items: center;
     gap: 12px;
     flex-shrink: 0;
-}
-
-/* Иконки (избранное + корзина) */
-.bardahl-header__icons {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
-
-.bardahl-icon {
-    position: relative;
-    color: #fff;
-    text-decoration: none;
-    transition: color 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.bardahl-icon:hover {
-    color: #FFD500;
-}
-
-.bardahl-icon svg {
-    display: block;
-}
-
-.bardahl-icon .count {
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    background: #DC3545;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    min-width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 5px;
-    line-height: 1;
-}
-
-/* Красная кнопка "Підібрати" */
-.bardahl-header__cta {
-    display: none; /* Скрыта на мобильных */
-    background: #DC3545;
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 13px;
-    text-decoration: none;
-    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.4);
-    transition: all 0.3s ease;
-    white-space: nowrap;
-}
-
-.bardahl-header__cta:hover {
-    background: #c82333;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 25px rgba(220, 53, 69, 0.5);
 }
 
 /* Гамбургер меню */
@@ -489,6 +477,57 @@ h1,h2,h3,h4,h5,h6 {
     color: #FFD500;
 }
 
+/* Переключатель языков в мобильном меню */
+.bardahl-mobile-menu__lang {
+    margin: 30px 0;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bardahl-mobile-menu__lang ul {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-mobile-menu__lang li {
+    margin: 0;
+    padding: 0;
+}
+
+.bardahl-mobile-menu__lang a {
+    display: inline-block;
+    padding: 10px 20px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    min-width: 60px;
+    text-align: center;
+}
+
+.bardahl-mobile-menu__lang a:hover {
+    background: rgba(255, 213, 0, 0.2);
+    color: #FFD500;
+    border-color: #FFD500;
+}
+
+.bardahl-mobile-menu__lang .current-lang a,
+.bardahl-mobile-menu__lang li.current-lang a {
+    background: #FFD500;
+    color: #000;
+    border-color: #FFD500;
+}
+
 .bardahl-mobile-menu__phone {
     display: block;
     color: #FFD500;
@@ -543,6 +582,18 @@ h1,h2,h3,h4,h5,h6 {
     .bardahl-header__icons {
         gap: 12px;
     }
+    
+    .bardahl-header__phone-wrapper {
+        display: block;
+    }
+    
+    .bardahl-header__social {
+        display: flex;
+    }
+    
+    .bardahl-header__lang {
+        display: block;
+    }
 }
 
 /* Десктоп от 1024px - показываем меню и кнопку */
@@ -561,10 +612,6 @@ h1,h2,h3,h4,h5,h6 {
     }
     
     .bardahl-header__nav {
-        display: block;
-    }
-    
-    .bardahl-header__phone-wrapper {
         display: block;
     }
     
@@ -666,4 +713,1025 @@ h1,h2,h3,h4,h5,h6 {
     .bardahl-menu a {
         font-size: 16px;
     }
+}
+
+// Hero Section /
+
+/* Общие стили для геро-секции */
+.bardahl-hero {
+    position: relative;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Наложение для лучшей читаемости текста */
+.bardahl-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: 1;
+}
+
+/* Контейнер для контента (чтобы текст был поверх наложения) */
+.bardahl-hero .wp-block-cover__inner-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    padding: 40px 20px;
+}
+
+/* Заголовок H1 */
+.bardahl-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: clamp(1.2, 1.3, 1.4);
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    hyphens: none;
+    -webkit-hyphens: none;
+}
+
+/* Подзаголовок */
+.bardahl-hero p {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+}
+
+/* Список преимуществ */
+.bardahl-hero ul {
+    list-style: none;
+    padding: 0;
+    margin: 2rem auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 900px;
+}
+
+.bardahl-hero ul li {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+}
+
+.bardahl-hero ul li:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Блок кнопок */
+.bardahl-hero .wp-block-buttons {
+    flex-direction: row ;
+    margin-top: 2.5rem ;
+    gap: 20px ;
+    flex-wrap: nowrap;
+    justify-content: center;
+}
+
+.bardahl-hero .wp-block-button {
+    flex: 0 1 auto;
+    margin: 0;
+}
+
+/* Основная кнопка */
+.bardahl-hero .wp-block-button:first-child .wp-block-button__link {
+    background: linear-gradient(135deg, #ff6600, #ff3300);
+    border: none;
+    padding: 18px 35px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+    min-width: 200px;
+      justify-content: center;
+}
+
+.bardahl-hero .wp-block-button:first-child .wp-block-button__link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 102, 0, 0.6);
+    background: linear-gradient(135deg, #ff7700, #ff4400);
+}
+
+/* Вторичная кнопка */
+.bardahl-hero .wp-block-button:last-child .wp-block-button__link {
+    background: transparent;
+    border: 2px solid white;
+    padding: 18px 35px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    min-width: 200px;
+    justify-content: space-between;
+}
+
+.bardahl-hero .wp-block-button:last-child .wp-block-button__link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: #ff6600;
+    color: #ff6600;
+}
+
+/* Выравнивание списка по центру */
+.bardahl-hero .wp-block-list {
+    text-align: center;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+}
+
+/* Выравнивание каждого элемента списка */
+.bardahl-hero ul li {
+    justify-content: center;
+    text-align: center;
+    display: inline-flex;
+    margin: 0 10px 10px 0;
+}
+
+/* Для мобильных: полное центрирование */
+@media (max-width: 768px) {
+    .bardahl-hero ul li {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto 10px auto;
+        display: flex;
+        justify-content: center;
+    }
+}
+.entry-hero.page-hero-section .entry-header {
+    display: none;
+}
+//* === Секция "Как работает технология" === */
+.tech-explanation-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-explanation-section:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 102, 0, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* Заголовок секции */
+.tech-explanation-section h2 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    color: #1a1a1a;
+    margin-bottom: 1.2rem;
+    position: relative;
+    line-height: 1.2;
+    font-weight: 800;
+    text-align: center;
+    hyphens: none;
+    -webkit-hyphens: none;
+}
+
+.tech-explanation-section h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6600, #ff3300);
+    border-radius: 2px;
+}
+/* Первый абзац (жирный/акцентный) */
+.tech-explanation-section > .wp-block-group__inner-container > .wp-block-paragraph:first-of-type {
+    font-weight: 600 ;
+    color: #222 ;
+    margin-bottom: 0.5rem ;
+}
+/* Второй абзац (обычный) */
+.tech-explanation-section > .wp-block-group__inner-container > .wp-block-paragraph:last-of-type {
+    font-weight: 400;
+    color: #444;
+    font-style: italic;
+    margin-bottom: 3rem;
+    position: relative;
+}
+/* Добавим декоративный элемент между абзацами */
+.tech-explanation-section > .wp-block-group__inner-container > .wp-block-paragraph:last-of-type::before {
+    content: "»";
+    color: #ff6600;
+    font-size: 1.5rem;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+/* Описание */
+.tech-explanation-section .wp-block-paragraph {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: #333;
+    max-width: 900px;
+    margin: 0 auto 1rem auto;
+    text-align: center;
+    padding: 0 10px;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+}
+.has-text{
+color: black;
+}
+
+/* Список этапов */
+.tech-explanation-section ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 30px 0;
+}
+
+.tech-explanation-section ul li {
+    padding: 12px 0 12px 35px;
+    margin-bottom: 10px;
+    position: relative;
+    font-size: 1.6rem;
+    border-bottom: 1px dashed #eee;
+     list-style: none;
+}
+
+.tech-explanation-section ul li:before {
+    content: '➤';
+    position: absolute;
+    left: 0;
+    color: #ff6600;
+    font-weight: bold;
+}
+
+/* Блок результата */
+.result-box {
+    background: linear-gradient(135deg, #ff6600, #ff3300);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    text-align: center;
+    border: none;
+    box-shadow: 0 10px 20px rgba(255, 102, 0, 0.2);
+}
+
+.result-box h3 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.result-box p {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .tech-explanation-section {
+        padding: 50px 15px;
+    }
+    
+    .tech-explanation-section > .wp-block-group__inner-container > .wp-block-paragraph {
+        font-size: 1.1rem;
+        padding: 0 15px;
+        line-height: 1.5;
+    }
+    
+    .tech-explanation-section .wp-block-paragraph:last-of-type {
+        padding: 15px 20px;
+        margin: 1rem auto 2rem auto;
+    }
+}
+
+/* === Контейнер всей секции === */
+.tech-explanation-section .wp-block-columns {
+    gap: 40px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 40px 0;
+
+@media (max-width: 768px) {
+    .bardahl-hero {
+        min-height: 70vh;
+    }
+    
+    .bardahl-hero p {
+        font-size: 1.3rem;
+    }
+    
+    .bardahl-hero ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .bardahl-hero ul li {
+        justify-content: center;
+        text-align: left;
+        padding: 12px 20px;
+    }
+    
+    .tech-explanation-section .wp-block-columns {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .bardahl-hero .wp-block-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .bardahl-hero .wp-block-button {
+        flex: 0 1 calc(50% - 10px);
+        margin: 5px;
+    }
+    
+    .bardahl-hero .wp-block-button__link {
+        padding: 16px 25px;
+        font-size: 1rem;
+        text-align: center;
+        width: 100%;
+    }
+}
+
+/* === Список этапов в правой колонке === */
+.tech-explanation-section .wp-block-list {
+    margin: 20px 0 20px 0;
+    padding-left: 40px;
+    list-style: none;
+} 
+
+.tech-explanation-section .wp-block-list li {
+    padding: 10px 0 10px 30px;
+    margin-bottom: 12px;
+    position: relative;
+    font-size: 1.6rem;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+}
+
+.tech-explanation-section .wp-block-list li:hover {
+}
+
+.tech-explanation-section .wp-block-list li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #ff6600;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* === Блок результата === */
+.result-highlight {
+    padding: 25px 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: none;
+    margin-top: auto;
+    box-shadow: 0 10px 25px rgba(255, 102, 0, 0.25);
+    animation: pulse-glow 3s infinite alternate;
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 10px 25px rgba(255, 102, 0, 0.25); }
+    100% { box-shadow: 0 10px 30px rgba(255, 102, 0, 0.4); }
+}
+
+.result-highlight h4 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    display: inline-block;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 5px;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+}
+
+.result-highlight p {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 0.5px;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+}
+
+/* === Адаптивность === */
+@media (max-width: 1024px) {
+    .nanotech-animation {
+        height: 220px;
+    }
+    
+    .bardahl-hero .wp-block-buttons {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .bardahl-hero .wp-block-button {
+        flex: 1 1 calc(50% - 15px);
+        min-width: 150px;
+    }
+    
+    .particle {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .particle {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .result-highlight {
+        padding: 20px;
+    }
+    
+    .result-highlight p {
+        font-size: 1.2rem;
+    }
+}
+/* Предотвращаем плохие переносы слов */
+.benefit-card h4,
+.benefit-card p,
+.tech-explanation-section p,
+.result-highlight p {
+    word-break: normal;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+    hyphenate-limit-chars: 6 3 2;
+}
+.wp-block-group.tech-explanation-section .wp-block-group__inner-container h4 {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+} 
+
+/* Адаптивность для экрана 320px */
+@media (max-width: 320px) {
+    .bardahl-hero p {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+    
+    .bardahl-hero ul li {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+        text-align: center;
+        word-break: normal;
+    }
+    
+    .tech-explanation-section > .wp-block-group__inner-container > .wp-block-paragraph {
+        font-size: 1rem;
+        padding: 0 10px;
+        line-height: 1.4;
+    }
+    
+    .benefit-card h4 {
+        font-size: 1.1rem;
+        line-height: 1.3;
+        word-break: normal;
+    }
+    
+    .benefit-card p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        padding: 0 5px;
+    }
+    
+    .result-highlight p {
+        font-size: 1rem;
+        line-height: 1.3;
+        padding: 0 10px;
+        word-break: normal;
+        white-space: normal;
+    }
+}
+
+/* Исправление текста в блоке результата */
+.result-highlight p {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    padding: 0 5px;
+    word-spacing: 0;
+    letter-spacing: 0;
+    white-space: normal;
+    display: inline-block;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .result-highlight p {
+        font-size: 1.1rem;
+        line-height: 1.4;
+    }
+}
+
+@media (max-width: 320px) {
+    .result-highlight p {
+        font-size: 1rem;
+        line-height: 1.3;
+        padding: 0 10px;
+    }
+}
+
+/* Исправление заголовков с переносами */
+@media (max-width: 768px) {
+    .tech-explanation-section h2,
+    .benefits-section h2 {
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+}
+
+/* Оптимизированные стили для мобильных (480px и меньше) */
+@media (max-width: 480px) {
+    /* Колонки и сетки */
+    .wp-block-columns,
+    .benefits-grid,
+    .tech-explanation-section .wp-block-columns {
+        flex-direction: column;
+        display: flex;
+    }
+    
+    .wp-block-columns:not(.is-not-stacked-on-mobile) {
+        flex-wrap: wrap;
+    }
+    
+    .wp-block-column,
+    .benefit-card {
+        width: 100%;
+        margin-bottom: 20px;
+        flex-basis: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+    
+    .wp-block-column:last-child,
+    .benefit-card:last-child {
+        margin-bottom: 0;
+    }
+    
+    /* Базовые текстовые элементы */
+    body,
+    p,
+    h1, h2, h3, h4, h5, h6,
+    li,
+    span,
+    .wp-block-paragraph,
+    .wp-block-heading,
+    .wp-block-list li {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: normal;
+        white-space: normal;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        line-height: 1.4;
+    }
+    
+    /* Разрешаем переносы для H2 на маленьких экранах */
+    h2 {
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        hyphenate-limit-chars: 6 3 2;
+    }
+    
+    /* Геро-секция */
+    .bardahl-hero p {
+        font-size: 1.1rem;
+        padding: 0 15px;
+        line-height: 1.4;
+        text-align: center;
+    }
+    
+    .bardahl-hero ul li {
+        font-size: 1rem;
+        padding: 12px 15px;
+        margin: 8px 10px;
+        text-align: center;
+    }
+    
+    /* Кнопки */
+    .wp-block-button__link {
+        white-space: normal;
+        padding: 14px 20px;
+        font-size: 1rem;
+        line-height: 1.3;
+        text-align: center;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Секция "Как работает технология" */
+    
+    .tech-explanation-section h2 {
+        font-size: clamp(1.6rem, 4vw, 1.8rem);
+        line-height: 1.2;
+        padding: 0 10px;
+    }    .tech-explanation-section p {
+        font-size: 1rem;
+        line-height: 1.4;
+        padding: 0 10px;
+    }
+    
+    .tech-explanation-section .wp-block-list li {
+        font-size: 1rem;
+        line-height: 1.4;
+        padding: 10px 0 10px 25px;
+        margin-bottom: 10px;
+    }
+    
+    /* Блок результата */
+    .result-highlight p {
+        font-size: 1.1rem;
+        line-height: 1.3;
+        padding: 0 10px;
+        white-space: normal;
+    }
+    
+    /* Исключения для брендинга */
+    .brand-name,
+    .site-title,
+    .bardahl-header__logo {
+        white-space: nowrap;
+        word-break: keep-all;
+        display: inline-block;
+    }
+}
+
+/* === Исключения - запрет переносов === */
+h1,
+h2,
+.brand-name,
+.site-title,
+.bardahl-header__logo,
+.bardahl-menu a,
+.bardahl-header__phone,
+.wp-block-button__link {
+    hyphens: none;
+    -webkit-hyphens: none;
+}
+
+
+/* Для текстовых блоков - современный подход */
+.text-content {
+    text-wrap: pretty; /* Новое CSS свойство для красивых переносов */
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    hyphenate-limit-chars: 6 3 2; /* мин 6 символов в слове, мин 3 до переноса, мин 2 после */
+}
+/* ================== СЕКЦИЯ ПРЕИМУЩЕСТВ ================== */
+
+/* Дополнительные исправления для правильного отображения */
+.wp-block-group.benefits-section {
+    word-wrap: break-word;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.wp-block-group.benefits-section * {
+    box-sizing: border-box;
+}
+
+/* Исправление высоты карточек */
+.wp-block-group.benefits-section .benefit-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.wp-block-group.benefits-section .benefit-card .wp-block-group {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.wp-block-group.benefits-section .benefit-card p {
+    flex-grow: 1;
+}
+
+/* Исправление отступов на мобильных */
+@media (max-width: 767px) {
+    .wp-block-group.benefits-section .wp-block-column:last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
+/* Исправление для очень длинных слов */
+.wp-block-group.benefits-section .wp-block-heading,
+.wp-block-group.benefits-section p {
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+/* ================== АДАПТИВНОСТЬ ================== */
+
+/* Десктоп (1024px+) */
+@media (min-width: 1024px) {
+    .wp-block-group.benefits-section .wp-block-columns {
+        flex-wrap: nowrap !important;
+    }
+    
+    .wp-block-group.benefits-section .benefit-card {
+        flex: 1 !important;
+    }
+}
+
+/* Планшеты (768px-1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    .wp-block-group.benefits-section .wp-block-columns {
+        flex-wrap: wrap !important;
+    }
+    
+    .wp-block-group.benefits-section .wp-block-column {
+        flex-basis: calc(50% - 15px) !important;
+        flex-grow: 0 !important;
+    }
+    
+    .wp-block-group.benefits-section .benefit-card .wp-block-heading {
+        min-height: auto;
+        font-size: 1.2rem !important;
+    }
+}
+
+/* Мобильные (до 767px) */
+@media (max-width: 767px) {
+    .wp-block-group.benefits-section {
+        padding-top: 60px !important;
+        padding-bottom: 60px !important;
+    }
+    
+    .wp-block-group.benefits-section .wp-block-columns {
+        flex-direction: column !important;
+    }
+    
+    .wp-block-group.benefits-section .wp-block-column {
+        margin-bottom: 20px !important;
+    }
+    
+    .wp-block-group.benefits-section .benefit-card .wp-block-heading {
+        font-size: 1.1rem !important;
+        min-height: auto;
+    }
+    
+    .wp-block-group.benefits-section .benefit-card p {
+        font-size: 0.95rem !important;
+    }
+    
+    .wp-block-group.benefits-section .benefit-icon {
+        width: 60px !important;
+        height: 60px !important;
+    }
+}
+
+/* Очень маленькие экраны (до 320px) */
+@media (max-width: 320px) {
+    .wp-block-group.benefits-section .benefit-card .wp-block-group {
+        padding: 20px 15px !important;
+    }
+    
+    .wp-block-group.benefits-section .benefit-card .wp-block-heading {
+        font-size: 1rem !important;
+        line-height: 1.3 !important;
+    }
+    
+    .wp-block-group.benefits-section .benefit-card p {
+        font-size: 0.9rem !important;
+        line-height: 1.4 !important;
+    }
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    border: 1px solid #eee !important;
+}
+
+/* Дополнительные исправления для товаров WooCommerce */
+/* ==================================================================
+   ПОПУЛЯРНЫЕ ТОВАРЫ BARDAHL — ЧИСТЫЙ ВАРИАНТ БЕЗ !important
+   Работает на Kadence + WooCommerce 9+ (2025)
+   ================================================================== */
+
+.bardahl-popular-products {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+/* Заголовок секции */
+.bardahl-popular-products .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 42px;
+    line-height: 1.2;
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 60px;
+}
+.products-details  {
+    font-size: 20px;
+    line-height: 1.2;
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 60px;
+    border:1px solid black;
+    padding:20px;
+}
+
+@media (max-width: 768px) {
+    .bardahl-popular-products .section-title { font-size: 32px; }
+}
+
+/* Переопределяем WooCommerce только внутри нашей секции */
+.bardahl-popular-products.woocommerce ul.products {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+@media (max-width: 1199px) {
+    .bardahl-popular-products.woocommerce ul.products { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+    .bardahl-popular-products.woocommerce ul.products { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .bardahl-popular-products.woocommerce ul.products { grid-template-columns: 1fr; gap: 20px; }
+}
+
+/* Карточка товара */
+.bardahl-popular-products.woocommerce ul.products li.product {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #e2e8f0;
+}
+
+.bardahl-popular-products.woocommerce ul.products li.product:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+}
+
+/* Изображение */
+.bardahl-popular-products.woocommerce .woocommerce-loop-product__link {
+    display: block;
+    margin-bottom: 16px;
+}
+
+.bardahl-popular-products.woocommerce img.wp-post-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #fafafa;
+    border-radius: 12px;
+    margin: 0 auto;
+    display: block;
+    padding: 10px;
+}
+
+/* Название товара */
+.bardahl-popular-products.woocommerce .woocommerce-loop-product__title,
+.bardahl-popular-products.woocommerce h2.woocommerce-loop-product__title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #1e293b;
+    margin: 0 0 12px;
+    padding: 0 16px;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.bardahl-popular-products.woocommerce .woocommerce-loop-product__title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.bardahl-popular-products.woocommerce .woocommerce-loop-product__title a:hover {
+    color: #1e73be;
+}
+
+/* Цена */
+.bardahl-popular-products.woocommerce .price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e73be;
+    text-align: center;
+    margin: 0 0 20px;
+    padding: 0 16px;
+}
+
+.bardahl-popular-products.woocommerce .price del {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 16px;
+    margin-right: 8px;
+}
+
+/* Кнопка "В кошик" */
+.bardahl-popular-products.woocommerce .add_to_cart_button,
+.bardahl-popular-products.woocommerce .button.product_type_simple {
+    margin: 0 16px 20px;
+    background: #1e73be;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    width: auto;
+    align-self: center;
+    min-width: 180px;
+}
+
+.bardahl-popular-products.woocommerce .add_to_cart_button:hover,
+.bardahl-popular-products.woocommerce .button.product_type_simple:hover {
+    background: #155a94;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Иконка корзины */
+.bardahl-popular-products.woocommerce .add_to_cart_button:before {
+    content: "Cart";
+    margin-right: 8px;
+    font-weight: 900;
+}
+
+/* ТЕСТ — если видишь красный текст, значит дочерняя тема работает */
+.bardahl-popular-products {
+    color: red !important;
+    font-size: 60px !important;
+    border: 10px solid lime !important;
 }
